@@ -331,7 +331,8 @@
     \edef\p@lypr@fix{\p@lyr@wstring-}%
     \p@lyr@wno=0
     \edef\@p@lygr@upno{\the\p@lygr@upno}% Outer group number
-    \edef\grp@nam{r@wstrings-\p@lypr@fix\@p@lygr@upno}%inherited group number.
+    \edef\grp@id{\p@lypr@fix\@p@lygr@upno}%inherited group number.
+    \edef\grp@nam{r@wstrings-\grp@id}%inherited group number.
     \trace{dmcl}{group name is \grp@nam}%
 }
 \def\@cplx@chk@p@rsebgroup{%
@@ -353,9 +354,15 @@
     \ifx\tmp\relax
       \errmessage{@cplx@fwd@group: Could not identify contents of group \grp@nam}%
     \else
+      \ifcsname \grp@id @ht\endcsname\else
+        \x@\globdim@n\x@{\csname\grp@id @ht\endcsname}%
+      \fi
       \let\d@=\complexfwd@polyrows
       \x@\cstackdown\tmp,\E
     \fi
+    \g@ngrphtfunctions\grp@id\E%Generate the combined-height functions for this
+    %\x@\cstackdown\gr@upstrings,\E %step(c)
+  \fi
     \trace{dmc}{< \p@lystate}%
   \egroup
   \advance\p@lygr@upno by 1
@@ -365,7 +372,7 @@
   \@@cplx@p@rsebgroup%starts a group, sets grp@nam and @p@lygr@upno
     %\edef\p@lyr@wstringrev{\p@lyr@wstringrev-\@p@lygr@upno-\the\p@lyr@wno}%
     \p@lygr@upno=\@@grpcount % local reset In case of sub-nesting
-%    \edef\revgrp@nam{revr@wstrings-\p@lypr@fix\the\numexpr \@@grpcount-\p@lygr@upno\relax}%
+%    \edef\revgrp@nam{revr@wstrings-\p@lypr@fix\the\numexpr \@@grpcount-\P@LYGr@upno\relax}%
     \trace{dmcl}{prsr=\p@lyr@wstringrev: reversing \grp@nam, current row has \@@grpcount\space groups):  \csname \grp@nam\endcsname}%
     \x@\let\x@\tmp\csname \grp@nam\endcsname
     \let\d@=\complexr@vpolyrows
@@ -445,6 +452,7 @@
 \def\@cplx@p@rse #1#2\E{%
   \trace{dmcr}{p@rse #1 #2}%
   \ifcsname\p@lyr@wstring\endcsname
+    \trace{dmcl}{Another entry for \p@lyr@wstring}%
   \else
     \x@\global\x@\let\csname \p@lyr@wstring\endcsname\empty
     \xdef\r@wstrings{\ifx\r@wstrings\empty\else\r@wstrings,\fi\p@lyr@wstring}%
@@ -459,7 +467,7 @@
       \else
         \trace{dmcl}{Defining \grp@nam}%
         \x@\xdef\csname \grp@nam\x@\endcsname\x@{\p@lyr@wstring}%
-        \xdef\gr@upstrings{\ifx\gr@upstrings\empty\else \gr@upstrings,\fi\grp@nam}% gr@upstrings
+        \xdef\gr@upstrings{\ifx\gr@upstrings\empty\else \gr@upstrings,\fi\grp@id}% gr@upstrings
       \fi
     \fi
   \fi
@@ -1335,26 +1343,35 @@
   \trace{dmc}{trailing for #1 done}%
   \edef\tmp{\tmpdim=\dimexpr \ht\csname excess#1\endcsname+\dp\csname excess#1\endcsname \relax }%
   \x@\def\csname pg#1htfn\x@\x@\x@\x@\x@\x@\x@\endcsname\x@\x@\x@\x@\x@\x@\x@{\x@\x@\x@\tmp\x@\the\x@\fntoks\x@\edef\csname tmp#1ht\endcsname{\the\tmpdim}}% This one for the page
-  \trace{dmc}{pg#1htfn defined as \x@\meaning\csname tmp#1htfn\endcsname}%
+  \trace{dmc}{pg#1htfn defined as \x@\meaning\csname pg#1htfn\endcsname}%
   \x@\def\x@\tmp\x@{\x@\tmpdim\x@=\csname #1test\endcsname}%
   \x@\def\csname tst#1htfn\x@\x@\x@\x@\x@\x@\x@\endcsname\x@\x@\x@\x@\x@\x@\x@{\x@\x@\x@\tmp\x@\the\x@\fntoks\x@\edef\csname tmp#1ht\endcsname{\the\tmpdim}}% This one for layout testing.
   \trace{dmc}{tst#1htfn defined as \x@\meaning\csname tst#1htfn\endcsname}%
 }
-\def\g@ngrphtfunctions#1{%for each group,generate a height function which will calculate the group row heights and then sum them together. Assumes htfntyp will be valid when used.
+\def\g@ngrphtfunctions#1\E{%for each group,generate a height function which will calculate the group row heights and then sum them together. Assumes htfntyp will be valid when used.
+  \trace{dmc}{g@ngrphtfunctions '#1'}%
   \edef\htn@m{htfunction-#1}%Name for the height function
-  \let\htfntyp\relax
+  \let\htfntyp\relax% ensure it is not valid to be expanded.
   \x@\let\csname \htn@m\endcsname\empty
   \let\tmp\empty
   \def\@p{}%
-  \edef\grp@nam{r@wstrings-#1}%name for list of rows for this group.
-  \let\d@\@g@ngrphtfunctions
-  \x@\x@\x@\cstackdown\csname \grp@nam\endcsname,\E
-  \x@\def\csname\htn@m\x@\x@\x@\endcsname\x@{\x@\dimexpr \csname \htn@m\endcsname\relax}%
+  %\edef\grp@nam{r@wstrings-#1}%name for list of rows for this group.
+  % First, generate the middle bit.
+  \x@\ifcsname \grp@nam\endcsname
+    \trace{dmc}{\grp@nam is \csname \grp@nam\endcsname.}%
+    \let\d@\@g@ngrphtfunctions
+    \x@\x@\x@\cstackdown\csname \grp@nam\endcsname,\E
+    \x@\def\csname\htn@m\x@\x@\x@\endcsname\x@{\csname #1@ht\x@\endcsname\x@=\x@\dimexpr \csname \htn@m\endcsname\relax}%
+  \else
+    \trace{dmc}{Why is there nothing in \grp@nam!?}
+  \fi
+  % Now wrap the sum
   \trace{dmc}{\htn@m\space defined as \x@\meaning\csname \htn@m\endcsname}%
 }
 \def\@g@ngrphtfunctions#1\E{%
   \x@\def\csname\htn@m\x@\endcsname\x@{\csname \htn@m\x@\endcsname\x@\@p\csname #1@ht\endcsname}%
-  \x@\edef\csname\pgn@m\endcsname{\csname pgn@m\endcsname\@p\ht\csname excess#1\endcsname+\dp\csname excess#1}%
+  %\x@\def\csname\pgn@m\endcsname{\csname \pgn@m\endcsname\@p\ht\csname excess#1\endcsname+\dp\csname excess#1}%
+  \def\@p{+}%
 }
 
 \def\us@htfn#1{\relax
@@ -1400,10 +1417,10 @@
   \x@\let\csname tmp#1ht\endcsname\relax
   \def\tmpb{#2}%
   \ifx\tmpb\empty
-    \edef\tmp{\csname \thisp@lyr@wstring @ht\endcsname=\tmpdim}%
+    \edef\tmp{\csname \this@p@lyr@wstring @ht\endcsname=\tmpdim}%
     \x@\x@\x@\fntoks\x@\x@\x@{\x@\the\x@\fntoks\tmp}%
   \else %Extend the function
-    \edef\tmp{\csname \thisp@lyr@wstring @ht\endcsname=\csname tmp#1ht\endcsname\relax}%
+    \edef\tmp{\csname \this@p@lyr@wstring @ht\endcsname=\csname tmp#1ht\endcsname\relax}%
     \x@\x@\x@\fntoks\x@\x@\x@{\x@\the\x@\fntoks\tmp}%
     \trace{dmc}{fntoks(\p@lyr@wstring):\the\fntoks}%
     \let\col@do\rowm@x 
@@ -1413,9 +1430,11 @@
   \x@\def\csname htfunction-\p@lyr@wstring\x@\endcsname\x@{\the\fntoks}%
   \ifnum\p@lygr@updp=0
     \edef\tmp{\x@\advance\csname p@gehtloss-\the\p@lyp@geno\endcsname by \csname \p@lyr@wstring @ht\endcsname}%
-    \x@\def\csname p@gehtcalcs\x@\x@\x@\endcsname\x@\x@\x@{\x@\p@gehtcalcs\csname htfunction-\p@lyr@wstring\x@\endcsname \tmp}%
+    \tracingassigns=1
+    \x@\def\csname p@gehtcalcs\x@\x@\x@\endcsname\x@\x@\x@{\x@\x@\x@\p@gehtcalcs\csname htfunction-\p@lyr@wstring\x@\endcsname \tmp}%
     \x@\let\csname p@gehtcalcs-\the\p@lyp@geno\endcsname\p@gehtcalcs\relax % Save the possibly-updated version
     %\fntoks{\textheight - \dimexpr }%
+    \tracingassigns=0
     \relax
     \let\d@\gchd@
   \fi
@@ -1571,10 +1590,11 @@
   \fi
   \let\col@do\g@ncolhtfunctions 
   \x@\each@col\all@list\E % step (b)
-  \ifx\gr@upstrings\empty\else
-    \let\d@\g@ngrphtfunctions%Generate the combined-height functions for groups
-    \x@\cstackdown\gr@upstrings,\E %step(c)
-  \fi
+  %\ifx\gr@upstrings\empty\else
+    %\trace{dmc}{Groupstrings:\gr@upstrings}%
+    %\let\d@\g@ngrphtfunctions%Generate the combined-height functions for groups
+    %\x@\cstackdown\gr@upstrings,\E %step(c)
+  %\fi
   \let\d@\polyr@wstack 
   \let\pd@\g@nchunkhtfunctions
   \x@\cstackdown\r@wstringstop,\E %step(c)
@@ -1717,10 +1737,10 @@
   \trace{dmc}{complex@@p@geout end}%
   \traceifcheck{complex@@p@geout}%
 }
-      
-    
-\def\@@complex@layout{%
+
+\def\@@complex@layout{%Self-calling, cycle through rows on a page
   \trace{dmc}{@@complex@layout}%
+  \p@lygr@upno=0 \p@lygr@updp=0
   \edef\this@p@lyr@wstring{\p@lyr@wstring}%
   \trace{dmc}{htfunction-this@p@lyr@wstring:\x@\meaning\csname htfunction-\this@p@lyr@wstring\endcsname}%
   \tracingassigns=1
@@ -1750,7 +1770,16 @@
   \nxt
 }
 
-\def\@@complex@columnchunk#1{%
+\def\@@complex@columnchunk#1{%Distinguish between a row and a group
+  \if:#1:\relax
+    \advance\p@lygr@upno by 1
+    \edef\grp@nam{r@wstrings-\this@p@lyr@wstring\the\p@lygr@upno}%inherited group number.
+    \csname @@@complex@columnchunk
+  \else
+    \@@@complex@columnchunk{#1}%
+  \fi
+}
+\def\@@@complex@columnchunk#1{%Layout a single (pseudo) column
   \edef\c@rrdstat{#1}%
   \x@\let\x@\f@llowing\csname f@llowing#1\endcsname
   \x@\let\x@\pfin@l\csname lastcol\f@llowing-\the\p@lyp@geno\endcsname
