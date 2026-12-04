@@ -2510,7 +2510,6 @@ class GtkViewModel(ViewModel):
         return Gtk.Buildable.get_name(widget)       # because I can never remember this incantation
 
     def onDestroy(self, btn, *a):
-        self.closing = True     # timers still waiting must leave the windows alone
         if self.testing is not None:
             self.testing.finalise()
         replayer = getattr(self, 'replayer', None)
@@ -7825,18 +7824,14 @@ Thank you,
             logging.warning(f"Error setting up preview window: {e}")
 
     def _finishAndPresentMain(self):
-        """Repeatedly calls present() on the main window to ensure it gets focus."""
-        state = {'count': 3}
+        """ Bring the main window to the front, once the windows have been put in place.
+            (restoreWindowGeometry already raises it over the preview as soon as it is mapped.) """
         def present():
-            if state['count'] > 0 and not getattr(self, 'closing', False):
-                try:
-                    self.mainapp.win.present()
-                except Exception as e:
-                    logging.debug(f"Failed to present() main window: {e}")
-                state['count'] -= 1
-                return True # Reschedule
-            return False # Stop
-        GObject.timeout_add(150, present)
+            win = self.mainapp.win
+            if win.get_realized():      # not if PTXprint closed first (e.g. a short test replay)
+                win.present()
+            return False
+        GLib.idle_add(present)
         
     def onPolyglotLayoutFocusOut(self, a, b):
         if self.gtkpolyglot is not None:
