@@ -690,10 +690,13 @@
         \ifdim\ht1 < \baselineskip \advance\dimen10 by \baselineskip\else \advance \dimen10 by 0.5\ht1\fi
       \else\tempfalse\fi \iftemp\@@REPEAT
     \setbox1=\box10
+    \studyn@tespread
     \iff@rstnote
       \ifvoid\verybottomins\vfill\fi % ignore depth of body text; fill space
-      \noterule{\AboveStudyNoteSpace}{\BelowStudyNoteRuleSpace}{\textwidth}{%
-      \StudyNoteRuleLeftIndent \vrule height \StudyNoteRuleThickness width \StudyNoteRuleWidth\textwidth \StudyNoteRuleRightIndent}%
+      \noterule{\AboveStudyNoteSpace}{\BelowStudyNoteRuleSpace}{\textwidth}{\kern-\dimen13
+        \hbox to \dimexpr\textwidth+\dimen14\relax{\StudyNoteRuleLeftIndent
+          \vrule height \StudyNoteRuleThickness width \StudyNoteRuleWidth\dimexpr\textwidth+\dimen14\relax
+          \StudyNoteRuleRightIndent}\hss}%
       \global\f@rstnotefalse
     \else\kern\InterNoteSpace\fi
     \setbox11=\vbox{\unvbox11}\setbox12=\vbox{\unvbox12}%
@@ -702,9 +705,10 @@
     \dimen12=\dp11 \ifdim\dimen12<\dp12 \dimen12=\dp12\fi
     \trace{n}{Study notes (\the\ht11, \the\ht12)=\the\dimen11}%
     \trace{o}{StudyGutterRule\ifStudyGutterRule true\else false\fi, ColumnGutterRule\ifColumnGutterRule true\else false\fi, ht=\the\dimen11 (\the\ht11 >\the\ht12 ) \space dp=\the\dimen12(\the\dp11 <\the\dp12 )}%
-    \hbox to \textwidth {\vbox to \dimen11{\unvbox\ifRTL 12\else11\fi \vfil}%
+    \hbox to \textwidth {\kern-\dimen13 \hbox to \dimexpr\textwidth+\dimen14\relax{%
+      \vbox to \dimen11{\unvbox\ifRTL 12\else11\fi \vfil}%
       \makestudycolumngutter{\the\dimen11}{\the\dimen11}{\the\dimen12}{\the\dimen11}{0}%
-      \vbox to \dimen11{\unvbox\ifRTL 11\else12\fi \vfil}}%
+      \vbox to \dimen11{\unvbox\ifRTL 11\else12\fi \vfil}}\hss}%
     \kern\dimen12
     \ifkeepn@tes\else
       \global\setbox\th@cl@ss\box\voidb@x
@@ -805,38 +809,55 @@
 %+c_setnotewidth
 \def\StudyGutterFactor{1} %A default,
 \newdimen\n@tewidth
+\def\studyn@tewidth{\dimexpr (\textwidth - \StudyGutterFactor\FontSizeUnit)/2
+  \ifdim\marginnoteswidth>0pt
+    + \ifnum\mainBodyColumns=2 \marginnoteswidth\else \marginnoteswidth/2\fi
+  \fi\relax}
+% Study note columns widened by \studyn@tewidth reach into the margin-note
+% space, so the block of both columns can be wider than the text and may need
+% to start in the left margin. Sets \dimen14 to how much wider than the text
+% the block is and \dimen13 to how far left of the text it starts.
+\def\studyn@tespread{%
+  \dimen14=\dimexpr \studyn@tewidth*2 + \StudyGutterFactor\FontSizeUnit - \textwidth\relax
+  \ifdim\dimen14<1pt \dimen14=0pt \fi % only rounding error from the halving
+  \dimen13=0pt
+  \ifdim\dimen14>0pt
+    \ifnum\mainBodyColumns=2 \dimen13=0.5\dimen14 % margin notes on both sides
+    \else
+      \edef\st@dyside{\MarginNoteSide}%
+      \ifx\st@dyside\@uter \ifodd\pageno \ifRTL\let\st@dyside\l@ft\else\let\st@dyside\r@ght\fi
+          \else\ifRTL\let\st@dyside\r@ght\else\let\st@dyside\l@ft\fi\fi
+      \else\ifx\st@dyside\@nner \ifodd\pageno \ifRTL\let\st@dyside\r@ght\else\let\st@dyside\l@ft\fi
+          \else\ifRTL\let\st@dyside\l@ft\else\let\st@dyside\r@ght\fi\fi
+      \fi\fi
+      \ifx\st@dyside\l@ft \dimen13=\dimen14 \fi
+    \fi
+  \fi}
 \def\setn@tewidth#1{%
   \x@\let\x@\th@sins\csname note-no-insert-#1\endcsname
   \ifx\th@sins\relax % Normal footnote
-   \ifdiglot
-     \trace{d}{setn@tewidth (\show@dstat)}%
-     \@testSep{#1}%
-     \if@sep@notes
-        \ifnum 1=\ifx\c@rrdstat\empty 0\else \ifcsname column\c@rrdstat fullwidth\endcsname 1 \else 0\fi\fi
-          \n@tewidth=\csname column\c@rrdstat fullwidth\endcsname
+    \ifst@dynotes\global\n@tewidth\studyn@tewidth
+    \else
+      \ifdiglot
+        \trace{d}{setn@tewidth (\show@dstat)}%
+        \@testSep{#1}%
+        \if@sep@notes
+          \ifnum 1=\ifx\c@rrdstat\empty 0\else \ifcsname column\c@rrdstat fullwidth\endcsname 1 \else 0\fi\fi
+            \n@tewidth=\csname column\c@rrdstat fullwidth\endcsname
+          \else
+            \trace{d}{c@rrdstat currently set to '\c@rrdstat'.  No column fullwidth}%
+            \n@tewidth=\csname columnLwidth\endcsname
+          \fi
         \else
-          \trace{d}{c@rrdstat currently set to '\c@rrdstat'.  No column fullwidth}%
-          \n@tewidth=\csname columnLwidth\endcsname
+          \ifColNotes\ifnum\c@rrentcols=2\global\n@tewidth=\colwidth\else\onecolwidth{\n@tewidth}\fi
+          \else\n@tewidth=\textwidth\fi
         \fi
-     \else
-       \ifst@dynotes\global\n@tewidth=0.5\textwidth
-         \dimen9=\StudyGutterFactor\FontSizeUnit
-         \advance\n@tewidth by -0.5\dimen9
-       \else
-         \ifColNotes\ifnum\c@rrentcols=2\global\n@tewidth=\colwidth\else\onecolwidth{\n@tewidth}\fi
-         \else\n@tewidth=\textwidth\fi
-       \fi
-     \fi
-   \else
-     \ifst@dynotes\global\n@tewidth=0.5\textwidth
-       \dimen9=\StudyGutterFactor\FontSizeUnit
-       \advance\n@tewidth by -0.5\dimen9
-     \else
-       \ifColNotes\ifnum\c@rrentcols=2\global\n@tewidth=\colwidth\else\onecolwidth{\n@tewidth}\fi
-       \else\n@tewidth=\textwidth\fi
-     \fi
-   \fi
-   \trace{d}{setn@tewidth #1(\c@rrdstat)->\the\n@tewidth}%
+      \else
+        \ifColNotes\ifnum\c@rrentcols=2\global\n@tewidth=\colwidth\else\onecolwidth{\n@tewidth}\fi
+        \else\n@tewidth=\textwidth\fi
+      \fi
+      \trace{d}{setn@tewidth #1(\c@rrdstat)->\the\n@tewidth}%
+    \fi
   \else
     %Assume that the note will be inserted using the current text width.
     \ifnum\c@rrentcols=1 \onecolwidth{\n@tewidth}\else

@@ -54,7 +54,7 @@
 \OuterGutter{paper/ifoutergutter}
 \def\DefaultSpaceBeside{{{texpert/cutouterpadding} pt}}
 \noinkinmargin{footer/noinkinmargin}
-\marginnoteswidth = \dimexpr {paper/marginnoteswidth}mm + {texpert/marginnotesgap}pt \relax
+{paper/ifmarginnotes}\marginnoteswidth = \dimexpr {paper/marginnoteswidth}mm + {texpert/marginnotesgap}pt \relax
 \marginnotesgap = {texpert/marginnotesgap}pt
 \def\MarginNoteSide{{{paper/marginnotespos}}}
 

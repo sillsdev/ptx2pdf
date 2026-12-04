@@ -118,6 +118,7 @@ The template lookup lives in a small `TemplateList` class in a new `configtempla
 ## Shipped starter set
 Start with 4–6 templates, each cut down from a real config:
 - Pew Bible A5 2-col (`pewA5`)
+- Pew Bible A5 booklet (`pewA5Booklet`): `pewA5` printed 2-up on A4. Its preview is one landscape sheet: a book's last page on the left, a full page on the right
 - Mobile phone (`mobile`), from BSB_1's mobile config: 70×140 mm, one column, `\add` in a slanted (faux italic) body font
 - NT portion A5 1-col
 - Large print
