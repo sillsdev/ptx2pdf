@@ -7,7 +7,7 @@ Decisions so far:
 - Templates ship with PTXprint, and organisations can add their own.
 - A template only ever **creates a new config**. Changing an existing config stays with Import Settings.
 - **Configs and templates share one namespace.** `-c NAME` uses the config NAME if it exists. If it doesn't and a template NAME exists, the config is created from that template and saved. There is no `--template` flag, no `--readonly` mode and no CLI listing.
-- **Font:** Settings.xml `DefaultFont` is the first candidate, then the LDML, then the Language Font Finder. Every candidate is checked for coverage.
+- **Font:** if Settings.xml has a `DefaultFont`, that is the font, without any check: the project's text is edited in it, so it covers the text, and the person choosing the template has it. Only without one are the fonts in `shared/fonts`, the LDML and the Language Font Finder tried, each checked for coverage.
 - **Size and spacing:** set by **measuring the project's own text**, as `dbl2ptx` already does. The result is then scaled by Settings.xml `DefaultFontSize`/12 when that is set.
 
 - The Configuration Wizard is out of scope.
@@ -45,18 +45,18 @@ Rules for template content:
 1. **Shipped:** `resources/templates/<id>/`, found through `getResourcesDir()` (`utils.py:842`).
    - Add a `getfiles('resources', ...)` line for it to `ptxprint.spec` (beside `:390`/`:404`).
    - Check that the Linux `/usr/share/ptx2pdf/resources` install picks it up.
-2. **User:** `appdirs.user_data_dir("ptxprint","SIL")/templates/<id>/`. Both "Save as Template" and installed add-ons write here.
+2. **User:** `appdirs.user_data_dir("ptxprint","SIL")/templates/<id>/`. Installed add-ons write here.
 
 **Organisation templates are add-on zips**, so there is no special folder or setting.
 - An add-on is a `.zip` with a top-level `templates/` folder (one `<id>/` per template). Later it could also carry other user-data folders.
-- **Installing:** a new `installAddon(zipfile)` in `utils.py` expands the add-on into the user data dir.
+- **Installing:** `installAddon(zipfile)` in `configtemplates.py` expands the add-on into the user data dir.
   - It accepts only known top-level folders (`templates/`) and refuses absolute paths or `..`.
   - It replaces any same-id template already installed.
   - It returns the ids it installed.
 - **Where to install from:**
   - CLI: `--addon FILE.zip` (repeatable), which runs before anything else.
   - GUI: an "Add Templates…" file button in the New Config dialog (below).
-- **Precedence:** a user template with the same id as a shipped one replaces it, so a house style wins. The dialog shows whether each template is shipped or user.
+- **Precedence:** a user template with the same id as a shipped one replaces it, so a house style wins.
 
 ## Text-fitting pipeline (new module `python/lib/ptxprint/fontfit.py`)
 It fits the font, size and spacing to the project's writing system. The name avoids "localise", which suggests UI translation. Move the generic pieces out of `dbl2ptx.py` into `fontfit.py`, and have dbl2ptx import them with no behaviour change:
@@ -70,21 +70,21 @@ Then add:
   - `bl_fontR` (with features and digit mapping), followed by `onFontChanged` for B/I/BI
   - `s_fontsize`, `s_linespacing`, `c_lockFontSize2Baseline=False`
   - It leaves out any widget listed in `keep`.
-- **Font order:** `projectInfo` puts Settings.xml `DefaultFont` (`ptsettings.py:211`, raw, before the LDML override at `:103-109`) first in `info.fonthints`, ahead of the LDML fonts. `findFont` already tries hints in order before the LFF.
+- **Font order:** `projectInfo` puts Settings.xml `DefaultFont` (raw, before the LDML override in `ptsettings.py`) first in `info.fonthints`. `findFont(..., preferred=("Settings.xml",))` takes it as it is: no coverage check, and if it isn't installed here the template's size and spacing are kept.
 - **Paratext size ratio:** when Settings.xml has `DefaultFontSize`, multiply the measured size and line spacing by `DefaultFontSize/12`.
   - It is applied after measurement, so the gap stays in proportion.
   - The report notes it.
   - **To check in testing:** projects that already enlarge a small-looking script in Paratext may come out too big, because measurement already corrects for that. If so, cap the ratio or drop it.
 - **Style fonts:** check each `FontName` in the template's sty files against the text with `fontCoverage`. Drop any that lack coverage, so that style falls back to the body font. The report says which were dropped.
-- **No text yet** (a new project): build the clusters from the LDML exemplar characters, and from the project's `DefaultFont` if needed. If there are neither, keep the template's size and spacing, with a warning.
+- **No text yet** (a new project): the size is the template's `textsize`, and the lines are set solid: line spacing = (hhea ascent + descent) / upem × size. The Paratext size ratio still applies.
 - **`-N`/no internet:** skip the Language Font Finder and use local and hint fonts only.
 - **Downloaded fonts** go to `<prj>/shared/fonts`, as in dbl2ptx.
 - **Report:** return the `info.report` notes (font, source, size, spacing reasoning). They go to the log and to the GUI result message.
 
 ## Creating the config (`view.py`)
-Add `ViewModel.createConfigFromTemplate(tid, cfgname, defines=None, save=True)`. Steps:
-1. Refuse if `cfgname` already exists.
-2. Copy the template files into `project.srcPath(cfgname)` with `createConfigDir`.
+Add `ViewModel.createConfigFromTemplate(tid, cfgname=None, nointernet=False)`. Steps:
+1. Refuse if `cfgname` already has a `ptxprint.cfg`.
+2. `Template.copyTo(project.createConfigDir(cfgname))` (in `configtemplates.py`) copies the template's files and adds the `[config]`/`[project]` sections.
 3. Fix project id, config name and paths with `_adaptCopiedConfig` (`view.py:705`).
 4. `setConfigId(cfgname)`.
 5. Apply `fitSettings`, then any `-D` defines.
@@ -105,18 +105,20 @@ The template lookup lives in a small `TemplateList` class in a new `configtempla
 - **Rename the button:** `b_saveAsNewConfig` becomes "New Configuration…" (tooltip and label; the widget id stays).
 - **Its dialog** `dlg_configName` (`onSaveAsNewConfig`, `gtkview.py:4661`) gains a "Start from" list above the name field:
   - The first row is "A copy of the current configuration (<name>)". It is selected by default and behaves as today.
-  - Then one row per template (name, description, shipped/user), with a preview image when the template has one.
-  - Choosing a template pre-fills the name with the template id if the field is empty.
+  - Then one row per template, by name only.
+  - Beside the list, the chosen row's description, and below it its `preview.png` (up to 300 px), both changing as the selection moves.
+  - The config name follows the chosen template's id until the user types a name of their own.
+  - Previews are 300 px high, taken from a page of a real print that has both prose and poetry.
   - An "Add Templates…" button picks an add-on zip, runs `installAddon` and refreshes the list.
 - **On OK with a template chosen:** run `createConfigFromTemplate` in place of the copy path, switch to the new config, and show the fitting report.
   - "Replace it if it already exists" still works: it deletes the old config, then builds it fresh from the template.
-- "Save as Template…" (for org admins), with a CLI equivalent `-A saveAsTemplate`. It writes the current config to the user templates folder:
-  - It strips files and vars by the rules above.
-  - It computes `textsize`/`gap` by measuring this project's text in this config's font. This is the inverse of `sizeFromMeasurement`, so the template records the intent, not the Latin numbers.
+- The button shows at every UI level, so the whole dialog (including the template list) is in `_ui_minimal`.
+- No "Save as Template": templates are made by hand, by cutting a real config down to its layout keys.
 
 ## Shipped starter set
-Start with 4–6 templates. Their sizes come from real configs, run through Save as Template:
-- Pew Bible A5 2-col
+Start with 4–6 templates, each cut down from a real config:
+- Pew Bible A5 2-col (`pewA5`)
+- Mobile phone (`mobile`), from BSB_1's mobile config: 70×140 mm, one column, `\add` in a slanted (faux italic) body font
 - NT portion A5 1-col
 - Large print
 - Team-check draft (wide margins, single column, hide empty verses)
@@ -124,17 +126,16 @@ Start with 4–6 templates. Their sizes come from real configs, run through Save
 
 ## Phasing
 1. Move the pipeline to `fontfit.py` (dbl2ptx tests must still pass). Add `TemplateList`, `createConfigFromTemplate`, `-c` creating from a template, `--addon`/`installAddon`, and one shipped template.
-2. Settings.xml font-first and the size ratio, the style-font coverage check, and the no-text fallback.
-3. The New Configuration dialog changes, Save as Template, and the starter set.
+2. Settings.xml font used as is, the no-text fallback (set solid), the dialog at Minimal UI level, `Template.copyTo`, the mobile template. Later: the style-font coverage check.
+3. The rest of the starter set.
 
 ## Critical files
 - `python/lib/ptxprint/dbl2ptx.py`: source of the moved functions
-- new `python/lib/ptxprint/fontfit.py` and `python/lib/ptxprint/configtemplates.py`
+- new `python/lib/ptxprint/fontfit.py` and `python/lib/ptxprint/configtemplates.py` (`TemplateList`, `Template.copyTo`, `installAddon`)
 - new `resources/templates/`
-- `python/lib/ptxprint/utils.py`: `installAddon`
 - `python/lib/ptxprint/view.py`: `createConfigFromTemplate`, reusing `_adaptCopiedConfig`, `createConfigDir`, `onFontChanged` and `saveConfig`
 - `python/lib/ptxprint/main.py`: `--addon` and the template fallback before `setConfigId`
-- `python/lib/ptxprint/gtkview.py` and `ptxprint.glade`: the button rename, the `dlg_configName` template list, and Save as Template
+- `python/lib/ptxprint/gtkview.py` and `ptxprint.glade`: the button rename, and the `dlg_configName` template list
 - `ptxprint.spec`: packaging of `resources/templates`
 
 ## Verification

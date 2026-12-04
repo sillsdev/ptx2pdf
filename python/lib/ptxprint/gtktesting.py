@@ -64,8 +64,26 @@ def _picRows(view, keys):
     return res
 
 # Lists whose selection is recorded and replayed: how to name the selected rows, and find them again
-_selectables = {"tv_picListEdit": _picKeys}
-_selectableRows = {"tv_picListEdit": _picRows}
+def _cfgTemplateKeys(view, sel):
+    """ The template chosen in the New Configuration dialog ("" for a copy of the current config) """
+    model, it = sel.get_selected()
+    return [model.get_value(it, 0)] if it is not None else []
+
+def _cfgTemplateRows(view, keys):
+    """ The New Configuration dialog's rows for these template ids """
+    model = view.builder.get_object("tv_cfgTemplates").get_model()
+    res = []
+    for k in keys:
+        for r in model:
+            if r[0] == k:
+                res.append(r.iter)
+                break
+        else:
+            raise ValueError(f"There is no template {k} in the New Configuration dialog")
+    return res
+
+_selectables = {"tv_picListEdit": _picKeys, "tv_cfgTemplates": _cfgTemplateKeys}
+_selectableRows = {"tv_picListEdit": _picRows, "tv_cfgTemplates": _cfgTemplateRows}
 # Pop-up menus made in code: the widget they belong to, and how to make the menu again. Their
 # items are named mi_..., and choosing one is recorded as [owner, "menu", item name].
 _menus = {"tv_picListEdit": lambda view: view.picListView.buildMenu()}
@@ -379,8 +397,9 @@ class GtkTester:
                          + ", ".join(i.get_name() for i in menu.get_children() if i.get_name().startswith("mi_")))
 
     def _select(self, w, *keys):
-        rows = _selectableRows[w](self.view, keys)
         def doit():
+            # find the rows when they are selected: the list may be filled again before then
+            rows = _selectableRows[w](self.view, keys)
             sel = self.view.builder.get_object(w).get_selection()
             sel.unselect_all()
             for it in rows:
@@ -798,6 +817,10 @@ class GtkTester:
             self.messages.append((idx - 1, msg))
             print(f"Message at event {idx-1}: {msg}")
         self.view.doError = doError
+        def msgInfo(title, text=""):
+            # something to read, such as how a template was fitted: not a message the test checks
+            print(f"Information at event {getattr(self, 'runeventidx', 0) - 1}: {title}")
+        self.view.msgInfo = msgInfo
 
     def handlerError(self, tp, value, tb):
         """ Takes the place of the view's sys.excepthook during a replay: an exception in a

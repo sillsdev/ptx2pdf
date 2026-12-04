@@ -2144,11 +2144,11 @@ Jonathan Kew (author of XeTeX + sfm2pdf)</property>
     </child>
   </object>
   <object class="GtkDialog" id="dlg_configName">
-    <property name="width-request">270</property>
+    <property name="width-request">580</property>
     <property name="height-request">100</property>
     <property name="can-focus">False</property>
     <property name="valign">start</property>
-    <property name="title" translatable="yes">PTXprint: Save Current Configuration As...</property>
+    <property name="title" translatable="yes">PTXprint: New Configuration</property>
     <property name="resizable">False</property>
     <property name="modal">True</property>
     <property name="window-position">center-on-parent</property>
@@ -2172,6 +2172,23 @@ Jonathan Kew (author of XeTeX + sfm2pdf)</property>
             <property name="margin-bottom">6</property>
             <property name="layout-style">end</property>
             <child>
+              <object class="GtkButton" id="btn_addTemplates">
+                <property name="label" translatable="yes">Add Templates...</property>
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="receives-default">False</property>
+                <property name="tooltip-text" translatable="yes">Add the templates in an add-on ZIP file
+to the list.</property>
+                <signal name="clicked" handler="onAddTemplatesClicked" swapped="no"/>
+              </object>
+              <packing>
+                <property name="expand">True</property>
+                <property name="fill">True</property>
+                <property name="position">0</property>
+                <property name="secondary">True</property>
+              </packing>
+            </child>
+            <child>
               <object class="GtkButton" id="btn_cfg_ok">
                 <property name="label">OK</property>
                 <property name="visible">True</property>
@@ -2184,7 +2201,7 @@ Jonathan Kew (author of XeTeX + sfm2pdf)</property>
               <packing>
                 <property name="expand">True</property>
                 <property name="fill">True</property>
-                <property name="position">0</property>
+                <property name="position">1</property>
               </packing>
             </child>
             <child>
@@ -2198,7 +2215,7 @@ Jonathan Kew (author of XeTeX + sfm2pdf)</property>
               <packing>
                 <property name="expand">True</property>
                 <property name="fill">True</property>
-                <property name="position">1</property>
+                <property name="position">2</property>
               </packing>
             </child>
           </object>
@@ -2217,13 +2234,146 @@ Jonathan Kew (author of XeTeX + sfm2pdf)</property>
               <object class="GtkBox">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="halign">center</property>
+                <property name="margin-start">6</property>
+                <property name="margin-end">6</property>
+                <property name="margin-top">10</property>
+                <property name="orientation">vertical</property>
+                <property name="spacing">4</property>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="halign">start</property>
+                    <property name="label" translatable="yes">Start from:</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="spacing">12</property>
+                    <child>
+                      <object class="GtkScrolledWindow">
+                        <property name="width-request">220</property>
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="hscrollbar-policy">never</property>
+                        <property name="shadow-type">in</property>
+                        <child>
+                          <object class="GtkTreeView" id="tv_cfgTemplates">
+                            <property name="visible">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="tooltip-text" translatable="yes">Choose what the new configuration starts from:
+a copy of the current one, or a template
+that is fitted to this project's text.</property>
+                            <property name="model">ls_cfgTemplates</property>
+                            <property name="headers-visible">False</property>
+                            <property name="enable-search">False</property>
+                            <child internal-child="selection">
+                              <object class="GtkTreeSelection">
+                                <signal name="changed" handler="onCfgTemplateChanged" swapped="no"/>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkTreeViewColumn">
+                                <property name="expand">True</property>
+                                <child>
+                                  <object class="GtkCellRendererText">
+                                    <property name="wrap-mode">word</property>
+                                    <property name="wrap-width">200</property>
+                                  </object>
+                                  <attributes>
+                                    <attribute name="text">1</attribute>
+                                  </attributes>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                        <property name="position">0</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">6</property>
+                        <child>
+                          <object class="GtkLabel" id="l_cfgTemplateDesc">
+                            <property name="width-request">300</property>
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">start</property>
+                            <property name="valign">start</property>
+                            <property name="wrap">True</property>
+                            <property name="ellipsize">end</property>
+                            <property name="max-width-chars">40</property>
+                            <property name="lines">4</property>
+                            <property name="xalign">0</property>
+                            <property name="yalign">0</property>
+                          </object>
+                          <packing>
+                            <property name="expand">False</property>
+                            <property name="fill">True</property>
+                            <property name="position">0</property>
+                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkImage" id="img_cfgTemplatePreview">
+                            <property name="width-request">300</property>
+                            <property name="height-request">300</property>
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">center</property>
+                            <property name="valign">start</property>
+                          </object>
+                          <packing>
+                            <property name="expand">True</property>
+                            <property name="fill">True</property>
+                            <property name="position">1</property>
+                          </packing>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">1</property>
+                      </packing>
+                    </child>
+                  </object>
+                  <packing>
+                    <property name="expand">True</property>
+                    <property name="fill">True</property>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </object>
+              <packing>
+                <property name="expand">True</property>
+                <property name="fill">True</property>
+                <property name="position">0</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
                 <property name="margin-left">6</property>
                 <property name="margin-right">6</property>
                 <property name="margin-start">6</property>
                 <property name="margin-end">6</property>
                 <property name="margin-top">10</property>
-                <property name="margin-bottom">10</property>
+                <property name="margin-bottom">4</property>
                 <property name="spacing">6</property>
                 <child>
                   <object class="GtkLabel">
@@ -2258,14 +2408,13 @@ are supported using: a-z A-Z, 0-9,
 parentheses, underscores and hyphens.
 Spaces are not permitted.</property>
                     <property name="max-length">30</property>
-                    <property name="width-chars">30</property>
                     <property name="input-purpose">terminal</property>
                     <signal name="changed" handler="onConfigNameChanged" swapped="no"/>
                     <signal name="focus-out-event" handler="onCfgFocusOutEvent" swapped="no"/>
                     <signal name="key-release-event" handler="onConfigKeyPressed" swapped="no"/>
                   </object>
                   <packing>
-                    <property name="expand">False</property>
+                    <property name="expand">True</property>
                     <property name="fill">True</property>
                     <property name="position">1</property>
                   </packing>
@@ -2274,40 +2423,70 @@ Spaces are not permitted.</property>
               <packing>
                 <property name="expand">False</property>
                 <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkLabel" id="l_configNameMsg">
-                <property name="height-request">34</property>
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="halign">end</property>
-                <property name="valign">start</property>
-                <property name="margin-end">10</property>
-                <property name="label" translatable="yes">Do not use spaces or special characters</property>
-                <property name="yalign">0</property>
-                <attributes>
-                  <attribute name="foreground" value="#bfbf1c1c2828"/>
-                </attributes>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
                 <property name="position">1</property>
               </packing>
             </child>
             <child>
-              <object class="GtkCheckButton" id="c_overwriteConfig">
-                <property name="label" translatable="yes">Replace it if it already exists</property>
+              <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">False</property>
-                <property name="tooltip-text" translatable="yes">If a configuration with this name already exists, delete it and save the current settings in its place.
+                <property name="can-focus">False</property>
+                <property name="margin-start">6</property>
+                <property name="margin-end">6</property>
+                <property name="margin-bottom">6</property>
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkCheckButton" id="c_overwriteConfig">
+                    <property name="label" translatable="yes">Replace it if it already exists</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">False</property>
+                    <property name="tooltip-text" translatable="yes">If a configuration with this name already exists, delete it and save the current settings in its place.
 (Useful for tests and tutorials that make a fresh copy each time they run.)</property>
-                <property name="margin-start">10</property>
-                <property name="draw-indicator">True</property>
-                <signal name="toggled" handler="onOverwriteConfigToggled" swapped="no"/>
+                    <property name="valign">center</property>
+                    <property name="draw-indicator">True</property>
+                    <signal name="toggled" handler="onOverwriteConfigToggled" swapped="no"/>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkScrolledWindow" id="scr_configNameMsg">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="hscrollbar-policy">external</property>
+                    <property name="vscrollbar-policy">external</property>
+                    <child>
+                      <object class="GtkViewport">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="shadow-type">none</property>
+                        <child>
+                          <object class="GtkLabel" id="l_configNameMsg">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="halign">end</property>
+                            <property name="valign">center</property>
+                            <property name="label" translatable="yes">Do not use spaces or special characters</property>
+                            <property name="justify">right</property>
+                            <property name="wrap">True</property>
+                            <property name="xalign">1</property>
+                            <attributes>
+                              <attribute name="foreground" value="#bfbf1c1c2828"/>
+                            </attributes>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                  <packing>
+                    <property name="expand">True</property>
+                    <property name="fill">True</property>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -5287,6 +5466,14 @@ of the chapter.</property>
         <col id="1">ornaments</col>
       </row>
     </data>
+  </object>
+  <object class="GtkListStore" id="ls_cfgTemplates">
+    <columns>
+      <!-- column-name id -->
+      <column type="gchararray"/>
+      <!-- column-name name -->
+      <column type="gchararray"/>
+    </columns>
   </object>
   <object class="GtkListStore" id="ls_chklstFilter">
     <columns>
@@ -17498,11 +17685,12 @@ the Notes field below.</property>
                                         <property name="homogeneous">True</property>
                                         <child>
                                           <object class="GtkButton" id="b_saveAsNewConfig">
-                                            <property name="label">gtk-save-as</property>
+                                            <property name="label" translatable="yes">New Configuration...</property>
                                             <property name="visible">True</property>
                                             <property name="can-focus">True</property>
                                             <property name="receives-default">True</property>
-                                            <property name="tooltip-text" translatable="yes">Save the current settings as a new Configuration.
+                                            <property name="tooltip-text" translatable="yes">Make a new Configuration, as a copy of
+the current one or from a template.
 
 When the Paratext project is shared through
 Send/Recv, all saved configurations will be
@@ -17510,8 +17698,6 @@ also made available to other PTXprint users
 of the same Paratext project.</property>
                                             <property name="margin-top">6</property>
                                             <property name="margin-bottom">6</property>
-                                            <property name="use-stock">True</property>
-                                            <property name="always-show-image">True</property>
                                             <signal name="clicked" handler="onSaveAsNewConfig" swapped="no"/>
                                           </object>
                                           <packing>

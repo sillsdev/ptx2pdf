@@ -743,6 +743,34 @@ class ViewModel:
         with open(cfgpath, "w", encoding="utf-8") as outf:
             config.write(outf)
 
+    def createConfigFromTemplate(self, tid, cfgname=None, nointernet=False):
+        """ Makes a new config in this project from a template, fits its font, size and spacing to
+            the project's text, saves it and switches to it. Returns the fitting report as a list
+            of (setting, value, source). Raises ValueError if the template is unknown or the
+            config already exists. """
+        from ptxprint.configtemplates import TemplateList
+        if cfgname is None:
+            cfgname = tid
+        tpl = TemplateList().find(tid)
+        if tpl is None:
+            raise ValueError(_("Can't find a template called {}").format(tid))
+        self.project.findConfigs(self.project.path)
+        # the folder, not the project's list: a config just deleted (to replace it) is still listed
+        if os.path.exists(os.path.join(self.project.srcPath(cfgname), "ptxprint.cfg")):
+            raise ValueError(_("Config {} already exists in project {}").format(cfgname, self.project.prjid))
+        if self.readOnly:
+            raise ValueError(_("Can't make config {} from a template in read-only mode").format(cfgname))
+        cfgfile = tpl.copyTo(self.project.createConfigDir(cfgname))
+        self._adaptCopiedConfig(cfgfile, cfgname, self.project, cfgname)
+        self.setConfigId(cfgname)
+        from ptxprint.fontfit import fitSettings, applyFitted
+        settings, report = fitSettings(self, tpl.meta, nointernet=nointernet)
+        applyFitted(self, settings)
+        self.saveConfig(force=True)
+        for k, v, src in report:
+            logger.info(f"Template {tid}: {k} = {v} ({src})")
+        return report
+
     def applyConfig(self, oldcfg, newcfg, action=None, moving=False, newprj=None, nobase=False, skipvars=False):
         """ skipvars: when copying to another project, leave that project's own language-specific
             variable values alone (a new config there gets none, rather than ours) """

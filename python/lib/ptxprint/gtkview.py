@@ -62,6 +62,7 @@ from ptxprint.multiprint import MultiPrint
 from ptxprint.bookProgressDlg import BookProgressDialog
 from ptxprint.wizards.cover.coverwizard import CoverWizardApp
 from ptxprint.wizards.configuration import launchWizard
+from ptxprint.configtemplates import TemplateList, installAddon
 
 import ptxprint.scriptsnippets as scriptsnippets
 import configparser, logging, threading, time
@@ -181,6 +182,8 @@ fr_scope l_project fcb_project l_projectFullName r_book_single ecb_book
 l_chapfrom l_chapto t_chapfrom t_chapto 
 r_book_multiple btn_chooseBooks ecb_booklist 
 fr_savedLayout l_cfgName ecb_savedConfig t_savedConfig btn_saveConfig btn_lockunlock t_password
+t_configName l_configNameMsg c_overwriteConfig btn_cfg_ok btn_cfg_cancel tv_cfgTemplates btn_addTemplates
+l_cfgTemplateDesc img_cfgTemplatePreview scr_configNameMsg
 tb_Layout lb_Layout
 fr_pageSetup l_pageSize ecb_pagesize l_fontsize s_fontsize
 fr_2colLayout c_doublecolumn gr_doubleColumn c_verticalrule 
@@ -217,7 +220,7 @@ c_verseNumbers c_preventorphans c_hideEmptyVerses c_elipsizeMissingVerses
 # bx_fnOptions bx_xrOptions 
 _ui_basic = """
 btn_runTutorial
-t_configName l_configNameMsg c_overwriteConfig l_projectNameMsg btn_cfg_ok btn_cfg_cancel
+l_projectNameMsg
 r_book_module btn_chooseBibleModule lb_bibleModule
 btn_locateDBLbundle t_DBLprojName 
 lb_DBLbundleFilename lb_DBLbundleNameDesc lb_DBLdownloads lb_openBible
@@ -1242,7 +1245,7 @@ class GtkViewModel(ViewModel):
                     self.finddata[node.text.lower()] = (nid, 1 if  n == "tooltip-text" else 4)
                 if n == 'name':
                     self.widgetnames[nid] = node.text
-            if node.get('name') in ('pixbuf', 'icon', 'logo'):
+            if node.tag == "property" and node.get('name') in ('pixbuf', 'icon', 'logo'):
                 node.text = os.path.join(pycodedir(), node.text)
             if node.tag == "object":
                 nid = node.get('id')
@@ -2507,6 +2510,7 @@ class GtkViewModel(ViewModel):
         return Gtk.Buildable.get_name(widget)       # because I can never remember this incantation
 
     def onDestroy(self, btn, *a):
+        self.closing = True     # timers still waiting must leave the windows alone
         if self.testing is not None:
             self.testing.finalise()
         replayer = getattr(self, 'replayer', None)
@@ -4660,20 +4664,124 @@ class GtkViewModel(ViewModel):
 
     def onSaveAsNewConfig(self, w):
         self.set("t_configName", "")
+        self.autoCfgName = ""       # the name filled in from a template, until the user types their own
         self.set("c_overwriteConfig", False)    # replacing must be chosen afresh each time
+        self.fillCfgTemplates()
         dialog = self.builder.get_object("dlg_configName")
         response = dialog.run()
         if response == Gtk.ResponseType.OK:
             cfg = self.get("t_configName")
-            if not self.replaceConfigFor(cfg):
+            tid = self.chosenCfgTemplate()
+            if tid:
                 dialog.hide()
-                return
-            self.set("ecb_savedConfig", cfg)
-            self.doConfigNameChange(cfg)
-            self.changed()
-            self.onSaveConfig(None)
-            self.updateConfigIdentity(cfg)
+                self.newConfigFromTemplate(tid, cfg)
+            elif self.replaceConfigFor(cfg):
+                self.set("ecb_savedConfig", cfg)
+                self.doConfigNameChange(cfg)
+                self.changed()
+                self.onSaveConfig(None)
+                self.updateConfigIdentity(cfg)
         dialog.hide()
+
+    def fillCfgTemplates(self, selectid=""):
+        """ List what a new configuration can start from (a copy of this one, or a template),
+            with selectid chosen, or the copy if it is not there """
+        self.cfgTemplates = TemplateList()     # before the list changes: changing it shows the chosen one
+        # changing text doesn't resize the dialog
+        self.fixLabelSize("l_cfgTemplateDesc")
+        self.fixLabelSize("l_configNameMsg", 2, "scr_configNameMsg", chars=44)
+        ls = self.builder.get_object("ls_cfgTemplates")
+        ls.clear()
+        chosen = ls.append(["", _("A copy of the current configuration ({})").format(self.cfgid or "Default")])
+        for t in self.cfgTemplates.list():
+            it = ls.append([t.id, t.name])
+            if t.id == selectid:
+                chosen = it
+        self.builder.get_object("tv_cfgTemplates").get_selection().select_iter(chosen)
+        self.showCfgTemplate()
+
+    def fixLabelSize(self, wid, numlines=None, holder=None, chars=None):
+        """ Make a label (or the holder it sits in) as tall as numlines lines (by default the
+            label's maximum number of lines), and as wide as chars characters if given, in the
+            label's font, whatever text it has """
+        label = self.builder.get_object(wid)
+        lines = label.create_pango_layout("\n".join(["X"] * (numlines or label.get_lines())))
+        w = self.builder.get_object(holder) if holder else label
+        width = w.get_size_request()[0]
+        if chars:
+            charwidth = label.get_pango_context().get_metrics(None, None).get_approximate_char_width()
+            width = chars * charwidth // Pango.SCALE
+        w.set_size_request(width, lines.get_pixel_size()[1])
+
+    def showCfgTemplate(self):
+        """ Show the description and picture of what the new configuration starts from """
+        tid = self.chosenCfgTemplate()
+        tpl = self.cfgTemplates.find(tid) if tid else None
+        if tpl is None:
+            desc = _("The new configuration starts as a copy of the current one ({}).").format(self.cfgid or "Default")
+        else:
+            desc = tpl.description
+        self.builder.get_object("l_cfgTemplateDesc").set_text(desc)
+        img = self.builder.get_object("img_cfgTemplatePreview")
+        pixbuf = None
+        if tpl is not None and tpl.preview is not None:
+            try:
+                pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(tpl.preview), 300, 300, True)
+            except GLib.Error:
+                pass
+        if pixbuf is None:
+            img.clear()
+        else:
+            img.set_from_pixbuf(pixbuf)
+
+    def chosenCfgTemplate(self):
+        """ The id of the template a new configuration starts from, or "" for a copy of this one """
+        model, it = self.builder.get_object("tv_cfgTemplates").get_selection().get_selected()
+        return model.get_value(it, 0) if it is not None else ""
+
+    def onCfgTemplateChanged(self, sel):
+        self.showCfgTemplate()
+        tid = self.chosenCfgTemplate()
+        if self.get("t_configName") in ("", getattr(self, "autoCfgName", "")):
+            self.set("t_configName", tid)
+            self.autoCfgName = tid
+        self.checkNewConfigName()
+
+    def onAddTemplatesClicked(self, btn):
+        zipfiles = self.fileChooser(_("Select an add-on ZIP file of templates"),
+                filters={"ZIP files": {"pattern": "*.zip", "mime": "application/zip", "default": True}},
+                multiple=False)
+        if not zipfiles:
+            return
+        try:
+            ids = installAddon(str(zipfiles[0]))
+        except (ValueError, OSError, BadZipFile) as e:
+            self.doError(_("Could not add the templates in {}").format(zipfiles[0]), secondary=str(e))
+            return
+        self.fillCfgTemplates(ids[0] if ids else "")
+
+    def newConfigFromTemplate(self, tid, cfg):
+        """ Make the configuration cfg from template tid, switch to it, and say how it was fitted
+            to this project """
+        cpath = self.project.srcPath(cfg) if cfg else None
+        if cfg == self.cfgid and self.get("c_overwriteConfig") and cpath is not None and os.path.exists(cpath):
+            # leave the config we are in before it is replaced
+            self.updateProjectSettings(self.project.prjid, self.project.guid, saveCurrConfig=False,
+                                       configName="Default", readConfig=True)
+            if self.cfgid == cfg:
+                self.doStatus(_("Could not switch to the Default configuration, so nothing was made."), warning=True)
+                return
+        if not self.replaceConfigFor(cfg):
+            return
+        try:
+            report = self.createConfigFromTemplate(tid, cfg)
+        except ValueError as e:
+            self.doError(_("Could not make the configuration {}").format(cfg), secondary=str(e))
+            return
+        self.updateSavedConfigList()
+        self.updateConfigIdentity(cfg)
+        lines = ["{}: {} ({})".format(k, v, src) for k, v, src in report]
+        self.msgInfo(_("Made the configuration {} from the template {}").format(cfg, tid), "\n".join(lines))
 
     def setPrjid(self, prjid, prjguid, saveCurrConfig=False, startup=False):
         if not self.initialised:
@@ -4934,7 +5042,9 @@ class GtkViewModel(ViewModel):
             if cfg == self.cfgid:
                 if self.get("c_overwriteConfig"):
                     src = self.configSource(cfg)
-                    if src is not None:
+                    if self.chosenCfgTemplate():
+                        msg = _("That is the configuration you are in.\nIt will be made again from the template.")
+                    elif src is not None:
                         msg = _("That is the configuration you are in.\nIt will be made again from {}.").format(src)
                     else:
                         msg = _("That is the configuration you are in.\nIts current settings will be saved.")
@@ -5820,6 +5930,17 @@ class GtkViewModel(ViewModel):
         response = dialog.run()
         dialog.destroy()
         return True if response == Gtk.ResponseType.YES else False
+
+    def msgInfo(self, title, text=""):
+        """ Show the user something to read, and wait until they close it """
+        win = getattr(self.mainapp, "win", None)
+        if win and not isinstance(win, Gtk.Window):
+            win = win.get_toplevel() if hasattr(win, "get_toplevel") else None
+        dialog = Gtk.MessageDialog(parent=win, flags=Gtk.DialogFlags.MODAL, type=Gtk.MessageType.INFO, buttons=Gtk.ButtonsType.OK, message_format=title)
+        if text:
+            dialog.format_secondary_text(text)
+        dialog.run()
+        dialog.destroy()
 
     def onOpenOutputFolderclicked(self, w):
         startfile(self.project.printPath(None))
@@ -7707,7 +7828,7 @@ Thank you,
         """Repeatedly calls present() on the main window to ensure it gets focus."""
         state = {'count': 3}
         def present():
-            if state['count'] > 0:
+            if state['count'] > 0 and not getattr(self, 'closing', False):
                 try:
                     self.mainapp.win.present()
                 except Exception as e:

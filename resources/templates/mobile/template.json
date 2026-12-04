@@ -1,0 +1,7 @@
+{
+    "name": "Mobile phone",
+    "description": "A narrow single-column page for reading on a phone screen, with small margins and notes at the foot of the page.",
+    "category": "Digital",
+    "textsize": 9.0,
+    "gap": 0.365
+}

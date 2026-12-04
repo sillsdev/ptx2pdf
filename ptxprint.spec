@@ -402,6 +402,8 @@ datas = (   [('python/lib/ptxprint/'+x, 'ptxprint') for x in
       + [(f'python/lib/ptxprint/{x}/*.*y', f'ptxprint/{x}') for x in ('unicode', 'pdf', 'printers', 'pdfrw', 'pdfrw/objects')]
       + getfiles("xetex", "ptxprint", excldirs=["bin", "tfm", "pfb"])
       + getfiles('resources', 'ptxprint', extin=['.sfm'])
+      + getfiles('resources/templates', 'ptxprint',
+                 extin=['.json', '.cfg', '.sty', '.tex', '.sfm', '.txt', '.png'])
               + [(f'src{d}/*.*', f'ptxprint/ptx2pdf{d}') for d in ('/', '/contrib', '/contrib/ornaments')]
               + [(f'src/mappings/*.map', f'ptxprint/ptx2pdf/mappings')]
       + [('python/lib/ptxprint/unicode/*.txt', 'ptxprint/unicode')]

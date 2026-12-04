@@ -217,6 +217,8 @@ def main(doitfn=None, argsline=None, retview=False, viewClass=None, argsfn=None)
     # Commonly Used Arguments
     parser.add_argument('-b', '--books', help="List of books to print")
     parser.add_argument('-c', '--config', help="Path to a configuration file")
+    parser.add_argument('--addon', action='append', default=[], metavar='FILE.zip',
+                        help="Install the templates in an add-on zip (repeatable)")
     parser.add_argument('-R', '--runs', type=int, default=0, help="Limit XeTeX runs")
     parser.add_argument('-P', '--print', action='store_true', help="Run print operation")
     parser.add_argument('-B', '--pub', action='append', default=[], help="Publication id to print (repeatable), requires -P")
@@ -401,6 +403,14 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
     from ptxprint.view import ViewModel, doError
     from ptxprint.runjob import RunJob, isLocked
     from ptxprint.project import ProjectList
+    from ptxprint.configtemplates import TemplateList, installAddon
+
+    for addon in args.addon:
+        try:
+            ids = installAddon(addon)
+        except (ValueError, OSError) as e:
+            giveUp(_("Can't install add-on {}: {}").format(addon, e))
+        print(_("Installed templates from {}: {}").format(addon, ", ".join(ids)))
 
     attach_console()
     if viewClass is None:
@@ -624,6 +634,7 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
         prjTree = ProjectList()
         prjTree.addTreedir(args.projects[0])
     project = None
+    fromtemplate = None     # the template to make the missing config from
     if args.pid:
         project = prjTree.findProject(args.pid)
         if project is None:
@@ -635,6 +646,9 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
         if args.config:
             if project is None:
                 args.config = None
+            elif args.config != "Default" and args.config not in project.configs \
+                    and TemplateList().find(args.config) is not None:
+                fromtemplate = args.config
             elif args.config != "Default" and args.config not in project.configs:
                 # Keep going with it (as before), but say so: a mistyped name otherwise goes unnoticed
                 print(f"Can't find config {args.config} in project {args.pid} ({project.srcPath(None)})")
@@ -649,13 +663,21 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
         mainw.setup_ini()
         if args.pid:
             mainw.setPrjid(args.pid, project.guid, loadConfig=False, startup=True)
-            mainw.setConfigId(args.config or "Default")
+            if fromtemplate is None:
+                mainw.setConfigId(args.config or "Default")
         if args.zip:
             mainw.set("c_usesysfonts", False)
         res = 0
         log.debug(f"Created viewmodel for {project} in {args.projects}")
         initFontCache(nofclist=args.nofontcache).wait()
         log.debug("Loaded fonts")
+        if fromtemplate is not None:
+            # after the font cache is loaded: fitting looks for fonts that cover the text
+            try:
+                mainw.createConfigFromTemplate(fromtemplate, nointernet=args.nointernet)
+            except ValueError as e:
+                giveUp(str(e))
+            print(_("Created config {} from template {}").format(mainw.cfgid, fromtemplate))
         if not retview and mainw.project is None and not isGui(args):
             giveUp(_("No project to work on. Give a project id"))
         if args.print or retview or args.cmd in ("print", "fill"):
@@ -824,7 +846,15 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
                 mainw.noInt = True
             if args.pid:
                 mainw.setPrjid(args.pid, project.guid)
-                mainw.setConfigId(args.config or "Default")
+                if fromtemplate is not None and fromtemplate not in project.configs:
+                    initFontCache(nofclist=args.nofontcache).wait()     # fitting looks for fonts
+                    try:
+                        mainw.createConfigFromTemplate(fromtemplate, nointernet=args.nointernet)
+                    except ValueError as e:
+                        print(e)
+                        mainw.setConfigId(args.config or "Default")
+                else:
+                    mainw.setConfigId(args.config or "Default")
             else:
                 mainw.setFallbackProject()
             if args.define is not None:
