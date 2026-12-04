@@ -804,6 +804,7 @@ class RunJob:
                 if tidymarginnotes(marginnotesfname, psize=tsize, top=ttop, bot=tbot, quiet=self.silent,
                                    rtl=self.info.dict.get("document/ifrtl", "false") == "true", ncols=mncols):
                     rererun = True
+                    self.rerunReasons.append("margin notes")
                     if self.maxRuns == 1:
                         self.maxRuns = 2
             for a, v in cacheexts.items():
@@ -815,7 +816,7 @@ class RunJob:
                     if numruns >= self.maxRuns or not cacheexts[a][1]:
                         self.rerunReasons.append(cacheexts[a][0])
                     else:
-                        print(_("Rerunning because the {} changed").format(v[0]))
+                        print("Rerunning because the {} changed".format(v[0]))
                         rererun = True
             delayed = os.path.join(self.tmpdir, swapext(outfname, ext=".tex", withext=".delayed"))
             if not rerun and os.path.exists(delayed):
@@ -823,7 +824,8 @@ class RunJob:
                     for l in inf.readlines():
                         if l.startswith(r"\Rerun{"):
                             rerun = rererun = True      # rererun decides whether to go round again
-                            print(_("Rerunning because the delayed file asked us to"))
+                            self.rerunReasons.append("Delayed file")
+                            print("Rerunning because the delayed file asked us to")
                             break
             if os.path.exists(tocfname):
                 tailoring = self.printer.ptsettings.getCollation()
@@ -842,7 +844,7 @@ class RunJob:
 
         rerunnable = set([v[0] for v in cacheexts.values() if v[1]])
         if self.maxRuns > 1 and numruns >= self.maxRuns and not self.res \
-                and (rererun and rerunnable.intersection(self.rerunReasons)):
+                and (rererun or rerunnable.intersection(self.rerunReasons)):
             logger.warn(f"Typesetting did not converge after {numruns} passes: {', '.join(self.rerunReasons)}")
             # lack of convergence is not an error
         if not self.res and not self.nopdf:

@@ -929,3 +929,12 @@ done: patches/unknown-markers-warning.patch.
   that is large and unsplittable in two columns may hit the same problem.
 * Popup notes no longer need this: they now split like any other note (2026-11-25). To reproduce,
   give a two-column endnote class `\interlinepenalty=10000` and put a `\penalty0` between notes.
+
+## GUI test noise (Dec 2026)
+
+* Replaying the `WSGlatin/Diglot2JN/digpics` GUI test prints "Can't set polyfraction_ in the model"
+  (twice). It comes from `PolyglotSetup.set_fraction` (`python/lib/ptxprint/gtkpolyglot.py:722-723`),
+  which calls `view.set("polyfraction_", …)` on the main and R views. Neither view has a widget or
+  model entry by that name, so `GtkViewModel.set` reports it and skips it. The test still passes. To
+  check: should the fraction be stored on the views at all (the treeview row already holds it), and
+  if it should, under which name?
