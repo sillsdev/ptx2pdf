@@ -27,6 +27,66 @@ TEXT_MARKERS = {"title": "mt1", "subtitle": "mt2", "langname": "mt3"}
 VARNAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
+def coverFontFamily(view, mkr=None):
+    """The font family cover text prints in: the cover style's font, else the marker's, else the body font.
+    Falls back to 'Sans' (Pango then finds a font with the glyphs needed)."""
+    if view is None:
+        return "Sans"
+    se = getattr(view, "styleEditor", None)
+    if mkr and se is not None:
+        for m in (f"cat:coverfront|{mkr}", f"cat:coverback|{mkr}", mkr):
+            v = se.getval(m, "FontName", None, includebase=True)
+            name = getattr(v, "name", None) or (str(v).strip() if v else "")
+            if name and not name.startswith("["):       # [file.ttf] names a file, not a family
+                return name
+    try:
+        f = view.get("bl_fontR")
+        if getattr(f, "name", None):
+            return f.name
+    except Exception:
+        pass
+    return "Sans"
+
+
+def coverTextBold(view, mkr):
+    """Whether the cover style (or the marker it is based on) is bold."""
+    se = getattr(view, "styleEditor", None) if view is not None else None
+    if se is None:
+        return mkr == "mt1"
+    for m in (f"cat:coverfront|{mkr}", mkr):
+        if se.getval(m, "Bold", None, includebase=True) is not None:
+            return True
+    return False
+
+
+# TeX sets cover headings wider than Pango measures them (synthetic bold, word spacing): on the WSG cover a
+# Telugu title line measured 72.6mm in Pango and printed 80.8mm. So wrapping is judged against a narrower width.
+TEX_WIDTH_FACTOR = 1.12
+
+
+def textLineCount(text, family, sizeMm, widthMm, bold=False):
+    """How many lines 'text' takes when TeX sets it at sizeMm in 'family' across widthMm (measured with Pango,
+    allowing for TeX setting it a little wider)."""
+    if not text or widthMm <= 0:
+        return 1
+    widthMm = widthMm / TEX_WIDTH_FACTOR
+    try:
+        ctx = PangoCairo.FontMap.get_default().create_context()
+        layout = Pango.Layout.new(ctx)
+        unit = 10.0         # work in tenths of a mm so hinting doesn't matter
+        fd = Pango.FontDescription()
+        fd.set_family(family or "Sans")
+        fd.set_absolute_size(max(0.1, sizeMm) * unit * Pango.SCALE)
+        fd.set_weight(Pango.Weight.BOLD if bold else Pango.Weight.NORMAL)
+        layout.set_font_description(fd)
+        layout.set_width(int(widthMm * unit * Pango.SCALE))
+        layout.set_wrap(Pango.WrapMode.WORD_CHAR)
+        layout.set_text(text, -1)
+        return max(1, layout.get_line_count())
+    except Exception:
+        return 1
+
+
 def zvarUsage(frtText, name):
     r"""The \periph names (outside the cover periphs) in FRTlocal.sfm text that use \zvar|name\*."""
     body = frtText.split(coverSeparator)[0]
@@ -605,11 +665,11 @@ class WorkingCoverState:
             for t in [target] + shared:
                 view.styleEditor.setval(f"cat:{t}|esb", "Alpha", 1 - opacity / 100)
             # todo: cropping images
-        for m in (('mt1', 'title'), ('mt2', 'subtitle')):
-            sz = float(view.styleEditor.getval(m[0], 'FontSize', 1.0))
-            view.styleEditor.setval(f"cat:coverfront|{m[0]}", 'FontSize', sz * getattr(self, m[1]+"_size_pct") / 100)
+        for m in (('mt1', 'title'), ('mt2', 'subtitle'), ('mt3', 'langname')):
+            sz = self.baseFontSize(view, m[0])
+            view.styleEditor.setval(f"cat:coverfront|{m[0]}", 'FontSize', self.coverFontSize(view, m[1]))
             view.styleEditor.setval(f"cat:coverfront|{m[0]}", 'Color', getattr(self, m[1]+"_color").replace("#", "x"))
-            if self.spine_enabled:
+            if self.spine_enabled and m[0] != 'mt3':
                 view.styleEditor.setval(f"cat:coverspine|{m[0]}", 'FontSize', sz * 0.65 * getattr(self, "spine_text_size_pct") / 100)
                 view.styleEditor.setval(f"cat:coverspine|{m[0]}", 'Color', getattr(self, "spine_text_color").replace("#", "x"))
         if self.hasTitle():
@@ -699,6 +759,56 @@ class WorkingCoverState:
         room = max(0.0, panelHeight - logoHeight - 2 * lineMm)
         return above, room
 
+    def frontTextArea(self, view):
+        """(height, width) in mm of the area the front cover is set in: the text area, less any box padding."""
+        pwidth, _pheight = view.calcPageSize()
+        ptToMm = 25.4 / 72.27
+        vpad = hpad = 0.0
+        for v in ("T", "B"):
+            vpad += max(0.0, float(self.getBorderVal(view, "cat:coverfront|esb", v, "Box") or 0)) * ptToMm
+        for v in ("L", "R"):
+            hpad += max(0.0, float(self.getBorderVal(view, "cat:coverfront|esb", v, "Box") or 0)) * ptToMm
+        return view.calcBodyHeight()[0] - vpad, pwidth - 2 * float(view.get("s_margins") or 0) - hpad
+
+    def baseFontSize(self, view, mkr):
+        """The FontSize (in twelfths of the body size) of the ordinary heading the cover heading is scaled from."""
+        try:
+            return float(view.styleEditor.getval(mkr, 'FontSize', 12, includebase=True) or 12)
+        except (ValueError, TypeError):
+            return 12.0
+
+    def coverFontSize(self, view, key):
+        """The cover heading's FontSize: its ordinary heading's size times the wizard's size slider."""
+        return self.baseFontSize(view, TEXT_MARKERS[key]) * getattr(self, f"{key}_size_pct") / 100
+
+    def coverFontMm(self, view, key):
+        """The size the cover heading prints at, in mm."""
+        bodyFontSize = float(view.get("s_fontsize") or 12) or 12
+        return self.coverFontSize(view, key) / 12 * bodyFontSize * 25.4 / 72.27
+
+    def frontCoverPlacement(self, view):
+        r"""Return (height, width, placed): the front text area in mm, and for each part on the cover, in order down
+        the page, (key, top, itemHeight, usfm, gap) in mm from the top of the text area, where gap is the \zgap
+        written before it (None for none). A part that can't go where asked is pushed down below the one above;
+        anything whose bottom passes 'height' won't fit on the cover."""
+        height, items = self.frontCoverGeometry(view)
+        _h, width = self.frontTextArea(view)
+        order = sorted((max(0.0, pct / 100 * (height - h)), key, h, usfm) for key, pct, h, usfm in items)
+        placed = []
+        basepos = 0.0
+        for top, key, h, usfm in order:
+            gap = None
+            if top > basepos + 1.0:     # positions are whole percentages, so ignore slivers of gap
+                gap = top - basepos
+                basepos = top
+            elif usfm.startswith(r"\fig") and placed:
+                # a picture straight after a heading belongs to the heading's paragraph and is set above it;
+                # a \zgap ends that paragraph first
+                gap = 0.0
+            placed.append((key, basepos, h, usfm, gap))
+            basepos += h
+        return height, width, placed
+
     def frontCoverGeometry(self, view):
         r"""Return (height, items) in mm for laying out the front cover.
 
@@ -706,32 +816,27 @@ class WorkingCoverState:
         and size="col" means the text width. Each item is (key, pct, itemHeight, usfm) for the parts that are
         switched on. An item's top sits at pct% of (height - itemHeight), as the wizard's preview draws it.
         """
-        pwidth, _pheight = view.calcPageSize()
-        ptToMm = 25.4 / 72.27
-        lineMm = float(view.get("s_linespacing") or 14) * ptToMm
-        bodyFontSize = float(view.get("s_fontsize") or 12) or 12
-        bodyHeight = view.calcBodyHeight()[0]
-        vpad = hpad = 0.0
-        for v in ("T", "B"):
-            vpad += max(0.0, float(self.getBorderVal(view, "cat:coverfront|esb", v, "Box") or 0)) * ptToMm
-        for v in ("L", "R"):
-            hpad += max(0.0, float(self.getBorderVal(view, "cat:coverfront|esb", v, "Box") or 0)) * ptToMm
-        height = bodyHeight - vpad
-        colWidth = pwidth - 2 * float(view.get("s_margins") or 0) - hpad
+        height, colWidth = self.frontTextArea(view)
+        lineMm = float(view.get("s_linespacing") or 14) * 25.4 / 72.27
 
-        def textHeight(mkr):
-            spacing = float(view.styleEditor.getval(f"cat:coverfront|{mkr}", "LineSpacing", 1.0, includebase=True) or 1.0)
-            fsize = float(view.styleEditor.getval(f"cat:coverfront|{mkr}", "FontSize", bodyFontSize, includebase=True) or bodyFontSize)
+        def textHeight(key):
+            mkr = TEXT_MARKERS[key]
+            spacing = float(view.styleEditor.getval(f"cat:coverfront|{mkr}", "LineSpacing", None, includebase=True)
+                            or view.styleEditor.getval(mkr, "LineSpacing", 1.0, includebase=True) or 1.0)
+            # FontSize is in twelfths of the body size, and the line pitch grows with it
+            pitch = lineMm * spacing * max(1.0, self.coverFontSize(view, key) / 12)
+            nlines = textLineCount(getattr(self, key).strip(), coverFontFamily(view, mkr), self.coverFontMm(view, key),
+                                   colWidth, coverTextBold(view, mkr))
             # plus a line for the space TeX puts around a heading (measured at 1-1.2 lines on A5)
-            return lineMm * spacing * max(1.0, fsize / bodyFontSize) + lineMm
+            return nlines * pitch + lineMm
 
         items = []
         if self.hasTitle():     # optional: the title may already be part of the cover image
-            items.append(("title", self.title_position_pct, textHeight("mt1"), r"\mt1 " + self.zvar("title")))
+            items.append(("title", self.title_position_pct, textHeight("title"), r"\mt1 " + self.zvar("title")))
         if self.subtitle_enabled:
-            items.append(("subtitle", self.subtitle_position_pct, textHeight("mt2"), r"\mt2 " + self.zvar("subtitle")))
+            items.append(("subtitle", self.subtitle_position_pct, textHeight("subtitle"), r"\mt2 " + self.zvar("subtitle")))
         if self.langname_enabled:
-            items.append(("langname", self.langname_position_pct, textHeight("mt3"), r"\mt3 " + self.zvar("langname")))
+            items.append(("langname", self.langname_position_pct, textHeight("langname"), r"\mt3 " + self.zvar("langname")))
         if self.fgimage_enabled and self.fgimage_path:
             scale = self.fgimage_size_pct / 100
             try:
@@ -748,19 +853,10 @@ class WorkingCoverState:
 
     def frontCoverLines(self, view):
         r"""The \zgap-separated items of the front cover, in order down the page."""
-        height, items = self.frontCoverGeometry(view)
-        placed = sorted((max(0.0, pct / 100 * (height - h)), h, usfm) for _, pct, h, usfm in items)
         res = []
-        basepos = 0.0
-        for top, h, usfm in placed:
-            if top > basepos + 1.0:     # positions are whole percentages, so ignore slivers of gap
-                res.append(fr"\zgap|{top - basepos:.1f}mm\*")
-                basepos = top
-            elif usfm.startswith(r"\fig") and res:
-                # a picture straight after a heading belongs to the heading's paragraph and is set above it;
-                # a \zgap ends that paragraph first
-                res.append(r"\zgap|0.0mm\*")
-            basepos += h
+        for _key, _top, _h, usfm, gap in self.frontCoverPlacement(view)[2]:
+            if gap is not None:
+                res.append(fr"\zgap|{gap:.1f}mm\*")
             res.append(usfm)
         return res
 
@@ -1271,6 +1367,7 @@ class CoverWizardApp:
 
             # ── Step 4 ────────────────────────────────────────────────
             self._varEdits = {}
+            self._applyTextBoxFonts()
             for key in ("title", "subtitle", "langname"):
                 self._fillVarCombo(key)
                 getattr(self, f"_t_{key}").set_text(getattr(s, key))
@@ -2541,6 +2638,26 @@ class CoverWizardApp:
         self._varEdits[self.state.varName(key)] = text
         self._refresh()
 
+    def _applyTextBoxFonts(self):
+        """Show what is typed in the cover's own fonts. The default UI font may not cover (or shape) the
+        script, which leaves e.g. Telugu vowel signs unattached on dotted circles while the preview is fine."""
+        if self.view is None:
+            return
+        boxes = [(getattr(self, f"_t_{key}"), mkr) for key, mkr in TEXT_MARKERS.items()]
+        boxes += [(self._t_spine_publisher, None), (self._t_backtext, "m")]
+        for widget, mkr in boxes:
+            family = coverFontFamily(self.view, mkr).replace('"', '')
+            provider = getattr(widget, "_fontProvider", None)
+            if provider is None:
+                provider = Gtk.CssProvider()
+                widget.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+                widget._fontProvider = provider
+            css = f'* {{ font-family: "{family}", sans-serif; }}' if family != "Sans" else "* {}"
+            try:
+                provider.load_from_data(css.encode("utf-8"))
+            except Exception:
+                pass
+
     def _varValue(self, name):
         """A variable's value as edited in this session, else as the project has it, else None."""
         if name in self._varEdits:
@@ -3042,22 +3159,7 @@ class CoverWizardApp:
     def _previewFamily(self, mkr=None):
         """The font family the cover text will print in: the cover style's font, else the marker's, else the body
         font. Falls back to 'Sans' (Pango then finds a font with the glyphs needed)."""
-        if self.view is None:
-            return "Sans"
-        se = getattr(self.view, "styleEditor", None)
-        if mkr and se is not None:
-            for m in (f"cat:coverfront|{mkr}", f"cat:coverback|{mkr}", mkr):
-                v = se.getval(m, "FontName", None, includebase=True)
-                name = getattr(v, "name", None) or (str(v).strip() if v else "")
-                if name and not name.startswith("["):       # [file.ttf] names a file, not a family
-                    return name
-        try:
-            f = self.view.get("bl_fontR")
-            if getattr(f, "name", None):
-                return f.name
-        except Exception:
-            pass
-        return "Sans"
+        return coverFontFamily(self.view, mkr)
 
     def _textLayout(self, cr, text, size, bold=False, family="Sans", width=None, centre=False):
         """A Pango layout for user text, so any script is shaped properly (joining, conjuncts, marks) and
@@ -3081,8 +3183,87 @@ class CoverWizardApp:
         usable = panelH - 2*margin - blockH
         return panelTop + margin + (pct/100.0) * usable
 
+    def _drawFrontToScale(self, cr, s, fx, fy, fw, fh):
+        """Draw the front cover from the same layout createCoverPeriphs writes: real font sizes, text wrapped at
+        the text width, the picture at its printed size, in the text area. Returns False if it can't."""
+        view = self.view
+        try:
+            pwidth, pheight = view.calcPageSize()
+            height, width, placed = s.frontCoverPlacement(view)
+            lineMm = float(view.get("s_linespacing") or 14) * 25.4 / 72.27
+            topMm = float(view.get("s_topmargin") or 0)
+            leftMm = float(view.get("s_margins") or 0)
+        except Exception:
+            return False
+        if pheight <= 0 or pwidth <= 0:
+            return False
+        pxPerMm = fh / pheight
+        ax, ay = fx + leftMm * pxPerMm, fy + topMm * pxPerMm     # top left of the text area
+        aw, ah = width * pxPerMm, height * pxPerMm
+
+        # the text area, faintly, so it is clear what the positions are measured in
+        cr.save()
+        cr.set_source_rgba(0.5, 0.6, 0.8, 0.35)
+        cr.set_line_width(0.8)
+        cr.set_dash([3, 3])
+        cr.rectangle(ax, ay, aw, ah); cr.stroke()
+        cr.restore()
+
+        cr.save()
+        cr.rectangle(fx, fy, fw, fh); cr.clip()
+        for key, top, h, _usfm, _gap in placed:
+            y = ay + top * pxPerMm
+            if key == "fgimage":
+                pb = self._loadPixbuf(s.fgimage_path)
+                if not pb:
+                    continue
+                iw = width * s.fgimage_size_pct / 100 * pxPerMm
+                ih = iw * pb.get_height() / max(1, pb.get_width())
+                if ih > ah:
+                    iw, ih = iw * ah / ih, ah
+                sc = iw / max(1, pb.get_width())
+                cr.save()
+                cr.translate(ax + (aw - iw) / 2, y + lineMm * pxPerMm)     # a line of space above, as in print
+                cr.scale(sc, sc)
+                Gdk.cairo_set_source_pixbuf(cr, pb, 0, 0)
+                cr.paint_with_alpha(max(0.0, min(1.0, s.fgimage_bg_trans / 100.0)))
+                cr.restore()
+                continue
+            mkr = TEXT_MARKERS[key]
+            text = getattr(s, key).strip() or {"subtitle": "(subtitle)", "langname": "(language)"}.get(key, "")
+            # wrap where TeX will (it sets the text a little wider than Pango; see TEX_WIDTH_FACTOR)
+            layout = self._textLayout(cr, text, s.coverFontMm(view, key) * pxPerMm, bold=coverTextBold(view, mkr),
+                                      family=coverFontFamily(view, mkr), width=aw / TEX_WIDTH_FACTOR, centre=True)
+            ty = y + lineMm * pxPerMm / 2        # half the space around a heading sits above it
+            if key == "title" and s.title_in_box:
+                pad = 6
+                cr.set_source_rgba(1, 1, 1, 0.60)
+                cr.rectangle(ax, ty - pad, aw, layout.get_pixel_size()[1] + pad * 2); cr.fill()
+            r, g, b = hexToRgb(getattr(s, f"{key}_color"))
+            cr.set_source_rgba(r, g, b, 0.92)
+            cr.move_to(ax + (aw - aw / TEX_WIDTH_FACTOR) / 2, ty)
+            PangoCairo.show_layout(cr, layout)
+        cr.restore()
+
+        # Say so when it won't all fit: TeX would shrink the picture or lose what falls off the end
+        if placed:
+            over = max(top + h for _k, top, h, _u, _g in placed) - height
+            if over > 0.5:
+                warn = self._textLayout(cr, f"Too much for the front cover: about {over:.0f} mm won't fit. "
+                                        "Make the text or picture smaller.", 8, bold=True, width=fw - 12, centre=True)
+                wh = warn.get_pixel_size()[1]
+                cr.set_source_rgba(1, 1, 1, 0.88)       # at the top, clear of whatever has run off the bottom
+                cr.rectangle(fx + 2, fy + 2, fw - 4, wh + 6); cr.fill()
+                cr.set_source_rgba(0.85, 0.1, 0.1, 0.95)
+                cr.move_to(fx + 6, fy + 5)
+                PangoCairo.show_layout(cr, warn)
+        return True
+
     def _drawFrontContent(self, cr, s, fx, fy, fw, fh):
         BASE_FONT = 14.0
+        if self.view is not None and self._drawFrontToScale(cr, s, fx, fy, fw, fh):
+            self._drawFrontBorder(cr, s, fx, fy, fw, fh)
+            return
 
         # Foreground illustration
         if s.fgimage_enabled and s.fgimage_path:
@@ -3132,7 +3313,10 @@ class CoverWizardApp:
             drawTextLine(s.langname.strip() or "(language)",
                          s.langname_position_pct, s.langname_color, s.langname_size_pct, "mt3", is_bold=False)
 
-        # Decorative border placeholder
+        self._drawFrontBorder(cr, s, fx, fy, fw, fh)
+
+    def _drawFrontBorder(self, cr, s, fx, fy, fw, fh):
+        """Decorative border placeholder."""
         if s.border_enabled:
             r, g, b = hexToRgb(s.border_color)
             cr.set_source_rgba(r, g, b, 0.85)
