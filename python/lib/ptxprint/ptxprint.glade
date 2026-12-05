@@ -2148,7 +2148,7 @@ Jonathan Kew (author of XeTeX + sfm2pdf)</property>
     <property name="height-request">100</property>
     <property name="can-focus">False</property>
     <property name="valign">start</property>
-    <property name="title" translatable="yes">PTXprint: New Configuration</property>
+    <property name="title" translatable="yes">PTXprint: New Layout</property>
     <property name="resizable">False</property>
     <property name="modal">True</property>
     <property name="window-position">center-on-parent</property>
@@ -2268,7 +2268,7 @@ to the list.</property>
                           <object class="GtkTreeView" id="tv_cfgTemplates">
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="tooltip-text" translatable="yes">Choose what the new configuration starts from:
+                            <property name="tooltip-text" translatable="yes">Choose what the new layout starts from:
 a copy of the current one, or a template
 that is fitted to this project's text.</property>
                             <property name="model">ls_cfgTemplates</property>
@@ -2379,13 +2379,13 @@ that is fitted to this project's text.</property>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Enter a name for the configuration to be saved.
+                    <property name="tooltip-text" translatable="yes">Enter a name for the layout to be saved.
 
 Note that only Roman/Latin names
 are supported using: a-z A-Z, 0-9,
 parentheses, underscores and hyphens.
 Spaces are not permitted.</property>
-                    <property name="label" translatable="yes">Configuration Name:</property>
+                    <property name="label" translatable="yes">Layout Name:</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2401,7 +2401,7 @@ Spaces are not permitted.</property>
                     <property name="can-default">True</property>
                     <property name="has-default">True</property>
                     <property name="receives-default">True</property>
-                    <property name="tooltip-text" translatable="yes">Enter a name for the configuration to be saved.
+                    <property name="tooltip-text" translatable="yes">Enter a name for the layout to be saved.
 
 Note that only Roman/Latin names
 are supported using: a-z A-Z, 0-9,
@@ -2440,7 +2440,7 @@ Spaces are not permitted.</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
-                    <property name="tooltip-text" translatable="yes">If a configuration with this name already exists, delete it and save the current settings in its place.
+                    <property name="tooltip-text" translatable="yes">If a layout with this name already exists, delete it and save the current settings in its place.
 (Useful for tests and tutorials that make a fresh copy each time they run.)</property>
                     <property name="valign">center</property>
                     <property name="draw-indicator">True</property>
@@ -2515,12 +2515,12 @@ Spaces are not permitted.</property>
     <property name="type-hint">dialog</property>
     <property name="message-type">warning</property>
     <property name="buttons">yes-no</property>
-    <property name="text" translatable="yes">You are about to REMOVE this Configuration</property>
+    <property name="text" translatable="yes">You are about to REMOVE this Layout</property>
     <property name="secondary-text" translatable="yes">Are you sure you want to DELETE it?</property>
     <child internal-child="vbox">
       <object class="GtkBox">
         <property name="can-focus">False</property>
-        <property name="tooltip-text" translatable="yes">Delete this Saved Configuration
+        <property name="tooltip-text" translatable="yes">Delete this Saved Layout
 
 This also deletes the corresponding subfolder 
 of temporary files in the local\ptxprint folder 
@@ -3971,7 +3971,7 @@ Uncheck this to copy these values as well.</property>
     <property name="height-request">100</property>
     <property name="can-focus">False</property>
     <property name="valign">start</property>
-    <property name="title" translatable="yes">PTXprint: Lock/Unlock Configuration</property>
+    <property name="title" translatable="yes">PTXprint: Lock/Unlock Layout</property>
     <property name="resizable">False</property>
     <property name="modal">True</property>
     <property name="window-position">center-on-parent</property>
@@ -4049,7 +4049,7 @@ Uncheck this to copy these values as well.</property>
                     <property name="tooltip-text" translatable="yes">Enter a password of 
 up to 16 characters to
 lock/unlock this
-saved configuration.</property>
+saved layout.</property>
                     <property name="label" translatable="yes">Enter Password:</property>
                   </object>
                   <packing>
@@ -4071,7 +4071,7 @@ saved configuration.</property>
                     <property name="tooltip-text" translatable="yes">Enter a password of 
 up to 16 characters to
 lock/unlock this
-saved configuration.</property>
+saved layout.</property>
                     <property name="max-length">16</property>
                     <property name="visibility">False</property>
                     <property name="invisible-char">●</property>
@@ -17507,12 +17507,12 @@ expanding the section below.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">False</property>
                                         <property name="tooltip-text" translatable="yes">When the Paratext project is shared through
-Send/Recv, all saved layout configurations will 
+Send/Recv, all saved layouts will 
 also be made available to other PTXprint users 
 of the same Paratext project.
 
 Alternatively, select a previously-saved
-layout configuration to retrieve settings.</property>
+layout to retrieve settings.</property>
                                         <property name="halign">end</property>
                                         <property name="label" translatable="yes">Name:</property>
                                         <property name="justify">right</property>
@@ -17529,7 +17529,7 @@ layout configuration to retrieve settings.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">False</property>
                                         <property name="tooltip-text" translatable="yes">Optional: Provide a description about the
-saved/shared configuration named above.</property>
+saved/shared layout named above.</property>
                                         <property name="halign">end</property>
                                         <property name="label" translatable="yes">Notes:</property>
                                         <property name="justify">right</property>
@@ -17546,7 +17546,7 @@ saved/shared configuration named above.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="tooltip-text" translatable="yes">Optional: Provide a description about the
-saved/shared configuration named above.</property>
+saved/shared layout named above.</property>
                                         <property name="margin-top">6</property>
                                         <property name="margin-bottom">6</property>
                                         <property name="hexpand">True</property>
@@ -17563,7 +17563,7 @@ saved/shared configuration named above.</property>
                                         <property name="can-focus">True</property>
                                         <property name="tooltip-text" translatable="yes">Dots indicate that a
 password has been set
-for this configuration.</property>
+for this layout.</property>
                                         <property name="halign">end</property>
                                         <property name="margin-top">6</property>
                                         <property name="margin-bottom">6</property>
@@ -17589,18 +17589,18 @@ for this configuration.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
-                                        <property name="tooltip-text" translatable="yes">When Config is UNLOCKED:
+                                        <property name="tooltip-text" translatable="yes">When the layout is UNLOCKED:
 Click to set a password to prevent
 anyone from accidentally changing
 the saved settings or deleting the
-configuration.
+layout.
 
-When Config is LOCKED:
+When the layout is LOCKED:
 Click to enter the password to unlock this
-configuration and allow changes to be 
-saved or the configuration to be deleted.
+layout and allow changes to be 
+saved or the layout to be deleted.
 
-Note that the Default config cannot be
+Note that the Default layout cannot be
 locked.</property>
                                         <property name="halign">start</property>
                                         <property name="margin-top">6</property>
@@ -17619,7 +17619,7 @@ locked.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
-                                        <property name="tooltip-text" translatable="yes">A saved configuration can be copied to
+                                        <property name="tooltip-text" translatable="yes">A saved layout can be copied to
 other Paratext projects in order to avoid
 having to manually re-create all the same
 settings for a similar project.
@@ -17641,9 +17641,9 @@ Adjust lists are not copied.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">False</property>
                                         <property name="tooltip-text" translatable="yes">Select a previously-saved layout
-configuration to retrieve those settings.
+layout to retrieve those settings.
 
-Note: changes to the current configuration
+Note: changes to the current layout
 are not saved automatically when you
 switch. Save first to keep them.</property>
                                         <property name="margin-top">6</property>
@@ -17659,7 +17659,7 @@ switch. Save first to keep them.</property>
                                           <object class="GtkEntry" id="t_savedConfig">
                                             <property name="visible">True</property>
                                             <property name="can-focus">True</property>
-                                            <property name="tooltip-text" translatable="yes">Enter a name for the layout configuration
+                                            <property name="tooltip-text" translatable="yes">Enter a name for the layout
 to be saved.
 
 Note that only Roman/Latin names
@@ -17669,6 +17669,7 @@ parentheses, underscores and hyphens.
 Longer descriptions may be typed into
 the Notes field below.</property>
                                             <property name="editable">False</property>
+                                            <property name="width-chars">16</property>
                                           </object>
                                         </child>
                                       </object>
@@ -17682,19 +17683,18 @@ the Notes field below.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">False</property>
                                         <property name="spacing">6</property>
-                                        <property name="homogeneous">True</property>
                                         <child>
                                           <object class="GtkButton" id="b_saveAsNewConfig">
-                                            <property name="label" translatable="yes">New Configuration...</property>
+                                            <property name="label" translatable="yes">New Layout...</property>
                                             <property name="visible">True</property>
                                             <property name="can-focus">True</property>
                                             <property name="receives-default">True</property>
-                                            <property name="tooltip-text" translatable="yes">Make a new Configuration, as a copy of
+                                            <property name="tooltip-text" translatable="yes">Make a new layout, as a copy of
 the current one or from a template.
 
 When the Paratext project is shared through
-Send/Recv, all saved configurations will be
-also made available to other PTXprint users 
+Send/Recv, all saved layouts will also be
+made available to other PTXprint users
 of the same Paratext project.</property>
                                             <property name="margin-top">6</property>
                                             <property name="margin-bottom">6</property>
@@ -17714,7 +17714,7 @@ of the same Paratext project.</property>
                                             <property name="visible">True</property>
                                             <property name="can-focus">True</property>
                                             <property name="receives-default">True</property>
-                                            <property name="tooltip-text" translatable="yes">Delete this Saved Configuration
+                                            <property name="tooltip-text" translatable="yes">Delete this Saved Layout
 
 This also deletes the corresponding subfolder 
 of temporary files in the local\ptxprint folder 
@@ -17735,13 +17735,14 @@ PDF files which will remain in that folder.</property>
                                         <child>
                                           <object class="GtkButton" id="btn_resetDefaults">
                                             <property name="label" translatable="yes">Reset</property>
+                                            <property name="width-request">80</property>
                                             <property name="can-focus">True</property>
                                             <property name="receives-default">True</property>
-                                            <property name="tooltip-text" translatable="yes">Reset the Default configuration to
+                                            <property name="tooltip-text" translatable="yes">Reset the Default layout to
 PTXprint's default settings.
 
 Warning: this also deletes the files kept
-in the Default configuration folder
+in the Default layout folder
 (such as styles, picture list, adjust
 lists and front matter).
 There is no confirmation.</property>
@@ -17769,10 +17770,10 @@ There is no confirmation.</property>
                                         <property name="receives-default">True</property>
                                         <property name="tooltip-text" translatable="yes">Open the Import Settings dialog to select options 
 for importing settings from other PDFs, ZIP archives, 
-or different project configurations.
+or different project layouts.
 
 By default, imported settings are applied to the 
-current project and configuration. However, you 
+current project and layout. However, you 
 can also choose to import them into other projects 
 or export them to an external folder.</property>
                                         <property name="halign">start</property>
@@ -17792,7 +17793,7 @@ or export them to an external folder.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
-                                        <property name="tooltip-text" translatable="yes">Step through a tutorial on the current project and configuration: a list of actions saved as .json from the test replay window, or the actions in a recorded test (.zip).</property>
+                                        <property name="tooltip-text" translatable="yes">Step through a tutorial on the current project and layout: a list of actions saved as .json from the test replay window, or the actions in a recorded test (.zip).</property>
                                         <property name="valign">center</property>
                                         <signal name="clicked" handler="onRunTutorial" swapped="no"/>
                                       </object>
@@ -17815,11 +17816,11 @@ or export them to an external folder.</property>
                               <object class="GtkLabel">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="tooltip-text" translatable="yes">A Layout (or Config) is a collection
+                                <property name="tooltip-text" translatable="yes">A layout (formerly called a configuration) is a collection
 of settings that can be saved.
 By naming and saving a layout
 you can recall those settings later.</property>
-                                <property name="label" translatable="yes">Layout Configuration</property>
+                                <property name="label" translatable="yes">Layout</property>
                               </object>
                             </child>
                           </object>
@@ -17900,14 +17901,16 @@ to be printed from the project.</property>
                                 </child>
                                 <child>
                                   <object class="GtkRadioButton" id="r_book_module">
-                                    <property name="label" translatable="yes">Bible Module:</property>
-                                    <property name="name">Bible module selector</property>
+                                    <property name="label" translatable="yes">Module:</property>
+                                    <property name="name">Module selector</property>
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">False</property>
-                                    <property name="tooltip-text" translatable="yes">Print a Paratext Bible module
-(a .sfm file that lists the
-passages to include).</property>
+                                    <property name="tooltip-text" translatable="yes">Print a module: either a Paratext
+module (a .sfm file that lists the
+passages to include), or a Markdown
+(.md) file, which PTXprint will
+attempt to typeset as it is.</property>
                                     <property name="halign">start</property>
                                     <property name="valign">center</property>
                                     <property name="margin-start">12</property>

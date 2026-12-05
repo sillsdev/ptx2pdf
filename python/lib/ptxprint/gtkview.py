@@ -701,7 +701,7 @@ _nonsensitivities = {
     "c_bdrPadSymmetrical":     ["s_sbBdrPadL", "s_sbBdrPadR", "s_sbBdrPadB"],
 }
 _object_classes = {
-    "printbutton": ("b_print", "btn_refreshFonts", "btn_createZipArchiveXtra", "btn_Generate",
+    "printbutton": ("b_print", "b_saveAsNewConfig", "btn_refreshFonts", "btn_createZipArchiveXtra", "btn_Generate",
                     "b_reprint", "btn_refreshCaptions", "btn_adjust_diglot", "btn_pubPrint"), 
     "sbimgbutton": ("btn_sbFGIDia", "btn_sbBGIDia"),
     "smallbutton": ("btn_dismissStatusLine", "btn_imgClearSelection", "btn_requestPermission",
@@ -2929,7 +2929,7 @@ class GtkViewModel(ViewModel):
             return
         else:
             dialog = self.builder.get_object("dlg_confirmDelete")
-            dialog.set_property("text", _("You are about to REMOVE the '{}' configuration").format(cfg))
+            dialog.set_property("text", _("You are about to REMOVE the '{}' layout").format(cfg))
             dialog.format_secondary_text(_("Its settings and working files will be deleted.\n"
                     "Any PDFs already created from it will NOT be deleted.\n\n"
                     "Are you sure you want to DELETE it?"))
@@ -2948,7 +2948,7 @@ class GtkViewModel(ViewModel):
             self.updateProjectSettings(self.project.prjid, self.project.guid, saveCurrConfig=False,
                                        configName="Default", readConfig=True)
             if self.cfgid != "Default":     # never delete the config we are still standing in
-                self.doStatus(_("Could not switch to the Default configuration, so nothing was deleted."), warning=True)
+                self.doStatus(_("Could not switch to the Default layout, so nothing was deleted."), warning=True)
                 return
             # Release the previewed PDF so Windows doesn't block deleting this config's output
             self.pdf_viewer.clear(widget=self.builder.get_object("dlg_preview"))
@@ -3325,7 +3325,7 @@ class GtkViewModel(ViewModel):
             return
         invPW = b64decode(self.get("t_invisiblePassword") or "")
         if not len(invPW) and not pw:
-            self.doStatus(_("Please enter a password to lock this configuration."), warning=True)
+            self.doStatus(_("Please enter a password to lock this layout."), warning=True)
             return
         m = hashlib.md5()
         m.update(pw.encode("utf-8"))
@@ -3334,13 +3334,13 @@ class GtkViewModel(ViewModel):
         if not len(invPW): # No existing PW, so set a new one
             self.builder.get_object("t_invisiblePassword").set_text(b64encode(pw).decode("UTF-8"))
             self.onSaveConfig(None, force=True)     # Always save the config when locking
-            self.doStatus(_("The configuration is now locked."))
+            self.doStatus(_("The layout is now locked."))
         else: # try to unlock the settings by removing the settings
             if pw == invPW:
                 self.builder.get_object("t_invisiblePassword").set_text("")
-                self.doStatus(_("Password correct - the configuration is now unlocked."))
+                self.doStatus(_("Password correct - the layout is now unlocked."))
             else: # Mismatching password - Don't do anything
-                self.doStatus(_("Incorrect password - the configuration is still locked."), warning=True)
+                self.doStatus(_("Incorrect password - the layout is still locked."), warning=True)
 
     def onPasswordChanged(self, t_invisiblePassword):
         lockBtn = self.builder.get_object("btn_lockunlock")
@@ -4668,19 +4668,44 @@ class GtkViewModel(ViewModel):
         self.fillCfgTemplates()
         dialog = self.builder.get_object("dlg_configName")
         response = dialog.run()
+        dialog.hide()
         if response == Gtk.ResponseType.OK:
             cfg = self.get("t_configName")
             tid = self.chosenCfgTemplate()
-            if tid:
-                dialog.hide()
-                self.newConfigFromTemplate(tid, cfg)
-            elif self.replaceConfigFor(cfg):
-                self.set("ecb_savedConfig", cfg)
-                self.doConfigNameChange(cfg)
-                self.changed()
-                self.onSaveConfig(None)
-                self.updateConfigIdentity(cfg)
-        dialog.hide()
+            done = None
+            self.showBusy(w, _("Creating the layout {}...").format(cfg))
+            try:
+                if tid:
+                    done = self.newConfigFromTemplate(tid, cfg)
+                elif self.replaceConfigFor(cfg):
+                    self.set("ecb_savedConfig", cfg)
+                    self.doConfigNameChange(cfg)
+                    self.changed()
+                    self.onSaveConfig(None)
+                    self.updateConfigIdentity(cfg)
+            finally:
+                self.showBusy(w, None)
+            if done is not None:
+                self.msgInfo(*done)
+
+    def showBusy(self, btn, msg):
+        """ Show that a long job started from btn is running (msg in the status line) by keeping the
+            button pressed (a printbutton shows green) with a busy cursor; msg None ends it """
+        win = self.builder.get_object("ptxprint").get_window()
+        if msg is not None:
+            btn.set_state_flags(Gtk.StateFlags.ACTIVE, False)
+            if win is not None:
+                win.set_cursor(Gdk.Cursor.new_from_name(win.get_display(), "wait"))
+            self.busyMsg = msg
+            self.doStatus(msg)
+            while Gtk.events_pending():     # let it paint before we block
+                Gtk.main_iteration_do(False)
+        else:
+            btn.unset_state_flags(Gtk.StateFlags.ACTIVE)
+            if win is not None:
+                win.set_cursor(None)
+            if self.get("l_statusLine") == getattr(self, "busyMsg", None):
+                self.doStatus("")
 
     def fillCfgTemplates(self, selectid=""):
         """ List what a new configuration can start from (a copy of this one, or a template),
@@ -4691,7 +4716,7 @@ class GtkViewModel(ViewModel):
         self.fixLabelSize("l_configNameMsg", 2, "scr_configNameMsg", chars=44)
         ls = self.builder.get_object("ls_cfgTemplates")
         ls.clear()
-        chosen = ls.append(["", _("A copy of the current configuration ({})").format(self.cfgid or "Default")])
+        chosen = ls.append(["", _("A copy of the current layout ({})").format(self.cfgid or "Default")])
         for t in self.cfgTemplates.list():
             it = ls.append([t.id, t.name])
             if t.id == selectid:
@@ -4717,7 +4742,7 @@ class GtkViewModel(ViewModel):
         tid = self.chosenCfgTemplate()
         tpl = self.cfgTemplates.find(tid) if tid else None
         if tpl is None:
-            desc = _("The new configuration starts as a copy of the current one ({}).").format(self.cfgid or "Default")
+            desc = _("The new layout starts as a copy of the current one ({}).").format(self.cfgid or "Default")
         else:
             desc = tpl.description
         self.builder.get_object("l_cfgTemplateDesc").set_text(desc)
@@ -4731,7 +4756,16 @@ class GtkViewModel(ViewModel):
         if pixbuf is None:
             img.clear()
         else:
-            img.set_from_pixbuf(pixbuf)
+            img.set_from_pixbuf(self.framedPixbuf(pixbuf))
+
+    def framedPixbuf(self, pixbuf, colour=0x787878ff):
+        """ The picture with a 1px border round it, so a white page stands out from the dialog
+            (template previews are made without one) """
+        w, h = pixbuf.get_width(), pixbuf.get_height()
+        res = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, pixbuf.get_has_alpha(), 8, w + 2, h + 2)
+        res.fill(colour)
+        pixbuf.copy_area(0, 0, w, h, res, 1, 1)
+        return res
 
     def chosenCfgTemplate(self):
         """ The id of the template a new configuration starts from, or "" for a copy of this one """
@@ -4760,27 +4794,29 @@ class GtkViewModel(ViewModel):
         self.fillCfgTemplates(ids[0] if ids else "")
 
     def newConfigFromTemplate(self, tid, cfg):
-        """ Make the configuration cfg from template tid, switch to it, and say how it was fitted
-            to this project """
+        """ Make the configuration cfg from template tid and switch to it. Returns the title and
+            text of a message saying how it was fitted to this project, or None if nothing was made """
         cpath = self.project.srcPath(cfg) if cfg else None
         if cfg == self.cfgid and self.get("c_overwriteConfig") and cpath is not None and os.path.exists(cpath):
             # leave the config we are in before it is replaced
             self.updateProjectSettings(self.project.prjid, self.project.guid, saveCurrConfig=False,
                                        configName="Default", readConfig=True)
             if self.cfgid == cfg:
-                self.doStatus(_("Could not switch to the Default configuration, so nothing was made."), warning=True)
+                self.doStatus(_("Could not switch to the Default layout, so nothing was made."), warning=True)
                 return
         if not self.replaceConfigFor(cfg):
             return
         try:
             report = self.createConfigFromTemplate(tid, cfg)
         except ValueError as e:
-            self.doError(_("Could not make the configuration {}").format(cfg), secondary=str(e))
+            self.doError(_("Could not create the layout {}").format(cfg), secondary=str(e))
             return
         self.updateSavedConfigList()
         self.updateConfigIdentity(cfg)
         lines = ["{}: {} ({})".format(k, v, src) for k, v, src in report]
-        self.msgInfo(_("Made the configuration {} from the template {}").format(cfg, tid), "\n".join(lines))
+        tpl = self.cfgTemplates.find(tid)
+        tname = tpl.name if tpl is not None and tpl.name else tid
+        return (_("Created layout {} from template {}").format(cfg, tname), "\n".join(lines))
 
     def setPrjid(self, prjid, prjguid, saveCurrConfig=False, startup=False):
         if not self.initialised:
@@ -4988,7 +5024,7 @@ class GtkViewModel(ViewModel):
         if not hasattr(self, "_copyBtnTooltip"):
             self._copyBtnTooltip = copyBtn.get_tooltip_text()
         copyBtn.set_sensitive(not isDefault)
-        copyBtn.set_tooltip_text(_("The Default configuration cannot be copied to other projects.\n"
+        copyBtn.set_tooltip_text(_("The Default layout cannot be copied to other projects.\n"
                                    "Save it under another name first.") if isDefault else self._copyBtnTooltip)
 
     def doConfigNameChange(self, w):
@@ -5042,21 +5078,21 @@ class GtkViewModel(ViewModel):
                 if self.get("c_overwriteConfig"):
                     src = self.configSource(cfg)
                     if self.chosenCfgTemplate():
-                        msg = _("That is the configuration you are in.\nIt will be made again from the template.")
+                        msg = _("That is the layout you are in.\nIt will be made again from the template.")
                     elif src is not None:
-                        msg = _("That is the configuration you are in.\nIt will be made again from {}.").format(src)
+                        msg = _("That is the layout you are in.\nIt will be made again from {}.").format(src)
                     else:
-                        msg = _("That is the configuration you are in.\nIts current settings will be saved.")
+                        msg = _("That is the layout you are in.\nIts current settings will be saved.")
                     self.builder.get_object("btn_cfg_ok").set_sensitive(True)
                 else:
-                    msg = _("That is the configuration you are in.\nUse another name, or tick Replace.")
+                    msg = _("That is the layout you are in.\nUse another name, or tick Replace.")
             elif cfg == "Default":
-                msg = _("The Default configuration can't be replaced.\nUse another name.")
+                msg = _("The Default layout can't be replaced.\nUse another name.")
             elif self.get("c_overwriteConfig"):
-                msg = _("That Configuration already exists\nand will be replaced.")
+                msg = _("That layout already exists\nand will be replaced.")
                 self.builder.get_object("btn_cfg_ok").set_sensitive(True)
             else:
-                msg = _("That Configuration already exists.\nUse another name, or tick Replace.")
+                msg = _("That layout already exists.\nUse another name, or tick Replace.")
         else:
             self.builder.get_object("btn_cfg_ok").set_sensitive(True) 
         self.builder.get_object("l_configNameMsg").set_text(msg) 
@@ -5091,7 +5127,7 @@ class GtkViewModel(ViewModel):
             return True
         if not self.get("c_overwriteConfig"):
             # saving would load the existing config instead of copying the current settings
-            self.doStatus(_("The configuration {} already exists, so nothing was saved.").format(cfg), warning=True)
+            self.doStatus(_("The layout {} already exists, so nothing was saved.").format(cfg), warning=True)
             return False
         if cfg == self.cfgid:
             # Replacing the config we are in: make it again from the config it was copied from
@@ -5106,12 +5142,12 @@ class GtkViewModel(ViewModel):
                 self.doStatus(_("Could not switch to {} to make {} again, so nothing was saved.").format(src, cfg), warning=True)
                 return False
         if cfg == "Default":
-            self.doStatus(_("The Default configuration can't be replaced, so nothing was saved."), warning=True)
+            self.doStatus(_("The Default layout can't be replaced, so nothing was saved."), warning=True)
             return False
         try:
             rmtree(cpath)
         except OSError as e:
-            self.doStatus(_("Could not replace the configuration {}: {}").format(cfg, e), warning=True)
+            self.doStatus(_("Could not replace the layout {}: {}").format(cfg, e), warning=True)
             return False
         # and its working files, as Delete does (its PDFs in local/ptxprint stay)
         outPath = self.project.printPath(cfg, noext=True)
