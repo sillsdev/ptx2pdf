@@ -11,11 +11,36 @@ import math
 import gi
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, Gdk, GdkPixbuf
+gi.require_version("Pango", "1.0")
+gi.require_version("PangoCairo", "1.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf, Pango, PangoCairo
 import cairo
+import re
 
 from ptxprint.utils import coltoonemax, coltotex, gsmToUm, umToGsm, coverSeparator
 from PIL import Image
+
+# The cover's headings: wizard key -> (USFM marker, variable used by default, cover-only variable)
+DEFAULT_TEXT_VARS = {"title": "maintitle", "subtitle": "subtitle", "langname": "languagename"}
+COVER_ONLY_VARS = {"title": "covertitle", "subtitle": "coversubtitle", "langname": "coverlangname"}
+TEXT_MARKERS = {"title": "mt1", "subtitle": "mt2", "langname": "mt3"}
+VARNAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def zvarUsage(frtText, name):
+    r"""The \periph names (outside the cover periphs) in FRTlocal.sfm text that use \zvar|name\*."""
+    body = frtText.split(coverSeparator)[0]
+    res = []
+    periph = None
+    for line in body.splitlines():
+        m = re.match(r"\s*\\periph\s+([^|\n]*)", line)
+        if m:
+            periph = m.group(1).strip()
+        if rf"\zvar|{name}\*" in line:
+            where = periph or "(before any \\periph)"
+            if where not in res:
+                res.append(where)
+    return res
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -79,6 +104,11 @@ class WorkingCoverState:
         self.langname_position_pct: int = 80     # near bottom by default
         self.langname_color: str = "#1a1a30"
         self.langname_size_pct: int = 75
+
+        # The variable (\zvar) each heading is stored in; the text boxes edit that variable's value
+        self.title_var: str = DEFAULT_TEXT_VARS["title"]
+        self.subtitle_var: str = DEFAULT_TEXT_VARS["subtitle"]
+        self.langname_var: str = DEFAULT_TEXT_VARS["langname"]
 
         self.fgimage_enabled: bool = False
         self.fgimage_path: str = ""
@@ -361,8 +391,19 @@ class WorkingCoverState:
         # ── Front cover ───────────────────────────────────────────────
         front = sections.get("coverfront", "")
         if front:
-            if r'\zvar|maintitle\*' not in front:
+            # a heading line is \mtN \zvar|name\*, whichever variable the user chose for it
+            headings = {}
+            for hkey, mkr in TEXT_MARKERS.items():
+                hm = re.search(rf'\\{mkr}\s+\\zvar\|([A-Za-z0-9_-]+)\\\*', front)
+                if hm:
+                    headings[hkey] = hm.group(1)
+            if "title" not in headings:
                 self.title = ""         # title deliberately left off the cover (it's in the artwork)
+            for hkey, name in headings.items():
+                setattr(self, f"{hkey}_var", name)
+                val = view.getvar(name, "") if view is not None else ""
+                if val:
+                    setattr(self, hkey, val)
             # First note what is on the cover and the gap before each part, then turn the gaps into
             # positions with the same geometry createCoverPeriphs uses, so the settings round-trip.
             order = []      # (key, gap before it in mm)
@@ -373,14 +414,13 @@ class WorkingCoverState:
                 if m:
                     gap_mm += _mm_from_zgap(m.group(1), m.group(2) or "mm")
                     continue
-                if r'\mt1' in line and r'\zvar|maintitle\*' in line:
-                    key = "title"
-                elif r'\mt2' in line and r'\zvar|subtitle\*' in line:
-                    self.subtitle_enabled = True
-                    key = "subtitle"
-                elif r'\mt3' in line and r'\zvar|languagename\*' in line:
-                    self.langname_enabled = True
-                    key = "langname"
+                hm = re.match(r'\\(mt[123])\s+\\zvar\|([A-Za-z0-9_-]+)\\\*', line)
+                if hm:
+                    key = {v: k for k, v in TEXT_MARKERS.items()}[hm.group(1)]
+                    if key == "subtitle":
+                        self.subtitle_enabled = True
+                    elif key == "langname":
+                        self.langname_enabled = True
                 elif re.search(r'\\fig ?\|', line) and re.search(r'pgpos="[hp]c"', line):
                     self.fgimage_enabled = True
                     key = "fgimage"
@@ -486,6 +526,14 @@ class WorkingCoverState:
         """The ISBN box's gap from the spine/edge as a FirstLineIndent value (in IndentUnits)."""
         return round(max(0.0, self.isbn_gap_mm) / self.indentUnitMm(view), 3)
 
+    def varName(self, key):
+        """The variable the heading 'key' (title, subtitle, langname) is stored in."""
+        name = (getattr(self, f"{key}_var", "") or "").strip()
+        return name if VARNAME_RE.match(name) else DEFAULT_TEXT_VARS[key]
+
+    def zvar(self, key):
+        return rf"\zvar|{self.varName(key)}\*"
+
     def hasTitle(self):
         """The title is optional: it can be left blank when it is already part of the cover artwork."""
         return bool(self.title.strip())
@@ -565,12 +613,12 @@ class WorkingCoverState:
                 view.styleEditor.setval(f"cat:coverspine|{m[0]}", 'FontSize', sz * 0.65 * getattr(self, "spine_text_size_pct") / 100)
                 view.styleEditor.setval(f"cat:coverspine|{m[0]}", 'Color', getattr(self, "spine_text_color").replace("#", "x"))
         if self.hasTitle():
-            # Left alone when blank: maintitle may be used elsewhere (e.g. the title page)
-            view.setvar('maintitle', self.title)
+            # Left alone when blank: the variable may be used elsewhere (e.g. the title page)
+            view.setvar(self.varName("title"), self.title)
         if self.subtitle_enabled:
-            view.setvar('subtitle', self.subtitle)
+            view.setvar(self.varName("subtitle"), self.subtitle)
         if self.langname_enabled:
-            view.setvar('languagename', self.langname)
+            view.setvar(self.varName("langname"), self.langname)
         if self.isbn_enabled:
             view.setvar('isbn', self.isbn)
             view.styleEditor.setval("cat:ISBNbox|esb", "Position", self.isbnPosition())
@@ -679,11 +727,11 @@ class WorkingCoverState:
 
         items = []
         if self.hasTitle():     # optional: the title may already be part of the cover image
-            items.append(("title", self.title_position_pct, textHeight("mt1"), r"\mt1 \zvar|maintitle\*"))
+            items.append(("title", self.title_position_pct, textHeight("mt1"), r"\mt1 " + self.zvar("title")))
         if self.subtitle_enabled:
-            items.append(("subtitle", self.subtitle_position_pct, textHeight("mt2"), r"\mt2 \zvar|subtitle\*"))
+            items.append(("subtitle", self.subtitle_position_pct, textHeight("mt2"), r"\mt2 " + self.zvar("subtitle")))
         if self.langname_enabled:
-            items.append(("langname", self.langname_position_pct, textHeight("mt3"), r"\mt3 \zvar|languagename\*"))
+            items.append(("langname", self.langname_position_pct, textHeight("mt3"), r"\mt3 " + self.zvar("langname")))
         if self.fgimage_enabled and self.fgimage_path:
             scale = self.fgimage_size_pct / 100
             try:
@@ -733,11 +781,11 @@ class WorkingCoverState:
                 text_height = view.styleEditor.getval(f"cat:cover{a}|mt1", "LineSpacing", 1.0)
                 parts = []
                 if self.spine_title and self.hasTitle():
-                    parts.append(r"\zvar|maintitle\*")
+                    parts.append(self.zvar("title"))
                 if self.spine_subtitle and self.subtitle_enabled:
-                    parts.append(r"\zvar|subtitle\*")
+                    parts.append(self.zvar("subtitle"))
                 if self.spine_langname and self.langname_enabled:
-                    parts.append(r"\zvar|languagename\*")
+                    parts.append(self.zvar("langname"))
                 res.append(r"\mt2 " + " - ".join(parts) if parts else r"\p")
             elif a == "back":
                 back_height = view.styleEditor.getval(f"cat:cover{a}|m", "LineSpacing", 1.0)
@@ -990,6 +1038,9 @@ class CoverWizardApp:
         # Guard widget population (suppresses _refresh and auto-toggles during restore)
         self._populating = False
 
+        # Variable values typed this session, by variable name (applied to the project on Finish)
+        self._varEdits = {}
+
         # ── Build window hierarchy programmatically (no .glade file) ────
         self.window = Gtk.Window(title="PTXprint Cover Wizard")
         self.window.set_position(Gtk.WindowPosition.CENTER)
@@ -1219,7 +1270,9 @@ class CoverWizardApp:
             self._rv_bgcolor.set_reveal_child(s.bg_mode == "solid")
 
             # ── Step 4 ────────────────────────────────────────────────
+            self._varEdits = {}
             for key in ("title", "subtitle", "langname"):
+                self._fillVarCombo(key)
                 getattr(self, f"_t_{key}").set_text(getattr(s, key))
                 _applyColorToBtn(getattr(self, f"_cb_{key}_color"),
                                  getattr(s, f"{key}_color"))
@@ -1392,7 +1445,7 @@ class CoverWizardApp:
                 attrs.append("boxed")
             if attrs:
                 title_str += f" ({', '.join(attrs)})"
-            rows.append(("Title", f"{title_str}  [pos {s.title_position_pct}%]"))
+            rows.append(("Title", f"{title_str}  [pos {s.title_position_pct}%, variable {s.varName('title')}]"))
         else:
             rows.append(("Title", "(not set)"))
 
@@ -1403,10 +1456,10 @@ class CoverWizardApp:
             sub_str = f'"{s.subtitle}"'
             if sub_attrs:
                 sub_str += f" ({', '.join(sub_attrs)})"
-            rows.append(("Subtitle", f"{sub_str}  [pos {s.subtitle_position_pct}%]"))
+            rows.append(("Subtitle", f"{sub_str}  [pos {s.subtitle_position_pct}%, variable {s.varName('subtitle')}]"))
 
         if s.langname_enabled and s.langname:
-            rows.append(("Language", f'"{s.langname}"  [pos {s.langname_position_pct}%]'))
+            rows.append(("Language", f'"{s.langname}"  [pos {s.langname_position_pct}%, variable {s.varName("langname")}]'))
 
         if s.fgimage_enabled:
             fg_str = os.path.basename(s.fgimage_path) if s.fgimage_path else "(no file)"
@@ -1805,10 +1858,31 @@ class CoverWizardApp:
         left = makeVBox(4)
         left.set_hexpand(True)
 
+        # [variable ▾] [text]: the text box edits the value of the chosen variable
+        text_row = makeHBox(6)
+        var_combo = Gtk.ComboBoxText.new_with_entry()
+        var_combo.get_child().set_width_chars(14)
+        var_combo.set_tooltip_text(
+            "The variable this text is kept in (as on the Peripherals tab). Pick one you have already set up, "
+            f"or type a new name. Choose '{COVER_ONLY_VARS[key]}' to keep the cover's text separate from the "
+            "title page.")
+        var_combo.connect("changed", lambda w: self._onTextVarChanged(key, w))
+        var_combo.get_child().connect("activate", lambda w: self._onTextVarEntryDone(key))
+        var_combo.get_child().connect("focus-out-event", lambda w, e: self._onTextVarEntryDone(key))
+        var_combo.show()
+        text_row.pack_start(var_combo, False, False, 0)
+        setattr(self, f"_cmb_{key}_var", var_combo)
+
         entry = makeEntry(placeholder)
+        entry.set_hexpand(True)
         entry.connect("changed", lambda w: self._onTextEntryChanged(key, w))
-        left.pack_start(entry, False, False, 0)
+        text_row.pack_start(entry, True, True, 0)
         setattr(self, f"_t_{key}", entry)
+        left.pack_start(text_row, False, False, 0)
+
+        uses = makeLabel("", dim=True)
+        left.pack_start(uses, False, False, 0)
+        setattr(self, f"_l_{key}_uses", uses)
 
         style_row = makeHBox(6)
         style_row.pack_start(makeLabel("Colour:"), False, False, 0)
@@ -2462,8 +2536,74 @@ class CoverWizardApp:
     # ─────────────────────────────────────────────────────────────────
 
     def _onTextEntryChanged(self, key, widget):
-        setattr(self.state, key, widget.get_text())
+        text = widget.get_text()
+        setattr(self.state, key, text)
+        self._varEdits[self.state.varName(key)] = text
         self._refresh()
+
+    def _varValue(self, name):
+        """A variable's value as edited in this session, else as the project has it, else None."""
+        if name in self._varEdits:
+            return self._varEdits[name]
+        if self.view is not None and name in self.view.allvars():
+            return self.view.getvar(name, "")
+        return None
+
+    def _fillVarCombo(self, key):
+        """List the project's variables, plus this heading's usual and cover-only ones, and select the current one."""
+        combo = getattr(self, f"_cmb_{key}_var")
+        names = set(self.view.allvars()) if self.view is not None else set()
+        names |= set(self._varEdits) | {DEFAULT_TEXT_VARS[key], COVER_ONLY_VARS[key]}
+        combo.remove_all()
+        for n in sorted(names, key=str.lower):
+            combo.append_text(n)
+        combo.get_child().set_text(self.state.varName(key))
+        self._updateVarUses(key)
+
+    def _onTextVarChanged(self, key, combo):
+        name = combo.get_child().get_text().strip()
+        if not VARNAME_RE.match(name):
+            getattr(self, f"_l_{key}_uses").set_text("A variable name can only use letters, digits, - and _")
+            return
+        setattr(self.state, f"{key}_var", name)
+        # Picking from the list brings that variable's text; while a name is being typed the text stays put
+        # (so passing through 'subtitle' on the way to 'subtitle2' doesn't swap it), and is picked up on Enter
+        # or on leaving the box.
+        if not self._populating and combo.get_active() >= 0:
+            self._loadVarText(key)
+        self._updateVarUses(key)
+        self._refresh()
+
+    def _loadVarText(self, key):
+        """Show the chosen variable's text, if it has one; a new variable takes the text as it stands."""
+        name = self.state.varName(key)
+        val = self._varValue(name)
+        entry = getattr(self, f"_t_{key}")
+        if val is not None and val != entry.get_text():
+            entry.set_text(val)
+
+    def _onTextVarEntryDone(self, key):
+        if not self._populating:
+            self._loadVarText(key)
+        return False
+
+    def _updateVarUses(self, key):
+        name = self.state.varName(key)
+        uses = []
+        if self.view is not None:
+            frt_path = self.view.configFRT()
+            if frt_path and os.path.exists(frt_path):
+                try:
+                    with open(frt_path, encoding="utf-8", errors="replace") as fh:
+                        uses = zvarUsage(fh.read(), name)
+                except OSError:
+                    pass
+        if uses:
+            msg = (f"Kept in the variable '{name}', which is also used on: {', '.join(uses)}. "
+                   f"Changing the text here changes it there too (choose '{COVER_ONLY_VARS[key]}' to keep them apart).")
+        else:
+            msg = f"Kept in the variable '{name}'."
+        getattr(self, f"_l_{key}_uses").set_text(msg)
 
     def _onPosPctChanged(self, key, widget):
         """Vertical position slider changed (0=top, 100=bottom)."""
@@ -2899,6 +3039,43 @@ class CoverWizardApp:
             region(frontX, frontW, priP, priO, priF)
             region(backX,  backW,  secP, secO, secF)
 
+    def _previewFamily(self, mkr=None):
+        """The font family the cover text will print in: the cover style's font, else the marker's, else the body
+        font. Falls back to 'Sans' (Pango then finds a font with the glyphs needed)."""
+        if self.view is None:
+            return "Sans"
+        se = getattr(self.view, "styleEditor", None)
+        if mkr and se is not None:
+            for m in (f"cat:coverfront|{mkr}", f"cat:coverback|{mkr}", mkr):
+                v = se.getval(m, "FontName", None, includebase=True)
+                name = getattr(v, "name", None) or (str(v).strip() if v else "")
+                if name and not name.startswith("["):       # [file.ttf] names a file, not a family
+                    return name
+        try:
+            f = self.view.get("bl_fontR")
+            if getattr(f, "name", None):
+                return f.name
+        except Exception:
+            pass
+        return "Sans"
+
+    def _textLayout(self, cr, text, size, bold=False, family="Sans", width=None, centre=False):
+        """A Pango layout for user text, so any script is shaped properly (joining, conjuncts, marks) and
+        right-to-left text runs the right way, which Cairo's own show_text cannot do."""
+        layout = PangoCairo.create_layout(cr)
+        fd = Pango.FontDescription()
+        fd.set_family(family or "Sans")
+        fd.set_absolute_size(max(1.0, size) * Pango.SCALE)
+        fd.set_weight(Pango.Weight.BOLD if bold else Pango.Weight.NORMAL)
+        layout.set_font_description(fd)
+        if width is not None:
+            layout.set_width(int(max(1, width) * Pango.SCALE))
+            layout.set_wrap(Pango.WrapMode.WORD_CHAR)
+        if centre:
+            layout.set_alignment(Pango.Alignment.CENTER)
+        layout.set_text(text, -1)
+        return layout
+
     def _pctToY(self, pct, panelTop, panelH, blockH, margin=10):
         """Convert 0–100% slider to a y coordinate within the panel."""
         usable = panelH - 2*margin - blockH
@@ -2926,31 +3103,34 @@ class CoverWizardApp:
                 cr.paint_with_alpha(alpha)
                 cr.restore()
 
-        def drawTextLine(text, pos_pct, color_hex, size_pct, is_bold=True):
+        def drawTextLine(text, pos_pct, color_hex, size_pct, mkr, is_bold=True):
             fsize = BASE_FONT * (size_pct/100.0)
-            cr.set_font_size(fsize)
-            cr.select_font_face("Sans", 0, 1 if is_bold else 0)
+            layout = self._textLayout(cr, text, fsize, bold=is_bold, family=self._previewFamily(mkr))
+            tw, th = layout.get_pixel_size()
             r,g,b = hexToRgb(color_hex)
-            ty = self._pctToY(pos_pct, fy, fh, fsize+4)
-            e  = cr.text_extents(text)
-            tx = fx + (fw - e.width)/2
+            ty = self._pctToY(pos_pct, fy, fh, th)
+            tx = fx + (fw - tw)/2
             # Draw box behind title if requested
             if s.title_in_box and pos_pct == s.title_position_pct:
                 pad = 6
                 cr.set_source_rgba(1,1,1,0.60)
-                cr.rectangle(fx+8, ty-pad, fw-16, fsize+4+pad*2); cr.fill()
+                cr.rectangle(fx+8, ty-pad, fw-16, th+pad*2); cr.fill()
+            cr.save()
+            cr.rectangle(fx, fy, fw, fh); cr.clip()
             cr.set_source_rgba(r,g,b,0.92)
-            cr.move_to(tx, ty+fsize); cr.show_text(text)
+            cr.move_to(tx, ty)
+            PangoCairo.show_layout(cr, layout)
+            cr.restore()
 
         if s.hasTitle():
             drawTextLine(s.title.strip(),
-                         s.title_position_pct, s.title_color, s.title_size_pct, is_bold=True)
+                         s.title_position_pct, s.title_color, s.title_size_pct, "mt1", is_bold=True)
         if s.subtitle_enabled:
             drawTextLine(s.subtitle.strip() or "(subtitle)",
-                         s.subtitle_position_pct, s.subtitle_color, s.subtitle_size_pct, is_bold=False)
+                         s.subtitle_position_pct, s.subtitle_color, s.subtitle_size_pct, "mt2", is_bold=False)
         if s.langname_enabled:
             drawTextLine(s.langname.strip() or "(language)",
-                         s.langname_position_pct, s.langname_color, s.langname_size_pct, is_bold=False)
+                         s.langname_position_pct, s.langname_color, s.langname_size_pct, "mt3", is_bold=False)
 
         # Decorative border placeholder
         if s.border_enabled:
@@ -2981,8 +3161,6 @@ class CoverWizardApp:
         fsize = BASE_FONT * (s.spine_text_size_pct / 100.0)
         r, g, b = hexToRgb(s.spine_text_color)
         cr.set_source_rgba(r, g, b, 0.92)
-        cr.select_font_face("Sans", 0, 0)
-        cr.set_font_size(fsize)
 
         # Position along the spine height
         cx = sx + sw / 2
@@ -2995,9 +3173,10 @@ class CoverWizardApp:
             cr.translate(cx, cy); cr.rotate(-math.pi / 2)
         else:
             cr.translate(cx, cy)
-        e = cr.text_extents(txt)
-        cr.move_to(-e.width / 2, e.height / 2)
-        cr.show_text(txt)
+        layout = self._textLayout(cr, txt, fsize, family=self._previewFamily("mt1"))
+        tw, th = layout.get_pixel_size()
+        cr.move_to(-tw / 2, -th / 2)
+        PangoCairo.show_layout(cr, layout)
         cr.restore()
 
     def _drawSpinePublisher(self, cr, s, sx, sy, sw, sh):
@@ -3018,8 +3197,6 @@ class CoverWizardApp:
             pub_cy = sy + (s.spine_publisher_vpos_pct / 100.0) * sh
             r, g, b = hexToRgb(s.spine_publisher_color)
             cr.set_source_rgba(r, g, b, 0.88)
-            cr.select_font_face("Sans", 0, 0)
-            cr.set_font_size(fsize)
             cr.save()
             if s.pub_orientation == "v_btt":
                 cr.translate(pub_cx, pub_cy); cr.rotate(-math.pi / 2)
@@ -3027,9 +3204,10 @@ class CoverWizardApp:
                 cr.translate(pub_cx, pub_cy)
             else:  # v_ttb default
                 cr.translate(pub_cx, pub_cy); cr.rotate(math.pi / 2)
-            e = cr.text_extents(s.spine_publisher.strip())
-            cr.move_to(-e.width / 2, e.height / 2)
-            cr.show_text(s.spine_publisher.strip())
+            layout = self._textLayout(cr, s.spine_publisher.strip(), fsize, family=self._previewFamily())
+            tw, th = layout.get_pixel_size()
+            cr.move_to(-tw / 2, -th / 2)
+            PangoCairo.show_layout(cr, layout)
             cr.restore()
 
         # Publisher logo — uses spine_pub_logo_vpos_pct independently
@@ -3064,10 +3242,9 @@ class CoverWizardApp:
         if s.backtext_enabled:
             boxW = bw - PAD*2
             raw = s.backtext.strip() if s.backtext.strip() else "Back text here"
-            cpl = max(10, int((boxW - 8) / (7 * 0.55)))
-            lines = wrapText(raw, cpl)
-            line_h = 10   # FS(7) + 3
-            blkH = max(20, len(lines) * line_h + 8)
+            # Pango wraps and shapes the blurb, and lays right-to-left paragraphs out from the right
+            layout = self._textLayout(cr, raw, 7, family=self._previewFamily("m"), width=boxW - 8)
+            blkH = max(20, layout.get_pixel_size()[1] + 8)
             blkH = min(blkH, bh // 2)
 
             cr.set_source_rgba(0.93, 0.93, 0.88, 0.82)
@@ -3075,11 +3252,8 @@ class CoverWizardApp:
             cr.save()
             cr.rectangle(bx+PAD, curY, boxW, blkH); cr.clip()
             cr.set_source_rgba(0.15, 0.15, 0.15, 0.88)
-            cr.select_font_face("Sans", 0, 0); cr.set_font_size(7)
-            for i, ln in enumerate(lines):
-                ly = curY + (i + 1) * line_h
-                if ly > curY + blkH - 2: break
-                cr.move_to(bx + PAD + 4, ly); cr.show_text(ln)
+            cr.move_to(bx + PAD + 4, curY + 4)
+            PangoCairo.show_layout(cr, layout)
             cr.restore()
             curY += blkH + 8
 
