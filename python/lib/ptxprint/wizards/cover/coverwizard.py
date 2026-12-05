@@ -433,8 +433,10 @@ class WorkingCoverState:
                 self.logo_hpos = pgpos_rev.get(logo_m.group(2), "centre")
                 if scale_m:
                     try:
+                        # scale= is a fraction of the column width; the slider is a % of the preview's fit size
+                        fitWidth, _aspect, colWidth = self.backLogoFit(view)
                         self.logo_scale = max(10, min(200,
-                            int(round(float(scale_m.group(1)) * 100))))
+                            int(round(float(scale_m.group(1)) * colWidth / fitWidth * 100))))
                     except (ValueError, TypeError):
                         pass
                 # the logo's zgap is logo_vpos_pct/100*room - above (see backLogoGeometry),
@@ -598,6 +600,33 @@ class WorkingCoverState:
             val = float(view.styleEditor.getval(mkr, f"{key}Padding", 0))
         return val
 
+    def backLogoFit(self, view):
+        """Return (fitWidth, aspect, colWidth) in mm: the logo's width at 100%, its height/width, and the back
+        cover's column width. As in the preview, 100% fits the logo inside a square whose side is the smaller of
+        40% of the panel's width and 25% of its height, so wide and tall logos come out a similar size."""
+        pwidth, pheight = view.calcPageSize()
+        ptToMm = 25.4 / 72.27
+        hpad = 0.0
+        for v in ("L", "R"):
+            hpad += max(0.0, float(self.getBorderVal(view, "cat:coverback|esb", v, "Box") or 0)) * ptToMm
+        try:
+            with Image.open(self.logo_path) as im:
+                aspect = im.size[1] / max(1, im.size[0])
+        except (OSError, ValueError, AttributeError):
+            aspect = 1.0        # can't read it: assume a square logo
+        ref = min(pwidth * 0.4, pheight * 0.25)
+        return min(ref, ref / max(aspect, 1e-6)), aspect, max(1.0, pwidth - hpad)
+
+    def backLogoSize(self, view):
+        """Return (width, aspect, colWidth) in mm for the logo at logo_scale, as the preview draws it."""
+        fitWidth, aspect, colWidth = self.backLogoFit(view)
+        return min(fitWidth * self.logo_scale / 100, colWidth), aspect, colWidth
+
+    def backLogoTexScale(self, view):
+        r"""The scale= to write on the logo's size="col" \fig so that it prints the size the preview shows."""
+        width, _aspect, colWidth = self.backLogoSize(view)
+        return width / colWidth
+
     def backLogoGeometry(self, view):
         r"""Return (above, room) in mm for placing the back-cover logo.
 
@@ -606,24 +635,16 @@ class WorkingCoverState:
         The logo's top sits at logo_vpos_pct% of 'room' from the top of the panel (as the wizard's preview draws it),
         so the gap written before the logo is logo_vpos_pct/100*room - above.
         """
-        pwidth, pheight = view.calcPageSize()
+        _pwidth, pheight = view.calcPageSize()
         ptToMm = 25.4 / 72.27
         lineMm = float(view.get("s_linespacing") or 14) * ptToMm
-        vpad = hpad = 0.0
+        vpad = 0.0
         for v in ("T", "B"):
             vpad += max(0.0, float(self.getBorderVal(view, "cat:coverback|esb", v, "Box") or 0)) * ptToMm
-        for v in ("L", "R"):
-            hpad += max(0.0, float(self.getBorderVal(view, "cat:coverback|esb", v, "Box") or 0)) * ptToMm
         panelHeight = pheight - vpad
         mSpacing = float(view.styleEditor.getval("cat:coverback|m", "LineSpacing", 1.0) or 1.0)
         above = 25.4 + mSpacing * lineMm
-        # size="col" fills the panel's width, then the scale applies
-        logoWidth = (pwidth - hpad) * self.logo_scale / 100
-        try:
-            with Image.open(self.logo_path) as im:
-                aspect = im.size[1] / max(1, im.size[0])
-        except (OSError, ValueError, AttributeError):
-            aspect = 1.0        # can't read it: assume a square logo, which errs towards leaving room
+        logoWidth, aspect, _colWidth = self.backLogoSize(view)
         logoHeight = min(logoWidth * aspect, panelHeight)
         # keep two lines in hand: one for the glue TeX adds around the gap and the picture (measured at ~4.4mm
         # on A5), one so that even at 100% the logo stays clear of the trim edge
@@ -729,7 +750,7 @@ class WorkingCoverState:
                     above, room = self.backLogoGeometry(view)
                     gap = max(0.0, self.logo_vpos_pct / 100 * room - above)
                     res.append(rf"\zgap|{gap:.1f}mm\*")
-                    res.append(rf'\fig |src="{texPath(self.logo_path)}" size="col" pgpos="{positions[self.logo_hpos]}" scale="{self.logo_scale / 100}"\fig*')
+                    res.append(rf'\fig |src="{texPath(self.logo_path)}" size="col" pgpos="{positions[self.logo_hpos]}" scale="{self.backLogoTexScale(view):.3f}"\fig*')
                 res.append(r"\vfill")
                 if self.isbn_enabled:
                     res.append(r'\ztruetext')
