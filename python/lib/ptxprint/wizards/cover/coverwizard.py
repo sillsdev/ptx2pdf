@@ -350,11 +350,6 @@ class WorkingCoverState:
         if cur_id:
             sections[cur_id] = "".join(cur_lines)
 
-        try:
-            _pwidth, pheight = view.calcPageSize()
-        except Exception:
-            pheight = 297.0  # A4 fallback
-
         def _mm_from_zgap(val_str, unit):
             v = float(val_str)
             if unit == 'pt':
@@ -368,30 +363,51 @@ class WorkingCoverState:
         if front:
             if r'\zvar|maintitle\*' not in front:
                 self.title = ""         # title deliberately left off the cover (it's in the artwork)
-            cum_mm = 0.0
+            # First note what is on the cover and the gap before each part, then turn the gaps into
+            # positions with the same geometry createCoverPeriphs uses, so the settings round-trip.
+            order = []      # (key, gap before it in mm)
+            gap_mm = 0.0
             for line in front.splitlines():
                 line = line.strip()
                 m = re.match(r'\\zgap\|([0-9.]+)(mm|pt|in|)\\?\*', line)
                 if m:
-                    cum_mm += _mm_from_zgap(m.group(1), m.group(2) or "mm")
-                elif r'\mt1' in line and r'\zvar|maintitle\*' in line:
-                    self.title_position_pct = max(0, min(100,
-                        int(round(cum_mm / pheight * 100))))
+                    gap_mm += _mm_from_zgap(m.group(1), m.group(2) or "mm")
+                    continue
+                if r'\mt1' in line and r'\zvar|maintitle\*' in line:
+                    key = "title"
                 elif r'\mt2' in line and r'\zvar|subtitle\*' in line:
                     self.subtitle_enabled = True
-                    self.subtitle_position_pct = max(0, min(100,
-                        int(round(cum_mm / pheight * 100))))
+                    key = "subtitle"
                 elif r'\mt3' in line and r'\zvar|languagename\*' in line:
                     self.langname_enabled = True
-                    self.langname_position_pct = max(0, min(100,
-                        int(round(cum_mm / pheight * 100))))
+                    key = "langname"
                 elif re.search(r'\\fig ?\|', line) and re.search(r'pgpos="[hp]c"', line):
                     self.fgimage_enabled = True
-                    self.fgimage_position_pct = max(0, min(100,
-                        int(round(cum_mm / pheight * 100))))
+                    key = "fgimage"
                     src = re.search(r'src="([^"]+)"', line)
                     if src:
                         self.fgimage_path = src.group(1)
+                    sc = re.search(r'scale="([0-9.]+)"', line)
+                    try:
+                        self.fgimage_size_pct = max(10, min(150, int(round(float(sc.group(1)) * 100)))) if sc else 100
+                    except ValueError:
+                        pass
+                else:
+                    continue
+                order.append((key, gap_mm))
+                gap_mm = 0.0
+            try:
+                height, items = self.frontCoverGeometry(view)
+            except Exception:
+                height, items = 0.0, []
+            heights = {k: h for k, _, h, _ in items}
+            basepos = 0.0
+            for key, gap in order:
+                top = basepos + gap
+                h = heights.get(key, 0.0)
+                if height - h > 0:
+                    setattr(self, f"{key}_position_pct", max(0, min(100, int(round(top / (height - h) * 100)))))
+                basepos = top + h
 
         # ── Back cover ────────────────────────────────────────────────
         back = sections.get("coverback", "")
@@ -405,21 +421,20 @@ class WorkingCoverState:
                     self.backtext_enabled = True
 
             # Logo figure
-            logo_m = re.search(
-                r'\\fig ?\|src="([^"]+)"[^\n]*?pgpos="([^"]*)"[^\n]*?'
-                r'(?:scale="([^"]*)")?[^\n]*?\\fig\*',
-                back)
+            logo_m = re.search(r'\\fig ?\|src="([^"]+)"[^\n]*?pgpos="([^"]*)"[^\n]*?\\fig\*', back)
             if logo_m:
+                # (an optional scale group inside the pattern above never matches, as the lazy run before it skips it)
+                scale_m = re.search(r'scale="([^"]*)"', logo_m.group(0))
                 self.logo_enabled = True
                 self.logo_path = logo_m.group(1)
                 inner, outer = ("hl", "hr") if self.rtl_binding else ("hr", "hl")
                 pgpos_rev = {inner: "inner", outer: "outer", "hc": "centre",
                              "qr": "inner", "p": "outer", "pc": "centre"}   # codes from older wizards
                 self.logo_hpos = pgpos_rev.get(logo_m.group(2), "centre")
-                if logo_m.group(3):
+                if scale_m:
                     try:
                         self.logo_scale = max(10, min(200,
-                            int(round(float(logo_m.group(3)) * 100))))
+                            int(round(float(scale_m.group(1)) * 100))))
                     except (ValueError, TypeError):
                         pass
                 # the logo's zgap is logo_vpos_pct/100*room - above (see backLogoGeometry),
@@ -583,15 +598,6 @@ class WorkingCoverState:
             val = float(view.styleEditor.getval(mkr, f"{key}Padding", 0))
         return val
 
-    def get_image_height(self, path, pht, pwd):
-        im = Image.open(path)
-        scale = 1
-        if scale * im.size[0] > pwd:
-            scale *= pwd / im.size[0]
-        if scale * im.size[1] > pht:
-            scale = pht / im.size[1]
-        return scale * im.size[1]
-
     def backLogoGeometry(self, view):
         r"""Return (above, room) in mm for placing the back-cover logo.
 
@@ -624,9 +630,72 @@ class WorkingCoverState:
         room = max(0.0, panelHeight - logoHeight - 2 * lineMm)
         return above, room
 
+    def frontCoverGeometry(self, view):
+        r"""Return (height, items) in mm for laying out the front cover.
+
+        The front cover is set in the text area, so 'height' is the body height (less any positive box padding)
+        and size="col" means the text width. Each item is (key, pct, itemHeight, usfm) for the parts that are
+        switched on. An item's top sits at pct% of (height - itemHeight), as the wizard's preview draws it.
+        """
+        pwidth, _pheight = view.calcPageSize()
+        ptToMm = 25.4 / 72.27
+        lineMm = float(view.get("s_linespacing") or 14) * ptToMm
+        bodyFontSize = float(view.get("s_fontsize") or 12) or 12
+        bodyHeight = view.calcBodyHeight()[0]
+        vpad = hpad = 0.0
+        for v in ("T", "B"):
+            vpad += max(0.0, float(self.getBorderVal(view, "cat:coverfront|esb", v, "Box") or 0)) * ptToMm
+        for v in ("L", "R"):
+            hpad += max(0.0, float(self.getBorderVal(view, "cat:coverfront|esb", v, "Box") or 0)) * ptToMm
+        height = bodyHeight - vpad
+        colWidth = pwidth - 2 * float(view.get("s_margins") or 0) - hpad
+
+        def textHeight(mkr):
+            spacing = float(view.styleEditor.getval(f"cat:coverfront|{mkr}", "LineSpacing", 1.0, includebase=True) or 1.0)
+            fsize = float(view.styleEditor.getval(f"cat:coverfront|{mkr}", "FontSize", bodyFontSize, includebase=True) or bodyFontSize)
+            # plus a line for the space TeX puts around a heading (measured at 1-1.2 lines on A5)
+            return lineMm * spacing * max(1.0, fsize / bodyFontSize) + lineMm
+
+        items = []
+        if self.hasTitle():     # optional: the title may already be part of the cover image
+            items.append(("title", self.title_position_pct, textHeight("mt1"), r"\mt1 \zvar|maintitle\*"))
+        if self.subtitle_enabled:
+            items.append(("subtitle", self.subtitle_position_pct, textHeight("mt2"), r"\mt2 \zvar|subtitle\*"))
+        if self.langname_enabled:
+            items.append(("langname", self.langname_position_pct, textHeight("mt3"), r"\mt3 \zvar|languagename\*"))
+        if self.fgimage_enabled and self.fgimage_path:
+            scale = self.fgimage_size_pct / 100
+            try:
+                with Image.open(self.fgimage_path) as im:
+                    aspect = im.size[1] / max(1, im.size[0])
+            except (OSError, ValueError, AttributeError):
+                aspect = 1.0
+            # plus two lines for the space TeX puts above and below a picture (measured at ~1.9 lines on A5)
+            imgHeight = min(colWidth * scale * aspect, height) + 2 * lineMm
+            scaleAttr = "" if self.fgimage_size_pct == 100 else f' scale="{scale:.2f}"'
+            items.append(("fgimage", self.fgimage_position_pct, imgHeight,
+                          fr'\fig |src="{texPath(self.fgimage_path)}" size="col" pgpos="hc"{scaleAttr}\fig*'))
+        return height, items
+
+    def frontCoverLines(self, view):
+        r"""The \zgap-separated items of the front cover, in order down the page."""
+        height, items = self.frontCoverGeometry(view)
+        placed = sorted((max(0.0, pct / 100 * (height - h)), h, usfm) for _, pct, h, usfm in items)
+        res = []
+        basepos = 0.0
+        for top, h, usfm in placed:
+            if top > basepos + 1.0:     # positions are whole percentages, so ignore slivers of gap
+                res.append(fr"\zgap|{top - basepos:.1f}mm\*")
+                basepos = top
+            elif usfm.startswith(r"\fig") and res:
+                # a picture straight after a heading belongs to the heading's paragraph and is set above it;
+                # a \zgap ends that paragraph first
+                res.append(r"\zgap|0.0mm\*")
+            basepos += h
+            res.append(usfm)
+        return res
+
     def createCoverPeriphs(self, view):
-        pwidth, pheight = view.calcPageSize()
-        linefactor = float(view.get("s_linespacing")) * 72 / 25.4
         for a in ('front', 'spine', 'back'):
             if a == "spine" and not self.spine_enabled:
                 continue
@@ -635,36 +704,7 @@ class WorkingCoverState:
                 res.append(coverSeparator)      # the cover periphs follow in FRTlocal.sfm
             res.append(fr'\periph {a}|id="cover{a}"')
             if a == 'front':
-                bits = []
-                vremove = 0
-                hremove = 0
-                for p in ("Box", "Border"):
-                    for v in ("T", "B"):
-                        vremove += float(self.getBorderVal(view, f"cat:cover{a}|esb", v, p))
-                    for v in ("L", "R"):
-                        hremove += float(self.getBorderVal(view, f"cat:cover{a}|esb", v, p))
-                theight = pheight - vremove
-                twidth = pwidth - hremove
-                if self.hasTitle():     # optional: the title may already be part of the cover image
-                    title_height = float(view.styleEditor.getval(f"cat:cover{a}|mt1", "LineSpacing", 1.0))
-                    bits.append((theight * self.title_position_pct / 100, title_height * linefactor, r"\mt1 \zvar|maintitle\*"))
-                if self.subtitle_enabled:
-                    subtitle_height = float(view.styleEditor.getval(f"cat:cover{a}|mt2", "LineSpacing", 1.0))
-                    bits.append((theight * self.subtitle_position_pct / 100, subtitle_height * linefactor, r"\mt2 \zvar|subtitle\*"))
-                if self.langname_enabled:
-                    langname_height = float(view.styleEditor.getval(f"cat:cover{a}|mt3", "LineSpacing", 1.0))
-                    bits.append((theight * self.langname_position_pct / 100, langname_height * linefactor, r"\mt3 \zvar|languagename\*"))
-                if self.fgimage_enabled:
-                    fgimage_height = self.get_image_height(self.fgimage_path, twidth, theight)
-                    bits.append((theight * self.fgimage_position_pct / 100, fgimage_height, fr'\fig |src="{texPath(self.fgimage_path)}" size="col" pgpos="hc"\fig*'))
-                basepos = 0
-                for b in sorted(bits):
-                    if b[0] > basepos:
-                        res.append(fr"\zgap|{b[0]-basepos}mm\*")
-                        basepos = b[0] + b[1]
-                    else:
-                        basepos += b[1]
-                    res.append(b[2])
+                res.extend(self.frontCoverLines(view))
                 res.append(r"\vfill")
                 res.append(r"\endgraf")
             elif a == 'spine':
