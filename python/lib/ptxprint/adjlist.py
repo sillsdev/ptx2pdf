@@ -239,7 +239,6 @@ class AdjList:
             fname = self.adjfile
         if fname is None:
             return
-        os.makedirs(os.path.dirname(fname), exist_ok=True) # Ensure the directory exists first
         count = 0
         if fname == self.adjfile and os.path.exists(fname):
             ftime = os.stat(fname).st_mtime
@@ -249,6 +248,8 @@ class AdjList:
         if not len(self.liststore):
             self.remove_file(fname)
             return
+        # Only now: an empty list must not create AdjLists/ (that left a ghost of a deleted layout)
+        os.makedirs(os.path.dirname(fname), exist_ok=True)
         with open(fname, "w", encoding="utf-8") as outf:
             for i in range(len(self.liststore)):
                 line = self.genline(i)

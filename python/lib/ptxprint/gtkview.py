@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 
-import sys, os, re, regex, subprocess, traceback, ssl, queue
+import sys, os, re, regex, subprocess, traceback, ssl, queue, stat
 try:
     import gi
 except ModuleNotFoundError:
@@ -2914,10 +2914,8 @@ class GtkViewModel(ViewModel):
             ui = self.uilevel
             self.resetToInitValues()
             self.set_uiChangeLevel(ui)
-            try:
-                if os.path.isdir(delCfgPath):   # a project may not have a Default folder yet
-                    rmtree(delCfgPath)
-            except OSError:
+            self._releaseAdjLists((delCfgPath,), repoint=False)   # repointing would reload what we delete
+            if not self._removeTree(delCfgPath):   # (a project may not have a Default folder yet)
                 sec = _("But the 'Default' folder could not be erased completely:") + "\n" + delCfgPath
 
             self.writeConfig(cfgname="Default", force=True)
@@ -2954,15 +2952,18 @@ class GtkViewModel(ViewModel):
             self.pdf_viewer.clear(widget=self.builder.get_object("dlg_preview"))
             # Only this config's working folder; its PDFs in local/ptxprint are deliberately kept
             outPath = self.project.printPath(cfg, noext=True)
+            # Drop every adjust list still aimed at the deleted config. The Adjust List view saves
+            # the list it holds when it next changes book, and that save recreated <cfg>/AdjLists,
+            # leaving a ghost folder that blocked reusing the name.
+            self._releaseAdjLists((delCfgPath, outPath))
             # A print run chdirs into outPath, and Windows won't remove a process's current folder
-            cwd, outAbs = (os.path.normcase(os.path.abspath(p)) for p in (os.getcwd(), outPath))
-            if cwd == outAbs or cwd.startswith(outAbs + os.sep):
-                os.chdir(self.project.printPath(None))
-            leftovers = []
+            cwd = os.path.normcase(os.path.abspath(os.getcwd()))
             for p in (delCfgPath, outPath):
-                rmtree(p, ignore_errors=True)
-                if os.path.exists(p):
-                    leftovers.append(p)
+                pAbs = os.path.normcase(os.path.abspath(p))
+                if cwd == pAbs or cwd.startswith(pAbs + os.sep):
+                    os.chdir(self.project.printPath(None))
+                    break
+            leftovers = [p for p in (delCfgPath, outPath) if not self._removeTree(p)]
             if len(leftovers):
                 msg += "\n" + _("Some files could not be deleted (they may be open in another program):") \
                         + "\n" + "\n".join(leftovers)
@@ -2972,6 +2973,42 @@ class GtkViewModel(ViewModel):
             self.doStatus(msg, warning=bool(leftovers))
             self.updateSavedConfigList()
         self.colorTabs()
+
+    def _releaseAdjLists(self, paths, repoint=True):
+        """ Forget (without saving) any adjust list whose files live under one of paths,
+            and (if repoint) point the Adjust List view at the current config's list instead """
+        roots = tuple(os.path.normcase(os.path.abspath(p)) + os.sep for p in paths if p)
+        def inside(adj):
+            for f in (getattr(adj, 'adjfile', None), getattr(adj, 'trigfile', None)):
+                if f and os.path.normcase(os.path.abspath(f)).startswith(roots):
+                    return True
+            return False
+        self.adjlists = {k: v for k, v in self.adjlists.items() if not inside(v)}
+        if inside(getattr(self.pdf_viewer, 'adjlist', None)):
+            self.pdf_viewer.adjlist = None
+        if inside(self.adjView.adjlist):
+            bk = self.get("ecb_examineBook") if repoint else None
+            self.adjView.set_model(self.get_adjlist(bk) if bk else None, save=False)
+
+    def _removeTree(self, path, attempts=5):
+        """ Delete a folder tree as thoroughly as Windows allows: clear read-only flags and retry
+            briefly, since a virus scanner, indexer or sync tool may hold a file for a moment.
+            Returns True when the folder is gone """
+        def onerror(func, p, exc_info):
+            try:
+                os.chmod(p, stat.S_IWRITE)
+                func(p)
+            except OSError:
+                pass        # the existence check below decides whether to try again
+        for i in range(attempts):
+            if not os.path.exists(path):
+                return True
+            rmtree(path, onerror=onerror)
+            if not os.path.exists(path):
+                return True
+            logger.debug(f"Could not yet remove {path} (attempt {i+1})")
+            time.sleep(0.2 * (i + 1))
+        return not os.path.exists(path)
         self.disableLayoutAnalysis()
 
     def updateBookList(self):

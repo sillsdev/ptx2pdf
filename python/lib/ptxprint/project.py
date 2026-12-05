@@ -243,7 +243,8 @@ class Project:
             # keep an existing config where it is; a local one must not be moved to shared
             return (cdir.path, False) if test else cdir.path
         ddir = os.path.join(self.path, self.shareddir if shared else self.localdir, cfgid)
-        testres = not os.path.exists(ddir)
+        # A folder with no ptxprint.cfg (e.g. what is left of a deleted layout) doesn't make the name taken
+        testres = not os.path.exists(os.path.join(ddir, "ptxprint.cfg"))
         os.makedirs(ddir, exist_ok=True)
         self.configs[cfgid] = ConfigDir(cfgid, ddir)
         return (ddir, testres) if test else ddir
