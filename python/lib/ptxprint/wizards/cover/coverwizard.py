@@ -13,7 +13,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Pango", "1.0")
 gi.require_version("PangoCairo", "1.0")
-from gi.repository import Gtk, Gdk, GdkPixbuf, Pango, PangoCairo
+from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, Pango, PangoCairo
 import cairo
 import re
 
@@ -771,20 +771,22 @@ class WorkingCoverState:
         return view.calcBodyHeight()[0] - vpad, pwidth - 2 * float(view.get("s_margins") or 0) - hpad
 
     def baseFontSize(self, view, mkr):
-        """The FontSize (in twelfths of the body size) of the ordinary heading the cover heading is scaled from."""
+        r"""The FontSize of the ordinary heading the cover heading is scaled from. The style editor holds FontSize
+        as a multiple of the body size (mt1's '\FontSize 20' in a .sty file is 20/12 = 1.67 here)."""
         try:
-            return float(view.styleEditor.getval(mkr, 'FontSize', 12, includebase=True) or 12)
+            return float(view.styleEditor.getval(mkr, 'FontSize', 1.0, includebase=True) or 1.0)
         except (ValueError, TypeError):
-            return 12.0
+            return 1.0
 
     def coverFontSize(self, view, key):
-        """The cover heading's FontSize: its ordinary heading's size times the wizard's size slider."""
+        """The cover heading's FontSize (a multiple of the body size): its ordinary heading's size times the
+        wizard's size slider."""
         return self.baseFontSize(view, TEXT_MARKERS[key]) * getattr(self, f"{key}_size_pct") / 100
 
     def coverFontMm(self, view, key):
         """The size the cover heading prints at, in mm."""
         bodyFontSize = float(view.get("s_fontsize") or 12) or 12
-        return self.coverFontSize(view, key) / 12 * bodyFontSize * 25.4 / 72.27
+        return self.coverFontSize(view, key) * bodyFontSize * 25.4 / 72.27
 
     def frontCoverPlacement(self, view):
         r"""Return (height, width, placed): the front text area in mm, and for each part on the cover, in order down
@@ -823,8 +825,8 @@ class WorkingCoverState:
             mkr = TEXT_MARKERS[key]
             spacing = float(view.styleEditor.getval(f"cat:coverfront|{mkr}", "LineSpacing", None, includebase=True)
                             or view.styleEditor.getval(mkr, "LineSpacing", 1.0, includebase=True) or 1.0)
-            # FontSize is in twelfths of the body size, and the line pitch grows with it
-            pitch = lineMm * spacing * max(1.0, self.coverFontSize(view, key) / 12)
+            # FontSize is a multiple of the body size, and the line pitch grows with it
+            pitch = lineMm * spacing * max(1.0, self.coverFontSize(view, key))
             nlines = textLineCount(getattr(self, key).strip(), coverFontFamily(view, mkr), self.coverFontMm(view, key),
                                    colWidth, coverTextBold(view, mkr))
             # plus a line for the space TeX puts around a heading (measured at 1-1.2 lines on A5)
@@ -1630,7 +1632,8 @@ class CoverWizardApp:
                 lbl_key = makeLabel(key, bold=True, xalign=1.0, wrap=False)
                 lbl_key.set_valign(Gtk.Align.START)
                 self._summary_grid.attach(lbl_key, 0, grid_row, 1, 1)
-                lbl_val = Gtk.Label(label=value)
+                lbl_val = Gtk.Label()
+                lbl_val.set_markup(self._summaryMarkup(key, value))
                 lbl_val.set_xalign(0.0)
                 lbl_val.set_yalign(0.0)
                 lbl_val.set_line_wrap(True)
@@ -1638,6 +1641,25 @@ class CoverWizardApp:
                 lbl_val.set_valign(Gtk.Align.START)
                 lbl_val.show()
                 self._summary_grid.attach(lbl_val, 1, grid_row, 1, 1)
+
+    def _summaryMarkup(self, key, value):
+        """Markup for a summary value, with the user's own text in the font it will print in (the UI font may
+        not shape the script) and the rest in the UI font."""
+        s = self.state
+        own = {"Title": (s.title, "mt1"), "Subtitle": (s.subtitle, "mt2"), "Language": (s.langname, "mt3"),
+               "Spine text": (None, "mt1"), "Publisher": (s.spine_publisher, None), "Back cover": (s.backtext, "m")}
+        esc = GLib.markup_escape_text(value)
+        if self.view is None or key not in own:
+            return esc
+        text, mkr = own[key]
+        family = GLib.markup_escape_text(coverFontFamily(self.view, mkr))
+        if text is None:        # the whole value is the user's text
+            return f'<span font_family="{family}">{esc}</span>'
+        for t in (text.strip(), text.strip()[:35]):     # the back text is shown cut short
+            et = GLib.markup_escape_text(t)
+            if t and et in esc:
+                return esc.replace(et, f'<span font_family="{family}">{et}</span>', 1)
+        return esc
 
     # ── Pixbuf cache ──────────────────────────────────────────────────
 
@@ -2708,7 +2730,10 @@ class CoverWizardApp:
         name = self.state.varName(key)
         uses = []
         if self.view is not None:
-            frt_path = self.view.configFRT()
+            try:
+                frt_path = self.view.configFRT()
+            except Exception:       # no project loaded
+                frt_path = None
             if frt_path and os.path.exists(frt_path):
                 try:
                     with open(frt_path, encoding="utf-8", errors="replace") as fh:
