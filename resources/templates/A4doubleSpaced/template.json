@@ -2,6 +2,6 @@
     "name": "Draft, A4, double-spaced",
     "description": "A single-column A4 draft with 1-inch margins and double line spacing, ragged right, leaving room for handwritten corrections and comments.",
     "category": "Checking",
-    "textsize": 12.0,
-    "gap": 1.65
+    "textsize": 10.0,
+    "gap": 1.3
 }
