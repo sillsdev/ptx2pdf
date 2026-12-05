@@ -373,7 +373,7 @@ binaries = (binaries
       + [('python/lib/ptxprint/'+x, 'ptxprint') for x in 
         ('Google-Noto-Emoji-Objects-62859-open-book.ico', '62859-open-book-icon(128).png', 
          'picLocationPreviews.png', 'marginNotesPreviews.png', 'sakura.css',
-         'FRTtemplateBasic.txt', 'FRTtemplateAdvanced.txt',
+         'FRTtemplateBasic.txt', 'FRTtemplateAdvanced.txt', 'FRTtemplateDiglot.txt',
          'top1col.png', 'top2col.png', 'topblue.png', 'topgreen.png', 'topgrid.png', 
          'tophrule.png', 'toporange.png', 'toppurple.png', 'topred.png', 'topvrule.png',
          'bot1col.png', 'bot2col.png', 'botblue.png', 'botgrid.png', 
