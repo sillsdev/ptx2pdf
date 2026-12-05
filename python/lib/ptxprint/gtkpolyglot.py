@@ -93,7 +93,9 @@ class PolyglotSetup(Gtk.Box):
         if not self.ls_treeview:
             return            
         self.ls_treeview.clear()
-        self.update_layout_string(force=True)
+        # Leave t_layout alone: it is a saved setting, already loaded from the
+        # config by the time we get here. Forcing it to "" made the reload that
+        # follows rebuild it from table order ("LR"), losing e.g. "RL".
         self.refresh_code_dropdowns()
         self.ensure_right_click_handler()
         self.update_context_menu()
@@ -1255,6 +1257,8 @@ class PolyglotSetup(Gtk.Box):
                 self.view.otherDiglot = None
         self.view.set("fcb_project", dvprj.prjid)
         self.view.set("ecb_savedConfig", dvcfg)
+        if pref is None:
+            self.view.showDiglotTab()   # back on the primary: return to where we came from
         self.view.disableLayoutAnalysis()
         # self.updateProjectSettings(dvprj.prjid, dvprj.guid, configName=dv.cfgid)
         # self.updateDialogTitle()

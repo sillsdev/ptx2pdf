@@ -2587,6 +2587,13 @@ class GtkViewModel(ViewModel):
         if self.gtkpolyglot is not None:    
             self.builder.get_object("btn_adjust_diglot").set_sensitive(not self.printReason and len(self.gtkpolyglot.ls_treeview) == 2)
 
+    def showDiglotTab(self):
+        """ Select the Diglot tab once the project switch (which shows tab 0) has settled. """
+        def _show():
+            self.builder.get_object("nbk_Main").set_current_page(self.notebooks['Main'].index("tb_Diglot"))
+            return False
+        GLib.idle_add(_show)
+
     def print2ndDiglotTextClicked(self, btn):
         self.onOK(btn)
         
@@ -2601,6 +2608,7 @@ class GtkViewModel(ViewModel):
             self.set("fcb_project", self.otherDiglot[0].prjid)
             self.set("ecb_savedConfig", self.otherDiglot[1])
             self.otherDiglot = None
+            self.showDiglotTab()    # we came from there
             return
         if isLocked():
             self.doStatus(_("Printing busy"), warning=True)
