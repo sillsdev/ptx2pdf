@@ -422,7 +422,7 @@ class WorkingCoverState:
                             int(round(float(logo_m.group(3)) * 100))))
                     except (ValueError, TypeError):
                         pass
-                # logo zgap is written as absolute value (logo_vpos_pct/100*pheight),
+                # the logo's zgap is logo_vpos_pct/100*room - above (see backLogoGeometry),
                 # so use the last zgap before the figure, not the cumulative total
                 last_back_zgap_mm = 0.0
                 for bl in back.splitlines():
@@ -431,9 +431,10 @@ class WorkingCoverState:
                     if m2:
                         last_back_zgap_mm = _mm_from_zgap(m2.group(1), m2.group(2) or "mm")
                     elif re.search(r'\\fig ?\|', bl) and 'pgpos=' in bl:
-                        if pheight > 0:
+                        above, room = self.backLogoGeometry(view)
+                        if room > 0:
                             self.logo_vpos_pct = max(0, min(100,
-                                int(round(last_back_zgap_mm / pheight * 100))))
+                                int(round((last_back_zgap_mm + above) / room * 100))))
                         break
 
             # ISBN horizontal position comes from the style of the ISBN box
@@ -591,6 +592,38 @@ class WorkingCoverState:
             scale = pht / im.size[1]
         return scale * im.size[1]
 
+    def backLogoGeometry(self, view):
+        r"""Return (above, room) in mm for placing the back-cover logo.
+
+        'above' is what the back cover already holds above the logo's gap (the 1in gap and the \m line);
+        'room' is how far the logo's top edge can travel down the panel and still leave the whole logo on the page.
+        The logo's top sits at logo_vpos_pct% of 'room' from the top of the panel (as the wizard's preview draws it),
+        so the gap written before the logo is logo_vpos_pct/100*room - above.
+        """
+        pwidth, pheight = view.calcPageSize()
+        ptToMm = 25.4 / 72.27
+        lineMm = float(view.get("s_linespacing") or 14) * ptToMm
+        vpad = hpad = 0.0
+        for v in ("T", "B"):
+            vpad += max(0.0, float(self.getBorderVal(view, "cat:coverback|esb", v, "Box") or 0)) * ptToMm
+        for v in ("L", "R"):
+            hpad += max(0.0, float(self.getBorderVal(view, "cat:coverback|esb", v, "Box") or 0)) * ptToMm
+        panelHeight = pheight - vpad
+        mSpacing = float(view.styleEditor.getval("cat:coverback|m", "LineSpacing", 1.0) or 1.0)
+        above = 25.4 + mSpacing * lineMm
+        # size="col" fills the panel's width, then the scale applies
+        logoWidth = (pwidth - hpad) * self.logo_scale / 100
+        try:
+            with Image.open(self.logo_path) as im:
+                aspect = im.size[1] / max(1, im.size[0])
+        except (OSError, ValueError, AttributeError):
+            aspect = 1.0        # can't read it: assume a square logo, which errs towards leaving room
+        logoHeight = min(logoWidth * aspect, panelHeight)
+        # keep two lines in hand: one for the glue TeX adds around the gap and the picture (measured at ~4.4mm
+        # on A5), one so that even at 100% the logo stays clear of the trim edge
+        room = max(0.0, panelHeight - logoHeight - 2 * lineMm)
+        return above, room
+
     def createCoverPeriphs(self, view):
         pwidth, pheight = view.calcPageSize()
         linefactor = float(view.get("s_linespacing")) * 72 / 25.4
@@ -653,7 +686,9 @@ class WorkingCoverState:
                 res.append(r"\zgap|1in\*")
                 res.append(rf"\m {self.backtext}")
                 if self.logo_enabled:
-                    res.append(rf"\zgap|{self.logo_vpos_pct / 100 * pheight}mm\*")
+                    above, room = self.backLogoGeometry(view)
+                    gap = max(0.0, self.logo_vpos_pct / 100 * room - above)
+                    res.append(rf"\zgap|{gap:.1f}mm\*")
                     res.append(rf'\fig |src="{texPath(self.logo_path)}" size="col" pgpos="{positions[self.logo_hpos]}" scale="{self.logo_scale / 100}"\fig*')
                 res.append(r"\vfill")
                 if self.isbn_enabled:
