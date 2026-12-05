@@ -8,14 +8,14 @@ For every task:
 
 * Most changes appear in the PDF only after you click **Print (Make PDF)** again.
 * Lower **view levels** hide many settings. If you cannot see a tab or setting, click **≡** (top-left) › **View Level** › **Full View**, or type its name in the **Search for settings** box (bottom-left).
-* Click **Save** before you change to another configuration. PTXprint does not save the current configuration when you choose another one.
+* Click **Save** before you change to another layout. PTXprint does not save the current layout when you choose another one.
 * "pt" means point. 1 pt is about 0.35 mm.
 
 ## 4.2 Printing: what goes into the PDF
 
 ### How do I make a PDF?
 
-1. On the **Basic** tab, choose the **Project**, the configuration (**Name**) and the books.
+1. On the **Basic** tab, choose the **Project**, the layout (**Name**) and the books.
 2. Click **Print (Make PDF)** at the bottom of the window (or press **Ctrl+P**).
 3. Wait for the progress bar to finish. The PDF opens in the **PDF Preview** window.
 
@@ -68,7 +68,7 @@ See also: Main window.
 
 Click **Open folder containing the PDF** at the bottom of the window (Regular and Full views), or **≡** › **Show PDF** › **Output Folder**. Or click the blue link next to **Output PDF Location** on the **Help** tab.
 
-The PDF name starts with the project name, then the configuration name and the books, for example `ABC_NT_A5_MAT-REV_ptxp.pdf`.
+The PDF name starts with the project name, then the layout name and the books, for example `ABC_NT_A5_MAT-REV_ptxp.pdf`.
 
 See also: Main window; Help tab.
 
@@ -91,7 +91,7 @@ See also: Basic tab.
 
 ### How do I learn PTXprint with a tutorial?
 
-1. Choose a practice project and configuration (make one with **Save As**). The tutorial changes its settings.
+1. Choose a practice project and layout (make one with **New Layout...**). The tutorial changes its settings.
 2. On the **Basic** tab, click **Run Tutorial...** (Basic, Regular and Full views) and choose the tutorial file (.json, or a recorded test in a .zip). You may get one from a trainer.
 3. A small tutorial window shows the next step, and PTXprint highlights the control it uses.
 4. Click **Step** (or press **Space**) for the next step, **Skip** (**S**) to leave it out, **Play** (**P**) to run the steps one after another, or **Run to end**.
@@ -588,9 +588,9 @@ See also: Pictures tab.
 ### How do I make a diglot (two languages side by side)?
 
 1. Make sure both projects print well on their own.
-2. Open the primary project. On the **Basic** tab, click **Save As** and give the diglot its own configuration name, for example `Diglot`.
+2. Open the primary project. On the **Basic** tab, click **New Layout...** and give the diglot its own layout name, for example `Diglot`.
 3. On the **Diglot** tab (Regular and Full views), tick **Diglot (or Polyglot)**. Click **Yes** in the message.
-4. In the **R** row of the table, choose the second **Project**, then its **Configuration**.
+4. In the **R** row of the table, choose the second **Project**, then its **Layout**.
 5. Check that the **% Width** values add up to 100 (for example 50 and 50).
 6. Choose one short book that is in both projects, and print.
 
@@ -607,7 +607,7 @@ See also: Diglot tab.
 ### How do I change the font of the second text in a diglot?
 
 1. On the **Diglot** tab, right-click the **R** row and choose **Edit Settings…**.
-2. The window now shows the second text's configuration. On the **Fonts+Script** tab, change the font.
+2. The window now shows the second text's layout. On the **Fonts+Script** tab, change the font.
 3. Click **Return to Primary** (the big button at the bottom), then print.
 
 To change only the font size or line spacing, type it in the **Font Size** or **Spacing** cell of that row on the **Diglot** tab.
@@ -635,16 +635,16 @@ See also: Diglot tab.
 ### How do I add a third text (polyglot)?
 
 1. On the **Diglot** tab, right-click in the table and choose **Add a row/text**.
-2. Choose the **Project** and **Configuration** for the new row.
+2. Choose the **Project** and **Layout** for the new row.
 3. Right-click a row and choose **Distribute Widths**, then print.
 
 See also: Diglot tab.
 
-### How do I turn a diglot back into a normal (one text) configuration?
+### How do I turn a diglot back into a normal (one text) layout?
 
 1. On the **Diglot** tab, untick **Diglot (or Polyglot)**. The **Save As Monoglot** dialog opens.
-2. Type a new configuration name (no spaces) and click **OK**.
-3. PTXprint opens the new one-text configuration. The diglot configuration is still there.
+2. Type a new layout name (no spaces) and click **OK**.
+3. PTXprint opens the new one-text layout. The diglot layout is still there.
 
 See also: Diglot tab.
 
@@ -1005,42 +1005,51 @@ See also: Finishing tab.
 
 See also: Printers tab.
 
-## 4.16 Configurations and settings
+## 4.16 Layouts and settings
 
-### How do I save my settings as a new configuration?
+### How do I save my settings as a new layout?
 
-1. Click **Save** first, so the new configuration starts from your latest settings.
-2. On the **Basic** tab, in **Layout Configuration**, click the **Save As** button (the icon next to **Name**).
-3. Type a name, for example `NT_A5`. Use only letters, numbers, `(`, `)`, `_` and `-`. No spaces.
-4. Click **OK**. PTXprint changes to the new configuration. The old one stays as it was.
+1. On the **Basic** tab, in the **Layout** area, click **New Layout...**.
+2. In **Start from:**, leave **A copy of the current layout** selected.
+3. In **Layout Name:**, type a name, for example `NT_A5`. Use only letters, numbers, `(`, `)`, `_` and `-`. No spaces.
+4. Click **OK**. PTXprint saves your current settings under the new name and changes to the new layout. The old layout stays as it was last saved.
+
+### How do I start a new layout from a template?
+
+1. On the **Basic** tab, in the **Layout** area, click **New Layout...**.
+2. In **Start from:**, click a template, for example **Pew Bible, A5, two columns**. Its description and a picture of a page appear beside the list.
+3. PTXprint fills in **Layout Name:** for you. Type another name if you like.
+4. Click **OK**. The **New Layout...** button stays green while PTXprint works. PTXprint chooses a font, font size and line spacing that suit the text of this project. Then it changes to the new layout and shows what it chose.
+
+To add templates that someone sent you as a ZIP file, click **Add Templates...** in the same dialog.
 
 See also: Basic tab.
 
-### How do I replace an existing configuration with my current settings?
+### How do I replace an existing layout with my current settings?
 
-1. Click **Save**, then click the **Save As** button on the **Basic** tab.
-2. Type the name of the configuration to replace, and tick **Replace it if it already exists**.
-3. Click **OK**. PTXprint deletes the old configuration and saves the current settings in its place. This cannot be undone.
+1. On the **Basic** tab, click **New Layout...**.
+2. In **Layout Name:**, type the name of the layout to replace, and tick **Replace it if it already exists**.
+3. Click **OK**. PTXprint deletes the old layout and saves the current settings in its place. This cannot be undone.
 
-The **Default** configuration can never be replaced. The box is unticked each time the dialog opens.
+The **Default** layout can never be replaced. The box is unticked each time the dialog opens.
 
 See also: Basic tab.
 
-### How do I change to another configuration without losing my changes?
+### How do I change to another layout without losing my changes?
 
 1. Click **Save** (or **Print (Make PDF)**, which also saves).
-2. On the **Basic** tab, choose the other configuration in **Name**.
+2. On the **Basic** tab, choose the other layout in **Name**.
 
 See also: Basic tab; Main window.
 
-### How do I copy a configuration to other projects?
+### How do I copy a layout to other projects?
 
-1. Choose the configuration (not **Default** – it is never copied) and click **Save**.
-2. On the **Basic** tab, click **Copy configuration to other projects** (Regular and Full views).
+1. Choose the layout (not **Default** – it is never copied) and click **Save**.
+2. On the **Basic** tab, click **Copy layout to other projects** (the share icon; Regular and Full views).
 3. Click the target project(s).
-4. Choose **Do NOT Replace Existing Config** (the safe choice the first time).
+4. Choose **Do NOT Replace Existing Layout** (the safe choice the first time).
 5. Leave **Keep each project's own language-specific variables** ticked, so each project keeps its own titles and language name. Click **OK**.
-6. Choose the target project in **Project** and check the copied configuration.
+6. Choose the target project in **Project** and check the copied layout.
 
 Adjust lists (paragraph adjustments) are not copied.
 
@@ -1050,10 +1059,10 @@ See also: Basic tab.
 
 1. On the **Basic** tab, click **Import Settings...**.
 2. Click **PDF file (with embedded settings) or ZIP archive file**, then **Select...**, and choose the PDF.
-3. Under **Target**, choose **A New/Existing Project and/or Configuration** and type a new configuration name, for example `FromPDF`. PTXprint ticks **Everything** for a new name.
+3. Under **Target**, choose **A New/Existing Project and/or Layout** and type a new layout name, for example `FromPDF`. PTXprint ticks **Everything** for a new name.
 4. Click **OK**.
 
-This only works if the PDF was made with **Include Config Settings Within PDF** ticked on the **Finishing** tab.
+This only works if the PDF was made with **Include Layout Settings Within PDF** ticked on the **Finishing** tab.
 
 See also: Importing settings; Finishing tab.
 
@@ -1061,26 +1070,26 @@ See also: Importing settings; Finishing tab.
 
 1. On the **Basic** tab, click **Import Settings...**.
 2. Click **PDF file (with embedded settings) or ZIP archive file**, then **Select...**, and choose the ZIP file.
-3. Choose the **Target** configuration. A new name is safest.
-4. Tick **Everything**, or only the groups you want (into an existing configuration). Click **OK**.
+3. Choose the **Target** layout. A new name is safest.
+4. Tick **Everything**, or only the groups you want (into an existing layout). Click **OK**.
 
 See also: Importing settings.
 
-### How do I copy only some settings (for example only the pictures or the headers) from another configuration?
+### How do I copy only some settings (for example only the pictures or the headers) from another layout?
 
 1. On the **Basic** tab, click **Import Settings...**.
-2. Click **A Previously Saved Configuration** and choose the source **Project** and **Configuration**.
-3. Choose an **existing** target configuration. (For a new name PTXprint always imports everything.)
+2. Click **A Previously Saved Layout** and choose the source **Project** and **Layout**.
+3. Choose an **existing** target layout. (For a new name PTXprint always imports everything.)
 4. Change to the **Regular** view if needed, and untick **Everything**.
 5. Tick only the group you want, for example **Pictures**, or **Other** and then **Header+Footer settings** on the **Other** tab. Click **OK**.
 
-There is no Undo. If you are not sure, first try it on a copy made with **Save As**.
+There is no Undo. If you are not sure, first try it on a copy made with **New Layout...**.
 
 See also: Importing settings.
 
-### How do I lock a configuration so nobody changes it?
+### How do I lock a layout so nobody changes it?
 
-1. On the **Basic** tab, choose the configuration in **Name** (not **Default** – it cannot be locked).
+1. On the **Basic** tab, choose the layout in **Name** (not **Default** – it cannot be locked).
 2. Click the **lock** button, type a password (it cannot be empty), and click **OK**. Remember the password.
 
 To unlock, click the lock button again and type the same password. **Cancel** never locks or unlocks.
@@ -1096,20 +1105,20 @@ See also: Basic tab.
 
 See also: Advanced tab.
 
-### How do I delete a configuration I do not need?
+### How do I delete a layout I do not need?
 
-1. On the **Basic** tab, choose the configuration in **Name**.
-2. Click **Delete**. Check that the message names the right configuration, then click **Yes**.
-3. PTXprint changes to **Default** and deletes the settings and working files of the old configuration. This cannot be undone.
+1. On the **Basic** tab, choose the layout in **Name**.
+2. Click **Delete**. Check that the message names the right layout, then click **Yes**.
+3. PTXprint changes to **Default** and deletes the settings and working files of the old layout. This cannot be undone.
 
-The PDFs you made from it stay in the output folder. Other configurations are not touched.
+The PDFs you made from it stay in the output folder. Other layouts are not touched.
 
 See also: Basic tab.
 
 ### How do I go back to the PTXprint default settings?
 
-* **Default** configuration: choose **Default** in **Name** and click **Reset** (Regular and Full views; it replaces **Delete**). PTXprint does not ask first. It also removes the files of **Default**, such as its styles and picture list.
-* Another configuration: click **Import Settings...** and then **RESET**. Style settings are not reset. Click **Save** if you want to keep the result.
+* **Default** layout: choose **Default** in **Name** and click **Reset** (Regular and Full views; it replaces **Delete**). PTXprint does not ask first. It also removes the files of **Default**, such as its styles and picture list.
+* Another layout: click **Import Settings...** and then **RESET**. Style settings are not reset. Click **Save** if you want to keep the result.
 
 See also: Basic tab; Importing settings.
 
@@ -1133,7 +1142,7 @@ See also: Main window.
 
 ### How do I send my project to the support team?
 
-1. Choose the project, configuration and only the book(s) that show the problem.
+1. Choose the project, layout and only the book(s) that show the problem.
 2. If the problem is not about pictures, untick **Include Pictures (illustrations)** on the **Pictures** tab to make the file smaller.
 3. On the **Help** tab, click **Create Archive...**.
 4. Choose where to save the ZIP file and click **Save**. PTXprint prints again and then makes the ZIP file.
@@ -1153,7 +1162,7 @@ See also: Help tab; PDF Preview window.
 
 ### How do I change the language of PTXprint's menus?
 
-Click **≡** › **Language** and choose a language. PTXprint saves the configuration and opens again in the new language, with the same project and configuration.
+Click **≡** › **Language** and choose a language. PTXprint saves the layout and opens again in the new language, with the same project and layout.
 
 See also: Main window.
 

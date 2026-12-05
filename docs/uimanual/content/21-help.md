@@ -58,7 +58,7 @@ If PTXprint does not do what you expect, you can get help here:
 ### Before you write
 
 * **Use the latest version.** Check the PTXprint home page. Your problem may already be fixed. The **About** button shows your version.
-* **Make sure you can repeat the problem.** Note the exact steps: which project, which configuration, which book, and what you clicked.
+* **Make sure you can repeat the problem.** Note the exact steps: which project, which layout, which book, and what you clicked.
 * **Make the problem small.** If the problem is in one book, print only that book. If pictures are not involved, untick pictures for now.
 * **Click Create Report...** and look at the warnings and errors. They may already tell you what is wrong.
 
@@ -73,7 +73,7 @@ Send one email with:
 
 ### Making a good archive file
 
-1. Select the project and configuration that shows the problem.
+1. Select the project and layout that shows the problem.
 2. Choose only the book(s) needed to show the problem. One book is best.
 3. If the problem has nothing to do with pictures, untick pictures. Pictures make the archive much larger.
 4. On the **Help** tab, click **Create Archive...**.
@@ -116,7 +116,7 @@ On the **Help** tab, click the blue link next to **Output PDF Location**. The fo
 
 ### Free up disk space
 
-On the **Help** tab, click **Tidy Up**. PTXprint deletes the temporary working folders for all configurations of the current project. Your PDF files and settings are kept.
+On the **Help** tab, click **Tidy Up**. PTXprint deletes the temporary working folders for all layouts of the current project. Your PDF files and settings are kept.
 
 ### Use projects from another Paratext folder
 

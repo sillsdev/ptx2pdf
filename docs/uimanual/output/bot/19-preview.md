@@ -9,7 +9,7 @@ The **PDF Preview** window shows the PDF that PTXprint has just made. It opens b
 * fix small layout problems on the page: right-click a paragraph to make it one line shorter or longer, or right-click a picture to move it or change its size;
 * run the **Auto Page Fill** tool, which tries to make every page full by itself.
 
-It is a separate window that you can keep open beside the main window. Changes made here are saved with the current configuration.
+It is a separate window that you can keep open beside the main window. Changes made here are saved with the current layout.
 
 In this chapter, "pt" means point (about 0.35 mm). "em" is a width equal to the text size; in 10 pt text, 1 em is 10 pt.
 
@@ -85,7 +85,7 @@ Underfilled pages are always found, even when **Layout Analysis** is off, becaus
 
 The limits that decide what counts as an issue are on the main window: **Advanced** tab > **Other** > **Preview Pane: Adjustment and Analysis Settings**. The **Settings** link next to **Layout Analysis** goes there. The most useful one is **Bad Space minimum width (em)** (normally 1.3). If too many spaces are marked, make it larger. At 0, PTXprint marks only the worst spaces in the document.
 
-**Layout Analysis** turns itself off when you change book, configuration or project, and in some other cases. Tick it again when you need it.
+**Layout Analysis** turns itself off when you change book, layout or project, and in some other cases. Tick it again when you need it.
 
 ## 22.6 Adjusting paragraphs with the right-click menu
 
@@ -131,7 +131,7 @@ Every adjustment is stored in a list for each book, the **Adj List** (adjustment
 * **Expand** – the text width in percent (100 = normal).
 * **Parameters** and **Comment** – extra information. The Auto Page Fill tool writes its measurements here.
 
-The adjustments belong to the current configuration and are used every time you print with it. The Auto Page Fill tool uses the same list.
+The adjustments belong to the current layout and are used every time you print with it. The Auto Page Fill tool uses the same list.
 
 ### How to undo adjustments
 
@@ -221,7 +221,7 @@ The text width limits come from **Minimum Text Shrink** and **Maximum Text Expan
 
 ## 22.10 The buttons at the bottom of the window
 
-* **Show Report Information** – makes a report about the current configuration and opens it in your web browser.
+* **Show Report Information** – makes a report about the current layout and opens it in your web browser.
 * **Open the PDF in Default PDF Viewer** – opens the PDF in your normal PDF program.
 * **Open folder containing the PDF** – opens the output folder in your file manager.
 * **Save the PDF with a different name** – saves a copy of the PDF anywhere you like.
@@ -289,7 +289,7 @@ The text width limits come from **Minimum Text Shrink** and **Maximum Text Expan
 ## 22.12 Common problems
 
 **The right-click menu does not appear, or it has no shrink/expand items.**
-The menu needs information that PTXprint writes during printing. Print once with the current configuration. The menu only appears on paragraphs that have a verse reference, so it does not work on most front matter, headers or footers. Right-click the body text of a paragraph.
+The menu needs information that PTXprint writes during printing. Print once with the current layout. The menu only appears on paragraphs that have a verse reference, so it does not work on most front matter, headers or footers. Right-click the body text of a paragraph.
 
 **I chose "Try Shrink -1 line" but the paragraph did not change.**
 The paragraph has no room to lose a line. This is common for short paragraphs, or when the last line is already nearly full. Try **Shrink Both**, or shrink a longer paragraph on the same page. Also check that **Auto-update** is ticked, or click **Print (Update PDF)**.
@@ -304,7 +304,7 @@ Every change moves the text after it. Work from the front of the book to the bac
 **Locate...** needs **Layout Analysis** (on the **Content** tab, **Regular** or **Full** view). The arrows are greyed out when no issue of a ticked type is found in that direction. Underfilled pages can be found without Layout Analysis.
 
 **Layout Analysis has turned itself off.**
-It turns off when you change book, configuration or project, and after some other changes (for example one/two columns). Tick it again.
+It turns off when you change book, layout or project, and after some other changes (for example one/two columns). Tick it again.
 
 **Too many spaces (or almost none) are marked as bad.**
 Change **Bad Space minimum width (em)** on the **Advanced** tab > **Other** > **Preview Pane: Adjustment and Analysis Settings**. A larger value marks fewer spaces.
@@ -500,7 +500,7 @@ Use it to go back and change settings.
 
 Button · Regular+ · `btn_prvReport`
 
-> Display a report on the current configuration.
+> Display a report on the current layout.
 
 The report lists possible problems, for example the number of underfilled pages. The button changes colour when there are warnings or errors, and its tooltip then gives a short summary.
 
@@ -639,7 +639,7 @@ Also: Perform Layout Analysis of the text to highlight issues
 > - excessive horizontal space  
 > - vertical rivers of space
 
-Also makes **Locate...** available. It takes some time on large PDFs and runs again after each print while ticked. It turns itself off when you change book or configuration.
+Also makes **Locate...** available. It takes some time on large PDFs and runs again after each print while ticked. It turns itself off when you change book or layout.
 
 ##### Settings
 

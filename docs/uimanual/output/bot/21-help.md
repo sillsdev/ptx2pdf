@@ -60,7 +60,7 @@ If PTXprint does not do what you expect, you can get help here:
 ### Before you write
 
 * **Use the latest version.** Check the PTXprint home page. Your problem may already be fixed. The **About** button shows your version.
-* **Make sure you can repeat the problem.** Note the exact steps: which project, which configuration, which book, and what you clicked.
+* **Make sure you can repeat the problem.** Note the exact steps: which project, which layout, which book, and what you clicked.
 * **Make the problem small.** If the problem is in one book, print only that book. If pictures are not involved, untick pictures for now.
 * **Click Create Report...** and look at the warnings and errors. They may already tell you what is wrong.
 
@@ -75,7 +75,7 @@ Send one email with:
 
 ### Making a good archive file
 
-1. Select the project and configuration that shows the problem.
+1. Select the project and layout that shows the problem.
 2. Choose only the book(s) needed to show the problem. One book is best.
 3. If the problem has nothing to do with pictures, untick pictures. Pictures make the archive much larger.
 4. On the **Help** tab, click **Create Archive...**.
@@ -118,7 +118,7 @@ On the **Help** tab, click the blue link next to **Output PDF Location**. The fo
 
 ### Free up disk space
 
-On the **Help** tab, click **Tidy Up**. PTXprint deletes the temporary working folders for all configurations of the current project. Your PDF files and settings are kept.
+On the **Help** tab, click **Tidy Up**. PTXprint deletes the temporary working folders for all layouts of the current project. Your PDF files and settings are kept.
 
 ### Use projects from another Paratext folder
 
@@ -252,7 +252,7 @@ You normally do not need this folder, unless the support team asks for it. Only 
 
 Button · Basic+ · `btn_createZipArchiveXtra`
 
-> Create a ZIPped archive of all the files required to replicate this configuration. Useful for long-term archiving; but also helpful when availing technical support. The job is printed again first, so this may take a while.
+> Create a ZIPped archive of all the files required to replicate this layout. Useful for long-term archiving; but also helpful when availing technical support. The job is printed again first, so this may take a while.
 >
 > Keep the size to a minimum by turning off features (pictures?) that don't affect the issue being reported.
 >
@@ -290,7 +290,7 @@ Opens the **About** window (see **About dialog** above). Only shown when interne
 Button · Basic+ · `btn_deleteTempFiles`  
 Also: Delete temporary files and folders
 
-> Delete the TEMPORARY working folders of ALL configurations of this project. This will not delete the resulting PDF files, but will save some space by deleting unneeded files.
+> Delete the TEMPORARY working folders of ALL layouts of this project. This will not delete the resulting PDF files, but will save some space by deleting unneeded files.
 
 Your settings are not deleted either. The next print takes a little longer, because PTXprint must make the working files again. If a file is still open in another program, PTXprint warns that some folders could not be deleted.
 

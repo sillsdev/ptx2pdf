@@ -48,7 +48,7 @@ links.
 The wizard window shows the steps on the left and a preview of the whole cover on the right.
 Use **Next** and **Back** to move between the steps.
 
-If the configuration already has cover settings that the wizard did not make, or that were
+If the layout already has cover settings that the wizard did not make, or that were
 changed by hand afterwards, PTXprint first shows **Existing cover settings found**. The wizard
 cannot build on these. **Delete and Continue** deletes the old cover styles and sections and
 starts a new cover. **Cancel (keep my settings)** keeps them; the wizard does not open.
@@ -91,7 +91,7 @@ When you click **Finish**, PTXprint:
 * changes the cover styles (background, border, picture, title colours and sizes);
 * puts the title, subtitle, language name and ISBN into the variables **maintitle**,
   **subtitle**, **languagename** and **isbn** in the variables table on this tab;
-* saves your wizard answers with the configuration, so you can open the wizard later and make
+* saves your wizard answers with the layout, so you can open the wizard later and make
   changes.
 
 **Cancel** (or closing the window) changes nothing, and your answers go back to what they
@@ -139,7 +139,7 @@ click **Print**. With **Quick Run** ticked it typesets only once; the status lin
 ## 18.5 Local Front Matter
 
 PTXprint does not print your Paratext project's FRT (front matter) book directly. It keeps its
-own copy for each configuration, which you change on the **View+Edit** tab. Tick **Local Front
+own copy for each layout, which you change on the **View+Edit** tab. Tick **Local Front
 Matter** to print it. The first time, PTXprint makes a simple front matter (title page,
 copyright page and table of contents) if there is none yet.
 
@@ -153,7 +153,7 @@ copyright page and table of contents) if there is none yet.
 **Note:** Ticking **Local Front Matter** unticks **Colophon at End of Publication**, because
 most front matter already has a copyright page. Unticking it ticks the colophon again (and
 turns off the cover). Only your own click on **Local Front Matter** does this; opening a
-configuration or PTXprint updating the front matter does not change the colophon. Check both
+layout or PTXprint updating the front matter does not change the colophon. Check both
 settings after you click one of them.
 
 ### Use Peripheral Introductory Sections
@@ -205,8 +205,8 @@ The picture credits (`\zimagecopyrights`) need the page numbers of the pictures.
 
 This table lists the **variables** used in the front matter (and in the colophon and cover).
 A variable is a place-holder such as `\zvar|maintitle\*`. When you print, PTXprint puts the
-value from this table in its place. The values are saved with the configuration, so two
-configurations can use the same kind of front matter with different titles.
+value from this table in its place. The values are saved with the layout, so two
+layouts can use the same kind of front matter with different titles.
 
 The table has three columns:
 
@@ -306,7 +306,7 @@ You must type a title in the front cover step, and be on the last (review) step.
 changes again on the **View+Edit** tab after you use the wizard.
 
 **"Existing cover settings found" when I open the Cover Wizard.**
-The configuration has cover styles or sections that the wizard did not make, or that were
+The layout has cover styles or sections that the wizard did not make, or that were
 changed afterwards. To use the wizard, PTXprint must delete them. Click **Cancel (keep my
 settings)** to keep your cover and change it by hand.
 
@@ -554,7 +554,7 @@ Shown when: “Front Matter PDF(s)”, “Back Matter PDF(s)”, “Table of Con
 > Add the map book (usually XXM) to the list of books to print. Use Add Maps... to create the map pages.
 
 Also switches the **Basic** tab to **Multiple Books**. Unticking it removes the map book from
-the list. PTXprint saves the configuration each time you change this.
+the list. PTXprint saves the layout each time you change this.
 
 #### Add Maps...
 
@@ -634,7 +634,7 @@ Shown when: “Local Front Matter”, “Front Matter PDF(s)”, “Back Matter 
 >   \zvar|maintitlefr\* or you might want to add a custom variable such as:  
 >    \zvar|printedby\*
 >
-> The values of these variables are saved with the config as they might vary from one publication to another.
+> The values of these variables are saved with the layout as they might vary from one publication to another.
 
 #### Del
 

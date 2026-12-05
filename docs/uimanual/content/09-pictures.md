@@ -9,12 +9,12 @@ Use the **Pictures** tab when your publication has pictures (illustrations) or m
 * look for new pictures in a catalogue of Bible illustrations,
 * keep track of copyright, permissions and the checking of each picture.
 
-**The PicList.** PTXprint keeps a list of all the pictures for each saved configuration. This list is called the **PicList** (picture list). Each line of the PicList says which picture file to use, where in the text it belongs (the *anchor*), its caption, its size and its position on the page.
+**The PicList.** PTXprint keeps a list of all the pictures for each saved layout. This list is called the **PicList** (picture list). Each line of the PicList says which picture file to use, where in the text it belongs (the *anchor*), its caption, its size and its position on the page.
 
 When you generate the PicList, PTXprint copies the `\fig ... \fig*` entries from your Paratext books into the PicList. After that, PTXprint uses only the PicList. It ignores the `\fig` entries in the text when it typesets. This means:
 
 * You can place, resize, add and remove pictures in PTXprint **without changing the Paratext text**.
-* Each configuration can have different pictures. For example, a full Bible can have a few pictures, and a children's portion can have many.
+* Each layout can have different pictures. For example, a full Bible can have a few pictures, and a children's portion can have many.
 * Changes you make here are **not** copied back into Paratext. If a caption or picture changes in Paratext, use **Refresh List** or **Generate...** to bring the change into PTXprint.
 
 **View levels.** The Pictures tab is shown from the **Basic** view. In the **Basic** view you only see a few settings on the **Global Options** sub-tab. The picture table, the **Details** and **Checklist** sub-tabs and most buttons are only shown in the **Regular** and **Full** views.
@@ -82,7 +82,7 @@ This sub-tab has the settings for all the pictures in the publication.
 
 The PicList only stores the file **name**, not the folder. If several files have the same name (for example `hk00123.jpg` and `hk00123.tif`), **Image Types** decides which one is used. If you leave **Image Types** empty, PTXprint uses JPG first for low resolution and TIF first for high resolution. TIF and PNG pictures are converted to JPG while the PDF is made.
 
-**Permissions.** **Request Access...** (only with **High Resolution**) and **Get Permission...** open online forms that PTXprint fills in with the list of pictures used in this configuration.
+**Permissions.** **Request Access...** (only with **High Resolution**) and **Get Permission...** open online forms that PTXprint fills in with the list of pictures used in this layout.
 
 ## Details
 
@@ -146,8 +146,8 @@ Some artists require a small credit printed **on** each picture. Click **© ...*
 
 This sub-tab helps the team think about whether each picture is right for the readers. It is only shown in the **Regular** and **Full** views. The answers are stored with the picture's file, not with the anchor. So if the same picture is used twice, both uses share the answers. PTXprint saves the answers, the approval and the notes, and loads them again the next time you open the project.
 
-* **Across Various Publications** – questions about the picture itself: is it clear, is it acceptable in the culture, and may it be mirrored? These answers are shared by all configurations of the project.
-* **In This Publication** – questions about this use: why is it here, is it clear in this context, does it carry a wrong meaning, and does its style suit this publication? These answers belong to the current configuration.
+* **Across Various Publications** – questions about the picture itself: is it clear, is it acceptable in the culture, and may it be mirrored? These answers are shared by all layouts of the project.
+* **In This Publication** – questions about this use: why is it here, is it clear in this context, does it carry a wrong meaning, and does its style suit this publication? These answers belong to the current layout.
 * **Consultant Approval** – tick **Approved to be used in**, choose **any publication** or **this publication**, and type the initials and date.
 * **Notes About This Picture** – a place to write comments, or to discuss the picture with the consultant.
 
@@ -195,7 +195,7 @@ Open this dialog with the **© ...** button on the **Details** sub-tab. It sets 
 * **Apply to ALL images in this series** – use the same text for all pictures of the same series (the same two letters at the start of the file name).
 * **Overwrite any existing settings** – also replace the credit on pictures that already have one.
 
-The credit is stored with the picture file, so it applies in all configurations of the project. The font, size and colour come from the `x-credit` style; click the **\x-credit** link to change it on the **Styles** tab.
+The credit is stored with the picture file, so it applies in all layouts of the project. The font, size and colour come from the `x-credit` style; click the **\x-credit** link to change it on the **Styles** tab.
 
 ## Add Map dialog
 
@@ -324,7 +324,7 @@ On the **Advanced** tab, **Other** sub-tab, in the **Pictures, Figures, Images, 
 ## Control notes
 
 ### @c_includeillustrations
-When ticked, PTXprint loads the PicList for this configuration and prints the pictures. When not ticked, the **Details** and **Checklist** sub-tabs are hidden. Turning it on can make printing slower.
+When ticked, PTXprint loads the PicList for this layout and prints the pictures. When not ticked, the **Details** and **Checklist** sub-tabs are hidden. Turning it on can make printing slower.
 
 ### @lb_settings
 Settings for every picture: resolution, captions, missing pictures and the picture folders.
@@ -336,7 +336,7 @@ The settings of the picture selected in the table, such as anchor, caption, size
 Records whether each picture is clear, culturally acceptable and approved. When this sub-tab is open, a **Filter Checklist** area appears above the table.
 
 ### @tv_picListEdit
-One row for each picture in this configuration. Double-click a row to open **Details**; right-click it for more actions. Red text means the picture is too tall for the page; a grey row means the file cannot be found.
+One row for each picture in this layout. Double-click a row to open **Details**; right-click it for more actions. Red text means the picture is too tall for the page; a grey row means the file cannot be found.
 
 ### @btn_plAdd
 PTXprint asks for a picture file, adds a row and opens the **Details** sub-tab. Then type the **Anchor Ref** (for example `JHN 3.16`) and a caption. Only the file name is saved, so the file must be in a folder that PTXprint searches.
@@ -483,16 +483,16 @@ Change the caption font, size and alignment there.
 The caption is not rotated.
 
 ### @r_picclear_yes
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ### @r_picclear_no
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ### @r_picclear_unknown
 The starting value. Pictures with this answer appear in the "Unknown / Unchecked" filters.
 
 ### @fcb_picaccept
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ### @r_picreverse_OK
 The **Mirror** list on the **Details** sub-tab can then be used freely.
@@ -504,10 +504,10 @@ For example because it contains writing. The **Mirror** list on the **Details** 
 The **Mirror** list on the **Details** sub-tab is set to **Always** and greyed out.
 
 ### @fcb_pubusage
-This answer belongs to the current configuration.
+This answer belongs to the current layout.
 
 ### @r_pubclear_yes
-Saved for the current configuration.
+Saved for the current layout.
 
 ### @r_pubclear_no
 Consider another picture or another position.
@@ -525,7 +525,7 @@ The picture gives the expected meaning here.
 Not checked yet for this publication. This is the starting value.
 
 ### @fcb_pubaccept
-This answer belongs to the current configuration.
+This answer belongs to the current layout.
 
 ### @t_pubApprDate
 Type it when you tick **Approved to be used in**.
@@ -537,13 +537,13 @@ The initials of the person (usually the consultant) who approved the picture.
 Use it when the picture is fine in every context.
 
 ### @r_pubapprove_scopeThis
-The approval is only for the current configuration.
+The approval is only for the current layout.
 
 ### @c_pubApproved
 Then choose **any publication** or **this publication**, and type the initials and date. Approved pictures appear when you choose **Approved** in **Filter Checklist**.
 
 ### @textv_picNotes
-Free notes about the selected picture, for example questions for the consultant and the answers. They are saved with the current configuration only. Other configurations have their own notes for the same picture.
+Free notes about the selected picture, for example questions for the consultant and the answers. They are saved with the current layout only. Other layouts have their own notes for the same picture.
 
 ### @r_generate_selected
 Pictures of other books stay as they are. This is the safe choice.

@@ -11,12 +11,12 @@ Use the **Pictures** tab when your publication has pictures (illustrations) or m
 * look for new pictures in a catalogue of Bible illustrations,
 * keep track of copyright, permissions and the checking of each picture.
 
-**The PicList.** PTXprint keeps a list of all the pictures for each saved configuration. This list is called the **PicList** (picture list). Each line of the PicList says which picture file to use, where in the text it belongs (the *anchor*), its caption, its size and its position on the page.
+**The PicList.** PTXprint keeps a list of all the pictures for each saved layout. This list is called the **PicList** (picture list). Each line of the PicList says which picture file to use, where in the text it belongs (the *anchor*), its caption, its size and its position on the page.
 
 When you generate the PicList, PTXprint copies the `\fig ... \fig*` entries from your Paratext books into the PicList. After that, PTXprint uses only the PicList. It ignores the `\fig` entries in the text when it typesets. This means:
 
 * You can place, resize, add and remove pictures in PTXprint **without changing the Paratext text**.
-* Each configuration can have different pictures. For example, a full Bible can have a few pictures, and a children's portion can have many.
+* Each layout can have different pictures. For example, a full Bible can have a few pictures, and a children's portion can have many.
 * Changes you make here are **not** copied back into Paratext. If a caption or picture changes in Paratext, use **Refresh List** or **Generate...** to bring the change into PTXprint.
 
 **View levels.** The Pictures tab is shown from the **Basic** view. In the **Basic** view you only see a few settings on the **Global Options** sub-tab. The picture table, the **Details** and **Checklist** sub-tabs and most buttons are only shown in the **Regular** and **Full** views.
@@ -84,7 +84,7 @@ This sub-tab has the settings for all the pictures in the publication.
 
 The PicList only stores the file **name**, not the folder. If several files have the same name (for example `hk00123.jpg` and `hk00123.tif`), **Image Types** decides which one is used. If you leave **Image Types** empty, PTXprint uses JPG first for low resolution and TIF first for high resolution. TIF and PNG pictures are converted to JPG while the PDF is made.
 
-**Permissions.** **Request Access...** (only with **High Resolution**) and **Get Permission...** open online forms that PTXprint fills in with the list of pictures used in this configuration.
+**Permissions.** **Request Access...** (only with **High Resolution**) and **Get Permission...** open online forms that PTXprint fills in with the list of pictures used in this layout.
 
 ## 12.4 Details
 
@@ -148,8 +148,8 @@ Some artists require a small credit printed **on** each picture. Click **© ...*
 
 This sub-tab helps the team think about whether each picture is right for the readers. It is only shown in the **Regular** and **Full** views. The answers are stored with the picture's file, not with the anchor. So if the same picture is used twice, both uses share the answers. PTXprint saves the answers, the approval and the notes, and loads them again the next time you open the project.
 
-* **Across Various Publications** – questions about the picture itself: is it clear, is it acceptable in the culture, and may it be mirrored? These answers are shared by all configurations of the project.
-* **In This Publication** – questions about this use: why is it here, is it clear in this context, does it carry a wrong meaning, and does its style suit this publication? These answers belong to the current configuration.
+* **Across Various Publications** – questions about the picture itself: is it clear, is it acceptable in the culture, and may it be mirrored? These answers are shared by all layouts of the project.
+* **In This Publication** – questions about this use: why is it here, is it clear in this context, does it carry a wrong meaning, and does its style suit this publication? These answers belong to the current layout.
 * **Consultant Approval** – tick **Approved to be used in**, choose **any publication** or **this publication**, and type the initials and date.
 * **Notes About This Picture** – a place to write comments, or to discuss the picture with the consultant.
 
@@ -197,7 +197,7 @@ Open this dialog with the **© ...** button on the **Details** sub-tab. It sets 
 * **Apply to ALL images in this series** – use the same text for all pictures of the same series (the same two letters at the start of the file name).
 * **Overwrite any existing settings** – also replace the credit on pictures that already have one.
 
-The credit is stored with the picture file, so it applies in all configurations of the project. The font, size and colour come from the `x-credit` style; click the **\x-credit** link to change it on the **Styles** tab.
+The credit is stored with the picture file, so it applies in all layouts of the project. The font, size and colour come from the `x-credit` style; click the **\x-credit** link to change it on the **Styles** tab.
 
 ## 12.10 Add Map dialog
 
@@ -409,9 +409,9 @@ The same online form as **Request Access...** on **Global Options**.
 #### Add Images to PicList
 
 Button · Regular+ · `btn_imagePicker_ok`  
-Also: Add Images to Current Configuration's PicList
+Also: Add Images to Current Layout's PicList
 
-> Add the selected images to the current Configuration where an appropriate caption should be added and other image properties selected.
+> Add the selected images to the current Layout where an appropriate caption should be added and other image properties selected.
 
 Each picture is anchored at its Bible reference, with **Column Width** and top-left position. Then type a caption for each one on the **Details** sub-tab.
 
@@ -440,11 +440,11 @@ Choices: Default
 
 PTXprint remembers your last choice. To get more image sets, click **Download Image Set...**.
 
-#### Enter a name for the configuration to be saved.
+#### Enter a name for the layout to be saved.
 
 Text box · Regular+
 
-> Enter a name for the configuration to be saved.
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens.
 >
@@ -741,7 +741,7 @@ At the time of writing, PTXprint does not use this setting when it adds the map.
 Table · Regular+ · `tv_picListEdit`  
 Shown when: “Include Pictures (illustrations)”
 
-One row for each picture in this configuration. Double-click a row to open **Details**; right-click it for more actions. Red text means the picture is too tall for the page; a grey row means the file cannot be found.
+One row for each picture in this layout. Double-click a row to open **Details**; right-click it for more actions. Red text means the picture is too tall for the page; a grey row means the file cannot be found.
 
 #### Del
 
@@ -898,7 +898,7 @@ Shown when: “Include Pictures (illustrations)”
 >
 > Note that it is important to provide proper copyright attribution for the illustrations used in a publication, and this can be done very easily using the \zimagecopyrights magic code within the Colophon (see the Peripherals tab for details).
 
-When ticked, PTXprint loads the PicList for this configuration and prints the pictures. When not ticked, the **Details** and **Checklist** sub-tabs are hidden. Turning it on can make printing slower.
+When ticked, PTXprint loads the PicList for this layout and prints the pictures. When not ticked, the **Details** and **Checklist** sub-tabs are hidden. Turning it on can make printing slower.
 
 ##### Include Pictures (illustrations)
 
@@ -1379,7 +1379,7 @@ Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures
 Radio · Regular+ · `r_picclear_yes`  
 Also: Picture checklist: What is happening is clear · Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ###### No
 
@@ -1388,7 +1388,7 @@ Also: Picture checklist: What is happening is NOT clear · Needs: “Include Pic
 
 > Is there anything confusing or misleading in this image that the reader might misunderstand if they look at this picture apart from the text? Yes and no are both appropriate answers as some images may need to be seen alongside text in order to be understood.
 
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ###### Unknown
 
@@ -1402,7 +1402,7 @@ The starting value. Pictures with this answer appear in the "Unknown / Unchecked
 Label · Regular+  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-> Now consider whether there are any issues with using this picture in this particular publication (config-specific).
+> Now consider whether there are any issues with using this picture in this particular publication (layout-specific).
 
 ###### Is this image acceptable in your culture? – Picture checklist: Cultural acceptability
 
@@ -1413,7 +1413,7 @@ Choices: Unknown | Culturally Appropriate | Alien but Acceptable | Inappropriate
 >
 > Be sure that there is nothing offensive or inappropriate in this image. This could be the way people are clothed, what actions they are doing, how they are depicted, etc. “Culturally Appropriate” means this image is in a style from this culture or a related one, “Acceptable” means this picture might be from a different culture or in a different style, but there are no issues using it. “Inappropriate” means there are issues that should prevent this image from being used. Answering “Inappropriate” will help avoid this image being used in other publications.
 
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ###### OK to mirror
 
@@ -1455,14 +1455,14 @@ Choices: Unknown | Clarification | Story Enhancement | Space Filler · Needs: �
 >
 > Consider how this image is used alongside the text and what function it serves. Maybe it depicts a building or item from a biblical culture, or a scene from a story.
 
-This answer belongs to the current configuration.
+This answer belongs to the current layout.
 
 ###### Yes
 
 Radio · Regular+ · `r_pubclear_yes`  
 Also: Picture checklist: What is happening is clear in this context · Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-Saved for the current configuration.
+Saved for the current layout.
 
 ###### No
 
@@ -1505,7 +1505,7 @@ Choices: Unknown | Culturally Appropriate | Alien but Acceptable | Inappropriate
 >
 > Do the images and their style fit with the type of publication, i.e. Scripture, children’s materials, lectionary, etc.? Are people and actions depicted in acceptable ways?
 
-This answer belongs to the current configuration.
+This answer belongs to the current layout.
 
 ###### Unchecked
 
@@ -1519,7 +1519,7 @@ Not checked yet for this publication. This is the starting value.
 Label · Regular+  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-> Now consider whether there are any issues with using this picture in this particular publication (config-specific).
+> Now consider whether there are any issues with using this picture in this particular publication (layout-specific).
 
 ###### Picture checklist: Approved by date
 
@@ -1549,7 +1549,7 @@ Use it when the picture is fine in every context.
 Radio · Regular+ · `r_pubapprove_scopeThis`  
 Also: Picture checklist: Approved for use in THIS publication · Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-The approval is only for the current configuration.
+The approval is only for the current layout.
 
 ###### Approved to be used in
 
@@ -1563,11 +1563,11 @@ Then choose **any publication** or **this publication**, and type the initials a
 Text area · Regular+ · `textv_picNotes`  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-Free notes about the selected picture, for example questions for the consultant and the answers. They are saved with the current configuration only. Other configurations have their own notes for the same picture.
+Free notes about the selected picture, for example questions for the consultant and the answers. They are saved with the current layout only. Other layouts have their own notes for the same picture.
 
 ###### Notes About This Picture
 
 Label · Regular+  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-> Use the notes area below to record anything about this picture, or to dialog with the consultant. The notes entered here are saved with this configuration only (other configurations have their own).
+> Use the notes area below to record anything about this picture, or to dialog with the consultant. The notes entered here are saved with this layout only (other layouts have their own).

@@ -20,7 +20,7 @@ This area holds **Page Size**, **Base Font Size (pt)**, **Base Line Spacing (pt)
 
 ### Page size
 
-Choose a size from the **Page Size** list, or type your own: width, comma, height, for example `148mm, 210mm`. You can use `mm`, `cm` or `in`. A typed size is saved when you save the configuration (or click **Print**). After that, it is in the list for all your projects. To remove a saved size, select it, right-click in the box and choose **Remove**. Ask your printer for the exact trim size (the size of the finished, cut page) before you start. Changing the page size later moves every line.
+Choose a size from the **Page Size** list, or type your own: width, comma, height, for example `148mm, 210mm`. You can use `mm`, `cm` or `in`. A typed size is saved when you click **Save** (or **Print**). After that, it is in the list for all your projects. To remove a saved size, select it, right-click in the box and choose **Remove**. Ask your printer for the exact trim size (the size of the finished, cut page) before you start. Changing the page size later moves every line.
 
 ### Font size and line spacing (and how they work together)
 
@@ -418,7 +418,7 @@ Choices: 210mm, 297mm (A4) | 148mm, 210mm (A5) | 105mm, 148mm (A6) | 176mm, 250m
 > Type required page width and height,  
 >      for example:    148mm, 208mm or select from the list of preset values. A size you type is saved for use in all projects. To remove one, right-click it and choose Remove.
 
-The finished (trimmed) page size. You can use mm, cm or in. A typed size is saved when you save the configuration. Set this before detailed page work, because every page re-flows when it changes.
+The finished (trimmed) page size. You can use mm, cm or in. A typed size is saved when you click **Save**. Set this before detailed page work, because every page re-flows when it changes.
 
 ##### Base Font Size (pt) – Base font size
 

@@ -36,8 +36,6 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Baseline** — The invisible line that the letters sit on.
 
-**Bible Module** — A Paratext file that lists passages to print together, for example for a lectionary. You can print one from the **Basic** tab.
-
 **Binding gutter** — Extra empty space at the inner edge of each page, near the spine, so the text does not disappear into the binding. See the **Layout** tab.
 
 **Bleed** — A picture or colour that goes past the edge of the page, so no white strip shows if the printer does not cut exactly. Usually about 3 mm. See the **Finishing** tab.
@@ -72,7 +70,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Column gutter** — The empty space between two columns of text. See **gutter**.
 
-**Configuration (config, layout)** — A named set of PTXprint settings for one project: page size, fonts, pictures, styles, front matter and so on. One project can have many configurations, for example a draft and a final one. Choose and make configurations on the **Basic** tab.
+**Configuration (config)** — The old name for a layout. See **Layout**.
 
 **Copyright statement** — The text that says who owns the rights to the text. PTXprint takes it from Paratext; you can change it on the **Basic** tab. Print it in the front matter with `\zcopyright`.
 
@@ -92,7 +90,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **DBL (Digital Bible Library)** — An online library of Scripture texts. You can download a text bundle from it and install it in PTXprint (see the **Basic** tab).
 
-**Default configuration** — The configuration called **Default** that every project has. You cannot delete, lock, replace or copy it to other projects, but you can reset it (**Reset** on the **Basic** tab, with no confirmation).
+**Default layout** — The layout called **Default** that every project has. You cannot delete, lock, replace or copy it to other projects, but you can reset it (**Reset** on the **Basic** tab, with no confirmation).
 
 **Diff PDF** — A PDF that shows in colour what changed between a new PDF and an older one (added text in the **New Text** colour, removed text in the **Old Text** colour). Make it with **Compare PDFs** on the **Finishing** tab. **Start Page Offset** lines up PDFs that start on different pages. **Smart Check** ignores lines that only moved because the margins changed.
 
@@ -186,6 +184,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 ## L
 
+**Layout** — A named set of PTXprint settings for one project: page size, fonts, pictures, styles, front matter and so on. One project can have many layouts, for example a draft and a final one. Choose and make layouts on the **Basic** tab, in the **Layout** area. Older versions of PTXprint called it a layout. Do not confuse it with the **Layout** tab, which holds the page size, margins and columns.
+
 **Layout Analysis** — A check in the PDF Preview window that looks for layout problems (wide spaces, rivers, collisions and missing characters) and marks them in colour on the page.
 
 **Layout Only** — A check box in the bottom bar. When ticked, PTXprint does not process the text again if only layout settings changed, so printing is faster. It also unticks the colophon.
@@ -198,7 +198,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Lock Ratio** — A check box on the **Layout** tab that keeps the font size and line spacing in the same proportion. When you change one, PTXprint changes the other.
 
-**Locked configuration** — A configuration protected with a password, so that nobody changes or deletes it by mistake. See the **Basic** tab.
+**Locked layout** — A layout protected with a password, so that nobody changes or deletes it by mistake. See the **Basic** tab.
 
 ## M
 
@@ -208,6 +208,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Marginal verses** — Verse numbers printed in a narrow column beside the text instead of inside it. Set them on the **Body** tab.
 
+**Markdown** — A plain-text document format with simple formatting marks, for example `#` before a heading and `*` around a word in italics. PTXprint can typeset a Markdown (.md) file chosen as a **Module** on the **Basic** tab.
+
 **Marker (USFM marker)** — A short code that starts with a backslash and says what a piece of text is. For example, `\p` starts a paragraph, `\s1` is a section heading, `\v` is a verse number and `\f` is a footnote. Each marker has a style on the **Styles** tab.
 
 **Merging mode** — How PTXprint lines up the texts of a diglot or polyglot: by chapters and verses, or by a scoring method. See the **Diglot** tab.
@@ -215,6 +217,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 **Mirror (picture)** — To flip a picture from left to right, as in a mirror. See the **Pictures** tab.
 
 **Mirror Pages** — A setting that makes left-hand and right-hand pages mirror each other, so items stay on the outer (or inner) edge. See the **Layout** and **Header+Footer** tabs.
+
+**Module** — A file that you print instead of whole books: a Paratext module (a .sfm file that lists passages to print together, for example for a lectionary), or a Markdown (.md) file. Choose it under **What to Print** on the **Basic** tab.
 
 **Monoglot** — A publication with only one text (not a diglot or polyglot).
 
@@ -262,13 +266,13 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Peripheral book** — A book that is not Scripture text, for example front matter (FRT), back matter (BAK), the glossary (GLO) or extra material (XXA, XXB…).
 
-**PicList (picture list)** — The list of all pictures in a configuration. Each line gives the picture file, its anchor, caption, size and position. PTXprint makes it from the `\fig` entries in the text, and then uses only the list. See the **Pictures** tab.
+**PicList (picture list)** — The list of all pictures in a layout. Each line gives the picture file, its anchor, caption, size and position. PTXprint makes it from the `\fig` entries in the text, and then uses only the list. See the **Pictures** tab.
 
 **Placeholder** — An empty box printed where a picture would go. It keeps the layout but makes the PDF very small.
 
 **Polyglot** — A publication with three or more texts side by side. See the **Diglot** tab.
 
-**Primary text** — In a diglot or polyglot, the text of the configuration you started from (code **L**). It controls the page size, margins, headers and footers. Compare **secondary text**.
+**Primary text** — In a diglot or polyglot, the text of the layout you started from (code **L**). It controls the page size, margins, headers and footers. Compare **secondary text**.
 
 **Project** — A Paratext project: the Scripture text that you want to print, with its settings. Choose it on the **Basic** tab.
 
@@ -300,11 +304,11 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Script** — A writing system, for example Latin, Arabic, Devanagari, Myanmar or Han (Chinese). Set the **Text Script** on the **Fonts+Script** tab.
 
-**Secondary text** — In a diglot or polyglot, each text other than the primary text (codes **R**, **A**, **B**…). Each has its own configuration for its fonts and other text settings.
+**Secondary text** — In a diglot or polyglot, each text other than the primary text (codes **R**, **A**, **B**…). Each has its own layout for its fonts and other text settings.
 
 **Section heading** — A heading inside a book that names the next part of the text. In USFM it is marked with `\s1`, `\s2` and so on.
 
-**Send/Receive** — The Paratext command that shares changes with the rest of the team. PTXprint configurations are shared this way. The PDFs are not.
+**Send/Receive** — The Paratext command that shares changes with the rest of the team. PTXprint layouts are shared this way. The PDFs are not.
 
 **Sidebar** — A box of extra text, for example a study note about a place or a person, separate from the Scripture text. In USFM it starts with `\esb` and ends with `\esbe`. See the **Styles** tab.
 
@@ -332,6 +336,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **TeXpert settings** — About 125 fine settings for the typesetting engine, on the **Advanced** tab, **Other** sub-tab. For experienced users. Labels turn bold when a value is changed.
 
+**Template** — A ready-made layout that comes with PTXprint (or from an add-on), for example **Mobile phone** or **Draft, A4, double-spaced**. Choose one in **Start from:** in the **New Layout** dialog. PTXprint fits its font, font size and line spacing to your project's text.
+
 **Text area** — The part of the page where the main text goes. The margins are outside it.
 
 **Thumb tab** — A coloured block at the outer edge of the page, with a short book name in it. When the book is closed, the reader can see the tabs and open the book at the right Bible book. See the **Tabs+Borders** tab.
@@ -342,7 +348,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Trim size** — The size of the finished book page after the printer cuts it. In PTXprint this is the **Page Size** on the **Layout** tab.
 
-**Tutorial** — A file with a list of steps that PTXprint carries out one at a time on the current configuration, highlighting each control. Start it with **Run Tutorial...** on the **Basic** tab. Use a practice configuration.
+**Tutorial** — A file with a list of steps that PTXprint carries out one at a time on the current layout, highlighting each control. Start it with **Run Tutorial...** on the **Basic** tab. Use a practice layout.
 
 **Typeface (face)** — One style of a font: Regular, Bold, Italic or Bold Italic.
 
@@ -358,7 +364,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 ## V
 
-**Variable** — A place-holder in the front matter, written as `\zvar|name\*`. When you print, PTXprint replaces it with a value from the variables table on the **Peripherals** tab, for example the title of the book. When you copy a configuration to other projects, each project normally keeps its own language-specific variables (titles, language name).
+**Variable** — A place-holder in the front matter, written as `\zvar|name\*`. When you print, PTXprint replaces it with a value from the variables table on the **Peripherals** tab, for example the title of the book. When you copy a layout to other projects, each project normally keeps its own language-specific variables (titles, language name).
 
 **Variable Line Spacing** — A layout choice where PTXprint may stretch the space between lines a little so that every column is filled to the bottom. Compare **Align Text to Baseline**.
 

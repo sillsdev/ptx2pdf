@@ -41,18 +41,19 @@ menu and view levels**.
 If your projects are not in the **Project** list, PTXprint may be looking in the wrong folder. See
 "Use projects from another Paratext folder" in the chapter **Help tab and getting support**.
 
-## Choose the project and the configuration
+## Choose the project and the layout
 
 Everything starts on the **Basic** tab.
 
 1. Click the **Basic** tab.
 2. In the **Project** list, choose your Paratext project. PTXprint shows the full name of the
    project next to the list.
-3. In the **Layout Configuration** area, look at the **Name** list. The first time, it shows
+3. In the **Layout** area, look at the **Name** list. The first time, it shows
    **Default**.
 
-A **configuration** is a named set of PTXprint settings for one project: page size, fonts,
-pictures and so on. Every project has a configuration called **Default**. You can make more later
+A **layout** is a named set of PTXprint settings for one project: page size, fonts,
+pictures and so on. (Older versions of PTXprint called it a configuration.) Every project has a
+layout called **Default**. You can make more later
 (see "Keep different settings for different outputs" below). For now, use **Default**.
 
 ## Choose the books
@@ -164,46 +165,47 @@ You often need more than one kind of PDF from the same project. For example:
 * a **final** PDF for the printer, with high-quality pictures and the PDF type that the printer
   asks for.
 
-Do not change one configuration back and forth. Make a separate configuration for each kind of
-output. Each configuration remembers its own settings.
+Do not change one layout back and forth. Make a separate layout for each kind of
+output. Each layout remembers its own settings.
 
-### Make a new configuration
+### Make a new layout
 
 1. Click **Save** at the bottom of the window, so that your latest changes are kept.
-2. On the **Basic** tab, in the **Layout Configuration** area, click the **Save As** button (the
-   icon next to the **Name** list).
-3. The **Save Current Configuration As...** dialog opens. Type a name, for example `Draft` or
+2. On the **Basic** tab, in the **Layout** area, click **New Layout...**.
+3. The **New Layout** dialog opens. Leave **A copy of the current layout** selected in
+   **Start from:**. (Or choose a template, a ready-made layout that PTXprint fits to your text.)
+   Type a name, for example `Draft` or
    `Final_A5`. Use only letters, numbers, brackets `( )`, underscores `_` and hyphens `-`. No
    spaces.
-4. Click **OK**. PTXprint makes the new configuration as a copy of the current settings, and
+4. Click **OK**. PTXprint makes the new layout as a copy of the current settings, and
    changes to it.
-5. Now change the settings for this kind of output. The other configuration stays as it was.
+5. Now change the settings for this kind of output. The other layout stays as it was.
 
-### Change to another configuration
+### Change to another layout
 
-1. Click **Save** first. PTXprint does **not** save the current configuration when you choose
+1. Click **Save** first. PTXprint does **not** save the current layout when you choose
    another one.
-2. On the **Basic** tab, choose the configuration in the **Name** list.
+2. On the **Basic** tab, choose the layout in the **Name** list.
 
-You can lock a finished configuration with a password, so that nobody changes it by mistake. See
-"Protect a finished configuration" in the **Basic tab** chapter.
+You can lock a finished layout with a password, so that nobody changes it by mistake. See
+"Protect a finished layout" in the **Basic tab** chapter.
 
 ## How PTXprint saves your settings
 
-* **Save** (or **Ctrl+S**) saves the settings of the current configuration.
+* **Save** (or **Ctrl+S**) saves the settings of the current layout.
 * **Print (Make PDF)** always saves the settings first, then makes the PDF.
-* When you choose a different **project**, PTXprint saves the current configuration first.
-* When you choose a different **configuration**, PTXprint does **not** save first.
+* When you choose a different **project**, PTXprint saves the current layout first.
+* When you choose a different **layout**, PTXprint does **not** save first.
 * **Quit** closes PTXprint **without saving**. Click **Save** before you click **Quit**.
 
-PTXprint keeps the configurations inside the Paratext project. So when you use Send/Receive in
-Paratext, the other people on your team get the same configurations.
+PTXprint keeps the layouts inside the Paratext project. So when you use Send/Receive in
+Paratext, the other people on your team get the same layouts.
 
 ## Where the PDF is saved
 
 PTXprint saves the PDF inside the Paratext project, in a folder called `local\ptxprint`. This
 folder is not shared by Send/Receive. The file name is made from the project code, the
-configuration name and the books, for example `ABC_Default_JHN_ptxp.pdf`.
+layout name and the books, for example `ABC_Default_JHN_ptxp.pdf`.
 
 To open the folder, do one of these:
 
@@ -231,6 +233,6 @@ different name** in the PDF Preview window.
 
 ## What to read next
 
-* **The main window, menu and view levels** – more about configurations, view levels and saving.
+* **The main window, menu and view levels** – more about layouts, view levels and saving.
 * **Basic tab** and **Layout tab** – the most important settings for every publication.
 * **How do I...? (step-by-step tasks)** – short instructions for many common jobs.

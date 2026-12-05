@@ -33,7 +33,7 @@ The manual has four parts.
 
 * **About this manual** – this chapter.
 * **Getting started with PTXprint** – a first walk-through: from opening PTXprint to your first PDF.
-* **The main window, menu and view levels** – the parts of the window, configurations, view
+* **The main window, menu and view levels** – the parts of the window, layouts, view
   levels, and how PTXprint saves your settings.
 
 **Part 2: Find an answer**
@@ -46,7 +46,7 @@ The manual has four parts.
 One chapter for each tab of the PTXprint window, in the same order as the tabs. Then come chapters
 about the PDF Preview window, importing settings and getting help.
 
-* **Basic tab** – choose the project, the configuration and the books to print.
+* **Basic tab** – choose the project, the layout and the books to print.
 * **Layout tab** – page size, margins, columns, font size and line spacing.
 * **Fonts+Script tab** – fonts, writing system, hyphenation and spacing.
 * **Body tab** – what is printed from each book (introductions, headings, verse numbers…).
@@ -63,7 +63,7 @@ about the PDF Preview window, importing settings and getting help.
 * **Finishing tab** – PDF type for the printer, crop marks, booklets and comparing PDFs.
 * **Printers tab** – price estimates and orders from print companies.
 * **PDF Preview window, layout analysis and page filling** – look at the PDF and fix the layout of pages.
-* **Importing settings** – copy settings from a PDF, an archive or another configuration.
+* **Importing settings** – copy settings from a PDF, an archive or another layout.
 * **Help tab and getting support** – find your files, and ask for help.
 
 **Part 4: Glossary**

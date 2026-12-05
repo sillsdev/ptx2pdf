@@ -22,7 +22,7 @@ A small change here can move text on many pages. Follow these rules:
    * Drop-down list: choose the first item. The first item is always the default.
 5. **Hover over a setting** to see its tooltip. The first line shows the internal name and the default value in square brackets. For a number box the first number in the brackets is the default; the others are the lowest value, highest value and step sizes.
 
-PTXprint saves a TeXpert setting in the configuration only when it differs from the default.
+PTXprint saves a TeXpert setting in the layout only when it differs from the default.
 
 To find a TeXpert setting quickly, type part of its name in the **Search for settings** box at the bottom of the main window (Ctrl+F).
 
@@ -32,11 +32,11 @@ Here you change the text, or how it is styled, with files you edit yourself. Eac
 
 These features are for people who understand USFM, regular expressions (a way to describe text patterns) or TeX. Never change these files if you are not sure what you are doing. To turn a file off, untick its box; you do not need to delete the file.
 
-* **Apply Modifications to USFM Text (changes.txt)** – search-and-replace rules applied to a temporary copy of the text before typesetting. Your Paratext project is never changed. `changes.txt` belongs to the current configuration only; `PrintDraftChanges.txt` (in the project folder) applies to all configurations of the project.
+* **Apply Modifications to USFM Text (changes.txt)** – search-and-replace rules applied to a temporary copy of the text before typesetting. Your Paratext project is never changed. `changes.txt` belongs to the current layout only; `PrintDraftChanges.txt` (in the project folder) applies to all layouts of the project.
 * **Apply Customized Settings (ptxprint-mods.tex)** – TeX settings applied after all PTXprint settings, for things PTXprint has no control for. A support person may give you a line to add here.
 * **Apply Initial Settings (ptxprint-premods.tex)** – TeX settings applied before the stylesheets and other settings. Rarely needed. (**Full** view only.)
 * **Apply Customized Styles (custom.sty)** – the project's own custom stylesheet, the same one Paratext uses. (**Full** view only.)
-* **Apply Stylesheet Overrides (ptxprint-mods.sty)** – an extra stylesheet for this configuration that overrides other styles. Most style changes are easier on the **Styles** tab. (**Full** view only.)
+* **Apply Stylesheet Overrides (ptxprint-mods.sty)** – an extra stylesheet for this layout that overrides other styles. Most style changes are easier on the **Styles** tab. (**Full** view only.)
 * **Process Text With Custom Script at** – runs a program of your own on each book. (**Full** view only.)
 
 PTXprint changes the text in this order:
@@ -292,7 +292,7 @@ Change size, colour or spacing of the glosses there. Glosses are usually smaller
 Useful where Google is blocked.
 
 ### @c_noInternet
-Website links (for example on the **Help** tab) are hidden. Use it where internet use is expensive, slow or not safe. This setting belongs to your computer, not to the configuration.
+Website links (for example on the **Help** tab) are hidden. Use it where internet use is expensive, slow or not safe. This setting belongs to your computer, not to the layout.
 
 ### @t_plugins
 Separate names with commas or spaces. PTXprint loads the plugins for ornaments, polyglot layouts and covers by itself when you use those features. Leave the box empty unless you know you need a plugin.
@@ -316,7 +316,7 @@ When you untick it (or save), PTXprint asks where to save the test zip file. Nor
 The **Other** sub-tab label. The sub-tab holds the TeXpert settings in groups.
 
 ### @btn_texpertFilter
-Inside the shown groups, only the changed settings are shown. The quickest way to see what has changed in a configuration. Only works while the **Other** sub-tab is shown.
+Inside the shown groups, only the changed settings are shown. The quickest way to see what has changed in a layout. Only works while the **Other** sub-tab is shown.
 
 ### @s_ptxversion
 Pages sometimes break differently after an update. A value here uses the layout rules of that older version. Normally set it with **Lock XeTeX Layout Level**, not by hand. Some settings depend on it; for example, from version 6 the enhanced paragraphed footnotes are always used.

@@ -4,11 +4,11 @@
 
 A **diglot** is a publication with two texts side by side on the page. The texts can be two languages, two scripts of the same language, or two translations. A **polyglot** has three or more texts. PTXprint lines the texts up so that the same verses (or paragraphs) start at the same height in each column.
 
-Each text in a diglot comes from its own Paratext project and uses its own PTXprint configuration. The configuration you have open when you tick **Diglot (or Polyglot)** becomes the **primary** text (code **L**). The other texts are **secondary** texts (code **R**, then **A**, **B**, **C** …). The primary configuration controls the page: page size, margins, headers and footers, and most layout settings. Each secondary configuration controls how its own text looks: its fonts, font size, line spacing, footnotes and so on.
+Each text in a diglot comes from its own Paratext project and uses its own PTXprint layout. The layout you have open when you tick **Diglot (or Polyglot)** becomes the **primary** text (code **L**). The other texts are **secondary** texts (code **R**, then **A**, **B**, **C** …). The primary layout controls the page: page size, margins, headers and footers, and most layout settings. Each secondary layout controls how its own text looks: its fonts, font size, line spacing, footnotes and so on.
 
-Come to this tab to turn a configuration into a diglot, choose the other project(s), set the column widths, and choose how the texts are merged (joined together). The **Diglot** tab is shown in the **Regular** and **Full** views only. When **Diglot (or Polyglot)** is ticked, the tab name turns blue.
+Come to this tab to turn a layout into a diglot, choose the other project(s), set the column widths, and choose how the texts are merged (joined together). The **Diglot** tab is shown in the **Regular** and **Full** views only. When **Diglot (or Polyglot)** is ticked, the tab name turns blue.
 
-**Important:** turning a diglot on cannot simply be undone. Before you start, go to the **Basic** tab, **Layout Configuration** area, and use **Save As** to make a new configuration for the diglot, so your normal (single-text) configuration stays as it is.
+**Important:** turning a diglot on cannot simply be undone. Before you start, go to the **Basic** tab, **Layout** area, and use **New Layout...** to make a new layout for the diglot, so your normal (single-text) layout stays as it is.
 
 ## 13.2 Diglot (or Polyglot)
 
@@ -17,7 +17,7 @@ The **Diglot (or Polyglot)** checkbox is in the frame title. All other settings 
 When you tick it:
 
 1. PTXprint asks you to confirm. Click **Yes** to continue, or **No** to stop.
-2. A table appears with two rows: **L** (your current project and configuration) and **R** (empty).
+2. A table appears with two rows: **L** (your current project and layout) and **R** (empty).
 3. PTXprint opens the **Project** list for the **R** row so you can choose the secondary project.
 4. On the **Layout** tab, **Two Column Layout** is ticked and greyed out. A diglot always uses two (or more) columns. The gutter (the space between the columns) and **Vertical Rule in Gutter** on the **Layout** tab now control the space and the line between the texts.
 
@@ -32,20 +32,20 @@ The columns are:
 * **Code** – the letter that identifies this text (L, R, A, B …). L is always the primary text and cannot be changed. The cell is shaded with the background colour of that text, if one is set.
 * **1|2** – which page of an open book the text goes on: **1** = the left page, **2** = the right page. For a normal side-by-side diglot, leave every text on **1**. Put texts on **2** only if you want them on the facing page (see **Layout** below).
 * **Project** – the Paratext project for this text. You cannot change it for the L row.
-* **Configuration** – which PTXprint configuration of that project to use. The list shows the configurations that exist for the project you chose. A project and configuration pair can only be used once in the table.
+* **Layout** – which layout of that project to use. The list shows the layouts that exist for the project you chose. A project and layout pair can only be used once in the table.
 * **Captions** – tick to print this text's picture captions under shared pictures. The L text always shows its captions.
-* **Font Size** and **Spacing** – the font size and line spacing (in pt; 1 pt is about 0.35 mm) for this text. These are the same values as **Font Size** and **Line Spacing** on the **Layout** tab of that text's configuration. Changing them here changes them there.
+* **Font Size** and **Spacing** – the font size and line spacing (in pt; 1 pt is about 0.35 mm) for this text. These are the same values as **Font Size** and **Line Spacing** on the **Layout** tab when that text's own layout is open. Changing them here changes them there.
 * **% Width** – how much of the page width this text takes. The values for all texts on the same page must add up to 100. If they do not, the numbers turn red and bold.
 * **Weight** – how much this text counts when PTXprint decides where to line the texts up. Leave the values equal unless you have a reason to change them.
 
 The right-click menu has these items:
 
-* **Add a row/text** – adds another text (this makes a polyglot). Choose its **Project** and **Configuration** next.
+* **Add a row/text** – adds another text (this makes a polyglot). Choose its **Project** and **Layout** next.
 * **Move Up** / **Move Down** – change the order of the extra texts. The L and R rows cannot be moved.
 * **Copy Font Size to All** / **Copy Spacing to All** – copy the value of the selected row to every row.
 * **Distribute Widths** – share the width evenly between all texts on the same page as the selected row.
 * **Delete Row** – remove the selected text. The L and R rows cannot be deleted.
-* **Edit Settings…** – switch the whole PTXprint window to the selected secondary text's configuration, so you can change its fonts and other settings (see **Changing the settings of a secondary text** below). Not available for the L row.
+* **Edit Settings…** – switch the whole PTXprint window to the selected secondary text's layout, so you can change its fonts and other settings (see **Changing the settings of a secondary text** below). Not available for the L row.
 * **Set Color…** – choose a light background colour (shading) behind this text's column. This can help readers find the right text.
 * **Remove All Colors** – remove the shading from all texts.
 
@@ -87,23 +87,23 @@ The **Auto-calculate optimum widths of diglot columns** button does this for you
 
 ## 13.8 Changing the settings of a secondary text
 
-The look of each secondary text (fonts, font size, line spacing, footnote settings, styles, and so on) comes from its own configuration. To change it:
+The look of each secondary text (fonts, font size, line spacing, footnote settings, styles, and so on) comes from its own layout. To change it:
 
 1. On the **Diglot** tab, right-click the row of that text and choose **Edit Settings…**.
-2. The PTXprint window now shows the secondary project and configuration. The big **Print** button changes to **Return to Primary**. A small **Print** button appears next to it.
+2. The PTXprint window now shows the secondary project and layout. The big **Print** button changes to **Return to Primary**. A small **Print** button appears next to it.
 3. Change the settings you need, for example on the **Fonts+Scripts** tab or the **Styles** tab.
 4. If you want to check this text by itself, click the small **Print** button. It makes a PDF of the secondary text only.
-5. Click **Return to Primary** to go back to the primary configuration. Then click **Print** to make the diglot PDF.
+5. Click **Return to Primary** to go back to the primary layout. Then click **Print** to make the diglot PDF.
 
-Some settings always come from the primary configuration, whatever the secondary configuration says. These include the page size, margins, header and footer positions, the footnote rule, where cross-references go, page breaks before chapter 1, book introductions and the outline, parallel passage references and the chapter range. The page border and the centre footer of the secondary text are also turned off. So change these in the primary configuration.
+Some settings always come from the primary layout, whatever the secondary layout says. These include the page size, margins, header and footer positions, the footnote rule, where cross-references go, page breaks before chapter 1, book introductions and the outline, parallel passage references and the chapter range. The page border and the centre footer of the secondary text are also turned off. So change these in the primary layout.
 
 ## 13.9 What happens to pictures, notes and headers
 
 **Pictures.** Pictures come from each text's own picture list. If both texts have the same picture file at the same verse, PTXprint prints it once. The primary caption is used, and the secondary caption is added if **Captions** is ticked for that text. If a picture is only in one text, or uses a different file, it is printed in that text's column. Pictures are not shared in the books listed in **Use Serial Layout for These Books**, because those books are printed one text after the other. There, each text keeps its own pictures and captions. On the **Pictures** tab, the picture list shows the secondary caption in the **Sec.Caption** column, and pictures that belong only to a secondary text have the text's code after the book code in the anchor (for example **MATR 5.3**).
 
-**Notes.** Whether a text has footnotes and cross-references depends on that text's own configuration (its **Notes+Refs** settings). The layout of the notes area (separate or together, rules) is set on this tab.
+**Notes.** Whether a text has footnotes and cross-references depends on that text's own layout (its **Notes+Refs** settings). How the notes area is arranged (separate or together, rules) is set on this tab.
 
-**Headers and footers.** The headers and footers are set in the primary configuration, on the **Header+Footer** tab. When diglot is on, each header part (and the center footer) has a small drop-down with the code letter of one of the texts in the table above. Choose **L** to use the primary text (its references and its font) for that part, **R** for the secondary text, or, in a polyglot, any of the other letters. The list shows only the texts you have set up, with each letter's project. If **Mirror Pages** is ticked on the **Layout** tab, the texts also swap sides on even pages, so each text stays on the same side relative to the binding.
+**Headers and footers.** The headers and footers are set in the primary layout, on the **Header+Footer** tab. When diglot is on, each header part (and the center footer) has a small drop-down with the code letter of one of the texts in the table above. Choose **L** to use the primary text (its references and its font) for that part, **R** for the secondary text, or, in a polyglot, any of the other letters. The list shows only the texts you have set up, with each letter's project. If **Mirror Pages** is ticked on the **Layout** tab, the texts also swap sides on even pages, so each text stays on the same side relative to the binding.
 
 **Front matter.** The **Generate Front Matter** dialog (Peripherals tab) offers a **DIGLOT** template when diglot is on.
 
@@ -118,16 +118,16 @@ On the **Advanced** tab, **Other** sub-tab, in the **Automatic Page Filler** are
 You cannot just switch a diglot off, because that would lose all the diglot settings. When you untick **Diglot (or Polyglot)**, the **Save As Monoglot** dialog opens instead:
 
 * Click **Cancel** to keep the diglot as it is.
-* Or type a name for a new configuration and click **OK**. PTXprint saves a copy of the current settings under that name, with diglot turned off, and opens it. Your diglot configuration is left unchanged.
+* Or type a name for a new layout and click **OK**. PTXprint saves a copy of the current settings under that name, with diglot turned off, and opens it. Your diglot layout is left unchanged.
 
 ## 13.12 Common tasks
 
 ### Set up a diglot
 
-1. Make sure both projects print well on their own. Each one needs a PTXprint configuration you are happy with (fonts, styles, notes).
-2. Open the primary project. On the **Basic** tab, in the **Layout Configuration** area, click **Save As** and give the diglot its own configuration name (for example `Diglot`).
+1. Make sure both projects print well on their own. Each one needs a PTXprint layout you are happy with (fonts, styles, notes).
+2. Open the primary project. On the **Basic** tab, in the **Layout** area, click **New Layout...** and give the diglot its own layout name (for example `Diglot`).
 3. On the **Diglot** tab, tick **Diglot (or Polyglot)**. Click **Yes** in the message.
-4. In the **R** row, choose the secondary **Project**, then its **Configuration**.
+4. In the **R** row, choose the secondary **Project**, then its **Layout**.
 5. Check that **% Width** is 50 and 50 (or another pair that adds up to 100).
 6. Leave **Merging mode** on **Scored**.
 7. On the main window, choose one short book that exists in both projects. Click **Print**.
@@ -152,7 +152,7 @@ To change only the font size or line spacing, you do not need to switch: type th
 ### Add a third text (polyglot)
 
 1. Right-click in the table and choose **Add a row/text**. A new row (code **A**) appears.
-2. Choose its **Project** and **Configuration**.
+2. Choose its **Project** and **Layout**.
 3. Right-click a row and choose **Distribute Widths**, so all three texts share the page.
 4. Check that the **Layout** box contains all the codes (for example **LRA**).
 5. Print.
@@ -175,16 +175,16 @@ To change only the font size or line spacing, you do not need to switch: type th
 2. Choose a light colour and click **OK**.
 3. Repeat for the other texts if you want. To remove all shading, right-click and choose **Remove All Colors**.
 
-### Turn a diglot back into a normal (single-text) configuration
+### Turn a diglot back into a normal (single-text) layout
 
 1. Untick **Diglot (or Polyglot)**. The **Save As Monoglot** dialog opens.
-2. Type a new configuration name (letters, numbers, `-`, `_` and brackets only, no spaces).
-3. Click **OK**. PTXprint opens the new single-text configuration. The diglot configuration is still there if you need it again.
+2. Type a new layout name (letters, numbers, `-`, `_` and brackets only, no spaces).
+3. Click **OK**. PTXprint opens the new single-text layout. The diglot layout is still there if you need it again.
 
 ## 13.13 Common problems
 
-**The Print button is greyed out, or the status bar says "No Config found for diglot".**
-The secondary row has no valid project or configuration. In the **R** row (and any other rows), choose a **Project** and then a **Configuration**.
+**The Print button is greyed out, or the status bar says "No layout found for diglot".**
+The secondary row has no valid project or layout. In the **R** row (and any other rows), choose a **Project** and then a **Layout**.
 
 **Error: "These books are not available in the secondary diglot project".**
 You selected a book that the secondary project does not have. Select only books that exist in every project. (Books listed in **Use Serial Layout for These Books** are not checked.)
@@ -202,19 +202,19 @@ The widths of the texts on one page do not add up to 100. Change them, or right-
 Read the message in the box. Usually a code is missing from the **Layout** box, or the **1|2** column does not match the layout (texts on page 2 must come after the comma). Change the **1|2** values and PTXprint will rebuild the layout.
 
 **I cannot untick Diglot (or Polyglot).**
-This is on purpose. PTXprint opens the **Save As Monoglot** dialog so your diglot settings are not lost. Give a new name and click **OK** to get a single-text configuration.
+This is on purpose. PTXprint opens the **Save As Monoglot** dialog so your diglot settings are not lost. Give a new name and click **OK** to get a single-text layout.
 
 **Two Column Layout on the Layout tab is greyed out.**
 A diglot always uses columns, so PTXprint ticks this box and locks it while diglot is on.
 
 **I changed the secondary text's font (or margins) but nothing changed.**
-Fonts and other text settings must be changed in the secondary configuration: use **Edit Settings…**, then **Return to Primary**. Page size, margins, header positions and similar page settings always come from the primary configuration, so change those there.
+Fonts and other text settings must be changed in the secondary layout: use **Edit Settings…**, then **Return to Primary**. Page size, margins, header positions and similar page settings always come from the primary layout, so change those there.
 
 **The big button says "Return to Primary" instead of "Print".**
-You are looking at a secondary configuration (after **Edit Settings…**). Click **Return to Primary**, then **Print**. The small **Print** button prints only the secondary text.
+You are looking at a secondary layout (after **Edit Settings…**). Click **Return to Primary**, then **Print**. The small **Print** button prints only the secondary text.
 
 **The secondary text has no footnotes.**
-Footnotes and cross-references are switched on or off in each text's own configuration. Use **Edit Settings…** for that text and check its notes settings.
+Footnotes and cross-references are switched on or off in each text's own layout. Use **Edit Settings…** for that text and check its notes settings.
 
 **The secondary caption is missing under a picture.**
 Tick **Captions** in that text's row. Also check that both texts use the same picture file at the same verse; otherwise PTXprint treats them as two different pictures. In books listed in **Use Serial Layout for These Books**, pictures are not shared, so each text shows only its own caption.
@@ -245,23 +245,23 @@ The tab is only shown in the **Regular** and **Full** views. Change the view lev
 
 Button · Regular+ · `btn_disableDiglot_ok`
 
-Saves the current settings under the new name with diglot turned off, and opens that new configuration. The diglot configuration is not changed. Greyed out until you type a valid new name.
+Saves the current settings under the new name with diglot turned off, and opens that new layout. The diglot layout is not changed. Greyed out until you type a valid new name.
 
 #### Cancel
 
 Button · Regular+ · `btn_disableDiglot_cancel`
 
-Closes the dialog. The configuration stays a diglot and nothing is changed.
+Closes the dialog. The layout stays a diglot and nothing is changed.
 
-#### Save as a new Configuration (which will be a monoglot) – Enter a name for the configuration to be saved
+#### Save as a new Layout (which will be a monoglot) – Enter a name for the layout to be saved
 
 Text box · Regular+ · `t_newMonoglotConfigName`
 
-> Enter a name for the configuration to be saved.
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens. Spaces are not permitted.
 
-If the name is not allowed, or a configuration with that name already exists, a message appears and **OK** stays greyed out.
+If the name is not allowed, or a layout with that name already exists, a message appears and **OK** stays greyed out.
 
 ### Diglot
 
@@ -274,9 +274,9 @@ Also: Enable diglot or discript publication · Shown when: “Diglot (or Polyglo
 >
 > A Polyglot contains more than two. Right-click in the table below to add other texts to the list.
 >
-> Tip: use Save As first. Unticking this later does not simply switch back; it offers to save a single-text copy of the configuration under a new name.
+> Tip: use Save As first. Unticking this later does not simply switch back; it offers to save a single-text copy of the layout under a new name.
 
-The open configuration becomes the primary (L) text. Make a separate configuration with **Save As** (on the **Basic** tab) first. When it is ticked, **Two Column Layout** on the **Layout** tab is ticked and locked.
+The open layout becomes the primary (L) text. Make a separate layout with **New Layout...** (on the **Basic** tab) first. When it is ticked, **Two Column Layout** on the **Layout** tab is ticked and locked.
 
 #### Diglot (or Polyglot)
 
@@ -287,7 +287,7 @@ Also: Diglot: Use default header settings · Needs: “Diglot (or Polyglot)” �
 
 > Checking this option will override the header settings and place the Reference Ranges on the outer edges and Page Number in (or near) the middle.
 
-This checkbox is normally hidden. In this version it is saved with the configuration but it does not change the printed headers. Set the headers on the **Header+Footer** tab instead, using the text letter drop-down in front of each part.
+This checkbox is normally hidden. In this version it is saved with the layout but it does not change the printed headers. Set the headers on the **Header+Footer** tab instead, using the text letter drop-down in front of each part.
 
 ##### Adjust Center Header Based on Column Widths
 

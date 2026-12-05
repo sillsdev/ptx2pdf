@@ -1,17 +1,17 @@
 ## What this tab is for
 
 Use this tab to make several similar books from one project with the same design, without
-making a new configuration for each. For example: one PDF for each Gospel, or a New Testament
+making a new layout for each. For example: one PDF for each Gospel, or a New Testament
 and a separate book of Psalms, each with its own title.
 
-A **publication** here means this configuration, printed with
+A **publication** here means this layout, printed with
 
 * its own list of books, and
 * its own values for some front matter variables (for example the main title and the
   subtitle).
 
 All other settings (page size, fonts, layout, front matter, cover and so on) come from the
-current configuration. Make a list of publications, tick the ones you want, and click
+current layout. Make a list of publications, tick the ones you want, and click
 **Print Selected**. PTXprint makes one PDF for each ticked publication.
 
 This tab is only shown in the **Full** view. (In the other views the **Pub** column in the
@@ -85,20 +85,20 @@ PTXprint cannot understand.
 
 When you click **Print Selected**, PTXprint:
 
-1. saves the configuration (including the list of publications);
+1. saves the layout (including the list of publications);
 2. checks the books of each ticked publication. If some are wrong, it asks whether to print
    the others and skip these;
 3. prints the publications in the background, several at the same time. **Maximum parallel
    processes** on the **Advanced** tab sets how many;
 4. opens the folder with the PDFs when all are finished.
 
-Each PDF is named after the project, the configuration and the publication name. The PDFs are
+Each PDF is named after the project, the layout and the publication name. The PDFs are
 not shown in the PDF preview. Open them from the folder.
 
 **Print Selected** is greyed out while the publications are printing.
 
-Each configuration saves its own list of publications. When you switch configuration, the list
-shows the publications of that configuration (empty if it has none).
+Each layout saves its own list of publications. When you switch layout, the list
+shows the publications of that layout (empty if it has none).
 
 ## Common tasks
 
@@ -162,7 +162,7 @@ Each publication needs a different name.
 Change the view level to **Full**.
 
 **My publications have gone.**
-Check that you are using the right configuration. Each configuration keeps its own list.
+Check that you are using the right layout. Each layout keeps its own list.
 
 ## Control notes
 

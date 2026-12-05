@@ -128,7 +128,7 @@ Transcelerator is a Paratext plugin from SIL for making comprehension-checking q
 
 ### Filter Categories
 
-In a study Bible, notes and sidebars can have a category, for example `\cat History\cat*`. **Filter Categories** (only in the **Full** view) shows a list of the categories in the project, with a tick box for extended notes and for sidebars. In this version, PTXprint does not save this list with the configuration, and it does not use it when it makes the PDF.
+In a study Bible, notes and sidebars can have a category, for example `\cat History\cat*`. **Filter Categories** (only in the **Full** view) shows a list of the categories in the project, with a tick box for extended notes and for sidebars. In this version, PTXprint does not save this list with the layout, and it does not use it when it makes the PDF.
 
 ## Generate Strong's Index dialog
 
@@ -316,7 +316,7 @@ Use it to check the new index file.
 A value of 1 to 4 can avoid large empty spaces.
 
 ### @c_strongsNotes
-Adds this description text to each index entry. It is saved with the configuration, like the other settings in this dialog.
+Adds this description text to each index entry. It is saved with the layout, like the other settings in this dialog.
 
 ### @fcb_strongsMajorLg
 Used only when there is no rendering in your project or in the fallback project. Choose **None** to leave these words without a gloss.

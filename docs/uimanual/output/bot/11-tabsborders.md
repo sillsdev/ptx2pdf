@@ -661,7 +661,7 @@ Values: -50–50 · Needs: “PDF border (Legacy)”, “Section Headings”, �
 
 Same direction as **Shift** for the verse graphic. Change it in small steps (for example 2 pt) and print to check.
 
-In older versions of PTXprint this worked the other way round. When you open a configuration saved by an older version, PTXprint changes the sign for you, so the graphic stays in place. A configuration saved by this version and opened in an older PTXprint moves the graphic the other way.
+In older versions of PTXprint this worked the other way round. When you open a layout saved by an older version, PTXprint changes the sign for you, so the graphic stays in place. A layout saved by this version and opened in an older PTXprint moves the graphic the other way.
 
 ###### Scale – Decorative section headings: Scale
 

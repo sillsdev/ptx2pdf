@@ -8,7 +8,7 @@ First try these three quick checks. They solve many problems:
 
 1. **Print again.** Most changes appear in the PDF only after you click **Print (Make PDF)**.
 2. **Check the view level.** A setting can be hidden but still turned on. Click **≡** › **View Level** › **Full View** to see every setting.
-3. **Check the configuration name.** Look at **Name** on the **Basic** tab. Is it the configuration you think it is?
+3. **Check the layout name.** Look at **Name** on the **Basic** tab. Is it the layout you think it is?
 
 "pt" means point. 1 pt is about 0.35 mm.
 
@@ -46,13 +46,13 @@ First try these three quick checks. They solve many problems:
 
 ### The Print (Make PDF) and Save buttons are greyed out
 
-**Why this happens:** PTXprint cannot print yet. For example, no project is selected, or a diglot row has no project or configuration.
+**Why this happens:** PTXprint cannot print yet. For example, no project is selected, or a diglot row has no project or layout.
 
 **What to do:**
 
 1. Read the message in the status line above the bottom bar.
 2. Choose a project on the **Basic** tab.
-3. For a diglot, check that every row on the **Diglot** tab has a **Project** and a **Configuration**.
+3. For a diglot, check that every row on the **Diglot** tab has a **Project** and a **Layout**.
 
 ### An error window says "Failed to create: … .pdf"
 
@@ -68,7 +68,7 @@ First try these three quick checks. They solve many problems:
 
 | Hint in the error window | What it usually means | What to do in PTXprint |
 |---|---|---|
-| "Cannot find the Font specified. Install it, restart PTXprint and try again" | A font in the configuration (on **Fonts+Script**, or in a style) is not installed. The message may name the marker that uses it. | Install the font for all users and restart PTXprint. Or choose an installed font on **Fonts+Script**, or in the named style on the **Styles** tab. |
+| "Cannot find the Font specified. Install it, restart PTXprint and try again" | A font in the layout (on **Fonts+Script**, or in a style) is not installed. The message may name the marker that uses it. | Install the font for all users and restart PTXprint. Or choose an installed font on **Fonts+Script**, or in the named style on the **Styles** tab. |
 | "Fallback Font issue - set a font on the Fonts+Scripts tab" | **Use Fallback Font** is ticked, but no valid fallback font is chosen. | On **Fonts+Script**, choose a fallback font, or untick **Use Fallback Font**. |
 | "Fallback font probably being applied to text in a footnote (not permitted!)" | A character that needs the fallback font is in a footnote. | Choose a Regular font that has the character, or remove it from the fallback character list. |
 | "Check if picture file is located in 'Figures', 'local\figures' or a specified folder" | A picture file cannot be found or loaded. | On the **Pictures** tab, look for grey rows and fix the file name or folder. Or tick **Omit Missing Pictures**. |
@@ -121,7 +121,7 @@ First try these three quick checks. They solve many problems:
 * You did not print again, or the last print failed. The preview still shows the old PDF.
 * The PDF is shown in another program that has not reloaded it.
 * Another setting overrides yours (for example a style, or an extra stylesheet).
-* You changed a different configuration, or the secondary text of a diglot.
+* You changed a different layout, or the secondary text of a diglot.
 * **Layout Only** is ticked, so PTXprint did not process the text again.
 
 **What to do:**
@@ -146,13 +146,13 @@ First try these three quick checks. They solve many problems:
 
 ### My changes are not kept after I close PTXprint, or Save does nothing
 
-**Why this happens:** **Quit** does not save. Or the configuration is locked. A locked configuration is never saved, not even when you print.
+**Why this happens:** **Quit** does not save. Or the layout is locked. A locked layout is never saved, not even when you print.
 
 **What to do:**
 
 1. Click **Save** (or **Print (Make PDF)**) before **Quit**.
-2. If **Save**, **Delete** and **Notes** are greyed out, the configuration is locked. On the **Basic** tab, click the lock button and type the password.
-3. Or click **Save As** and make a new, unlocked configuration.
+2. If **Save**, **Delete** and **Notes** are greyed out, the layout is locked. On the **Basic** tab, click the lock button and type the password.
+3. Or click **New Layout...** and make a new, unlocked layout.
 
 ### The PDF has only a few chapters, or it starts in the middle of a book
 
@@ -356,7 +356,7 @@ First try these three quick checks. They solve many problems:
 
 ### My PDF suddenly looks different, but I did not change anything on the main tabs
 
-**Why this happens:** An **Advanced** tab setting may have changed, or an extra file (changes file, mods file) may be on. Someone on the team may have changed the configuration through Paratext Send/Receive.
+**Why this happens:** An **Advanced** tab setting may have changed, or an extra file (changes file, mods file) may be on. Someone on the team may have changed the layout through Paratext Send/Receive.
 
 **What to do:**
 
@@ -445,7 +445,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### My picture checks, credits or notes are gone
 
-**Why this happens:** In older PTXprint versions, the **Checklist** answers, credits and picture notes were not read back when a configuration was opened. Saving could then overwrite them. This is fixed now, but answers lost before the fix cannot be recovered.
+**Why this happens:** In older PTXprint versions, the **Checklist** answers, credits and picture notes were not read back when a layout was opened. Saving could then overwrite them. This is fixed now, but answers lost before the fix cannot be recovered.
 
 **What to do:** On the **Pictures** tab, **Checklist** sub-tab (and **Copyright Attribution** on **Details**), enter the lost answers again. They are now kept.
 
@@ -510,17 +510,17 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### My change has no effect in a diglot
 
-**Why this happens:** Each text has its own configuration. The second text's fonts, font size, styles and notes come from its own (secondary) configuration. Page settings (page size, margins, header and footer positions, the footnote rule and others) always come from the primary configuration.
+**Why this happens:** Each text has its own layout. The second text's fonts, font size, styles and notes come from its own (secondary) layout. Page settings (page size, margins, header and footer positions, the footnote rule and others) always come from the primary layout.
 
 **What to do:**
 
 1. For the second text's fonts, styles or notes: on the **Diglot** tab, right-click its row and choose **Edit Settings…**. Make the change, then click **Return to Primary**.
-2. For page size, margins or headers: make sure you are in the primary configuration (the big button says **Print (Make PDF)**, not **Return to Primary**).
-3. Print from the primary configuration.
+2. For page size, margins or headers: make sure you are in the primary layout (the big button says **Print (Make PDF)**, not **Return to Primary**).
+3. Print from the primary layout.
 
 ### The big button says "Return to Primary" instead of "Print"
 
-**Why this happens:** You are in the secondary configuration of a diglot (after **Edit Settings…**).
+**Why this happens:** You are in the secondary layout of a diglot (after **Edit Settings…**).
 
 **What to do:** Click **Return to Primary**, then **Print (Make PDF)**. (The small **Print** button prints only the secondary text.)
 
@@ -540,11 +540,11 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 2. If you use a changes file (**Advanced** tab), check that a rule has not caused the error.
 3. Print each text on its own first, then the diglot.
 
-### The status line says "No Config found for diglot", or Print is greyed out
+### The status line says "No layout found for diglot", or Print is greyed out
 
-**Why this happens:** A row on the **Diglot** tab has no project or configuration.
+**Why this happens:** A row on the **Diglot** tab has no project or layout.
 
-**What to do:** On the **Diglot** tab, choose a **Project** and then a **Configuration** in every row.
+**What to do:** On the **Diglot** tab, choose a **Project** and then a **Layout** in every row.
 
 ### The diglot columns have big gaps, or the texts do not line up well
 
@@ -573,7 +573,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 **Why this happens:** This is on purpose, so that you do not lose your diglot settings. PTXprint opens the **Save As Monoglot** dialog instead.
 
-**What to do:** Type a new configuration name and click **OK**. PTXprint opens a one-text copy. The diglot configuration stays as it was.
+**What to do:** Type a new layout name and click **OK**. PTXprint opens a one-text copy. The diglot layout stays as it was.
 
 ### Two Column Layout on the Layout tab is greyed out
 
@@ -607,7 +607,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 **Why this happens:** Older PTXprint versions saved the footer item **Time (HH:MM)** wrongly.
 
-**What to do:** Update PTXprint. Configurations with this problem are corrected when they are opened. Then print again.
+**What to do:** Update PTXprint. Layouts with this problem are corrected when they are opened. Then print again.
 
 ### The page numbers do not start at the number I set
 
@@ -659,7 +659,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### The Cover Wizard says "Existing cover settings found"
 
-**Why this happens:** The configuration has cover styles or cover sections that the wizard did not make, or that were changed by hand. The wizard cannot build on them.
+**Why this happens:** The layout has cover styles or cover sections that the wizard did not make, or that were changed by hand. The wizard cannot build on them.
 
 **What to do:** Click **Delete and Continue** to delete the old cover and start a new one with the wizard. Or click **Cancel (keep my settings)** to keep the cover as it is and change it by hand (the wizard does not open).
 
@@ -675,58 +675,58 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 **What to do:** On the **Peripherals** tab, tick **Colophon at End of Publication** again. Untick **Layout Only** at the bottom of the window, and print again.
 
-## 5.10 Settings and configurations
+## 5.10 Settings and layouts
 
-### I lost my changes after I chose another configuration
+### I lost my changes after I chose another layout
 
-**Why this happens:** When you choose another configuration in **Name**, PTXprint does **not** save the current one. (When you choose another **Project**, it does save first.)
+**Why this happens:** When you choose another layout in **Name**, PTXprint does **not** save the current one. (When you choose another **Project**, it does save first.)
 
-**What to do:** The lost changes cannot be recovered. Make them again. In future, click **Save** (or **Print (Make PDF)**) before you change configuration.
+**What to do:** The lost changes cannot be recovered. Make them again. In future, click **Save** (or **Print (Make PDF)**) before you change layout.
 
-### I deleted a configuration and want to know what is gone
+### I deleted a layout and want to know what is gone
 
-**Why this happens:** **Delete** (after **Yes**) removes the settings and working files of that one configuration. This cannot be undone. PTXprint then changes to **Default**. The PDFs you made are **not** deleted, and other configurations are not touched. (Older PTXprint versions also emptied the output folder of all configurations. This is fixed.)
+**Why this happens:** **Delete** (after **Yes**) removes the settings and working files of that one layout. This cannot be undone. PTXprint then changes to **Default**. The PDFs you made are **not** deleted, and other layouts are not touched. (Older PTXprint versions also emptied the output folder of all layouts. This is fixed.)
 
 **What to do:**
 
-1. To get the settings back, use **Import Settings...** on the **Basic** tab with a PDF made with **Include Config Settings Within PDF**, or with a ZIP archive.
+1. To get the settings back, use **Import Settings...** on the **Basic** tab with a PDF made with **Include Layout Settings Within PDF**, or with a ZIP archive.
 2. If the status line lists files that could not be deleted, close them in other programs (for example the PDF viewer).
 
 ### I clicked Reset and all my settings in Default are gone
 
-**Why this happens:** For the **Default** configuration, **Delete** is replaced by **Reset** (Regular and Full views). **Reset** does not ask first. It sets every setting of **Default** back to the PTXprint defaults, and removes the saved files of **Default** (including its styles and picture list). Other configurations and PDFs are not changed.
+**Why this happens:** For the **Default** layout, **Delete** is replaced by **Reset** (Regular and Full views). **Reset** does not ask first. It sets every setting of **Default** back to the PTXprint defaults, and removes the saved files of **Default** (including its styles and picture list). Other layouts and PDFs are not changed.
 
 **What to do:**
 
-1. If the settings are in a PDF made with **Include Config Settings Within PDF**, use **Import Settings...** on the **Basic** tab to bring them back.
-2. Or import them from another configuration, or from a ZIP archive.
-3. In future, use **Save As** to keep your work in a named configuration, not in **Default**.
+1. If the settings are in a PDF made with **Include Layout Settings Within PDF**, use **Import Settings...** on the **Basic** tab to bring them back.
+2. Or import them from another layout, or from a ZIP archive.
+3. In future, use **New Layout...** to keep your work in a named layout, not in **Default**.
 
-### The lock button or the Copy configuration button is greyed out
+### The lock button or the Copy layout button is greyed out
 
-**Why this happens:** The **Default** configuration is selected. It cannot be locked, and it is never copied to other projects.
+**Why this happens:** The **Default** layout is selected. It cannot be locked, and it is never copied to other projects.
 
-**What to do:** Use **Save As** to make a named configuration, then lock or copy that one.
+**What to do:** Use **New Layout...** to make a named layout, then lock or copy that one.
 
-### I cannot lock or unlock my configuration
+### I cannot lock or unlock my layout
 
 **Why this happens:** To unlock, the password must be the same as when you locked. To lock, the password box must not be empty. **Cancel** never locks or unlocks.
 
 **What to do:**
 
 1. Click the lock button, type the password and click **OK**. If it is wrong, the status line says "Incorrect password".
-2. If you cannot unlock it, use **Save As** to make a new, unlocked copy.
+2. If you cannot unlock it, use **New Layout...** to make a new, unlocked copy.
 
-### The OK button in "Save Current Configuration As..." is greyed out
+### The OK button in "New Layout" is greyed out
 
 **Why this happens:** The name is empty, has spaces or special characters, or is already used.
 
 **What to do:**
 
 1. Read the message below the box. Use only letters a–z and A–Z, numbers, `(`, `)`, `_` and `-`.
-2. To replace an existing configuration with that name, tick **Replace it if it already exists**. (**Default** can never be replaced.)
+2. To replace an existing layout with that name, tick **Replace it if it already exists**. (**Default** can never be replaced.)
 
-### Copy Configuration changed the titles in the other projects
+### Copy Layout changed the titles in the other projects
 
 **Why this happens:** **Keep each project's own language-specific variables** was unticked, so the target projects got this project's titles and language name.
 
@@ -734,22 +734,22 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### Import Settings says "Cannot find any settings to import from the selected file"
 
-**Why this happens:** The PDF was made without **Include Config Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version.
+**Why this happens:** The PDF was made without **Include Layout Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version.
 
-**What to do:** Use another source, for example a ZIP archive made with **Create Archive...**, or a saved configuration. In future, keep **Include Config Settings Within PDF** ticked.
+**What to do:** Use another source, for example a ZIP archive made with **Create Archive...**, or a saved layout. In future, keep **Include Layout Settings Within PDF** ticked.
 
 ### I imported only one group of settings, but everything changed
 
-**Why this happens:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked. Also, when the target is a **new** configuration name or an external folder, PTXprint always ticks **Everything**.
+**Why this happens:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked. Also, when the target is a **new** layout name or an external folder, PTXprint always ticks **Everything**.
 
 **What to do:**
 
-1. Choose an existing configuration as the target.
+1. Choose an existing layout as the target.
 2. Change to the **Regular** view, open **Import Settings...** again, and untick **Everything** before you tick the groups you want.
 
 ### Imported styles did not change
 
-**Why this happens:** PTXprint only updates styles that you have not changed in the target configuration. The fonts inside styles come with **Fonts+Script**, not with **Styles**.
+**Why this happens:** PTXprint only updates styles that you have not changed in the target layout. The fonts inside styles come with **Fonts+Script**, not with **Styles**.
 
 **What to do:** In the **Import Settings** dialog, tick **Override ALL Style Settings**. For style fonts, also tick **Fonts+Script**.
 
@@ -823,8 +823,8 @@ Extra pages at the end of the longer PDF always show as changed. This is correct
 | Greyed-out setting | What it needs |
 |---|---|
 | Almost all of **Layout**, **Fonts+Script** and **Styles** | Untick **Lock UI Layout Settings** (**Advanced** tab, Full view). |
-| **Save**, **Delete**, **Notes** | Unlock the configuration (lock button on the **Basic** tab). |
-| Lock button, **Copy configuration to other projects** | Choose a configuration other than **Default**. |
+| **Save**, **Delete**, **Notes** | Unlock the layout (lock button on the **Basic** tab). |
+| Lock button, **Copy layout to other projects** | Choose a layout other than **Default**. |
 | **Reset** (Basic tab) | Regular or Full view. |
 | **Two Column Layout** | Turn off the diglot. A diglot always uses columns. |
 | **Verse** (header references) | Tick **Chapter** first. |
@@ -840,10 +840,10 @@ Extra pages at the end of the longer PDF always show as changed. This is correct
 | **Locate...** (PDF Preview) | Tick **Layout Analysis**. |
 | Fine-tune buttons (Layout) | Nothing to fix: **Lines Per Page** is already blue. |
 | **Mirror** (picture) | Choose **OK to mirror** on the picture's **Checklist** sub-tab. |
-| **Generate** (Front Matter) | Unlock the configuration. |
+| **Generate** (Front Matter) | Unlock the layout. |
 | **Cover Wizard...** | Tick **Create Cover Page** (**Peripherals** tab). |
 | **Auto-calculate optimum widths of diglot columns** | A diglot with exactly two texts, and **Print** must be available. |
-| **Custom Script** (Import Settings) | Import from a ZIP archive or a saved configuration, not a PDF. |
+| **Custom Script** (Import Settings) | Import from a ZIP archive or a saved layout, not a PDF. |
 | **Include Transcelerator Questions** | The project needs Transcelerator data. |
 
 **What to do:** Hover the mouse over the greyed-out setting; the tooltip often explains it. See also the chapter about that tab.

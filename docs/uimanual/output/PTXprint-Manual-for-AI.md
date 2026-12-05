@@ -1,6 +1,6 @@
 # PTXprint User Interface Manual (AI support edition)
 
-Generated 2026-11-27 from the PTXprint source code and the explanations in docs/uimanual/content.
+Generated 2026-12-05 from the PTXprint source code and the explanations in docs/uimanual/content.
 
 ## Notes for the AI support assistant
 
@@ -51,7 +51,7 @@ Generated 2026-11-27 from the PTXprint source code and the explanations in docs/
     - 2.1 About this chapter
     - 2.2 Before you start
     - 2.3 Open PTXprint
-    - 2.4 Choose the project and the configuration
+    - 2.4 Choose the project and the layout
     - 2.5 Choose the books
     - 2.6 Make your first PDF
     - 2.7 Look at the PDF in the preview
@@ -63,7 +63,7 @@ Generated 2026-11-27 from the PTXprint source code and the explanations in docs/
     - 2.13 What to read next
 3. **The main window, menu and view levels**
     - 3.1 What this part of PTXprint is for
-    - 3.2 Projects and configurations
+    - 3.2 Projects and layouts
     - 3.3 How PTXprint saves your settings
     - 3.4 View levels
     - 3.5 Tab labels and highlighted settings
@@ -92,7 +92,7 @@ Generated 2026-11-27 from the PTXprint source code and the explanations in docs/
     - 4.13 Headers, footers and page numbers
     - 4.14 Fixing the page layout
     - 4.15 Preparing the PDF for a printer
-    - 4.16 Configurations and settings
+    - 4.16 Layouts and settings
     - 4.17 Finding settings and getting help
 5. **Problems and solutions**
     - 5.1 How to use this chapter
@@ -104,7 +104,7 @@ Generated 2026-11-27 from the PTXprint source code and the explanations in docs/
     - 5.7 Notes and cross-references
     - 5.8 Diglot
     - 5.9 Headers, footers and page numbers
-    - 5.10 Settings and configurations
+    - 5.10 Settings and layouts
     - 5.11 Comparing PDFs
     - 5.12 I cannot find a setting
     - 5.13 Getting more help
@@ -114,12 +114,12 @@ Generated 2026-11-27 from the PTXprint source code and the explanations in docs/
 6. **Basic tab**
     - 6.1 What this tab is for
     - 6.2 Project
-    - 6.3 Layout Configuration
+    - 6.3 Layout
     - 6.4 What to Print
     - 6.5 Dialogs on this tab
     - 6.6 Common tasks
     - 6.7 Common problems
-    - 6.8 Settings reference (Import Scripture... (dialog), Save Current Configuration As... (dialog), Select Books To Export to PDF (dialog), Copy Configuration To... (dialog), Lock/Unlock Configuration (dialog), Basic)
+    - 6.8 Settings reference (Import Scripture... (dialog), New Layout (dialog), Select Books To Export to PDF (dialog), Copy Layout To... (dialog), Lock/Unlock Layout (dialog), Basic)
 7. **Layout tab**
     - 7.1 What this tab is for
     - 7.2 Page Setup
@@ -378,7 +378,7 @@ The manual has four parts.
 
 * **About this manual** – this chapter.
 * **Getting started with PTXprint** – a first walk-through: from opening PTXprint to your first PDF.
-* **The main window, menu and view levels** – the parts of the window, configurations, view
+* **The main window, menu and view levels** – the parts of the window, layouts, view
   levels, and how PTXprint saves your settings.
 
 **Part 2: Find an answer**
@@ -391,7 +391,7 @@ The manual has four parts.
 One chapter for each tab of the PTXprint window, in the same order as the tabs. Then come chapters
 about the PDF Preview window, importing settings and getting help.
 
-* **Basic tab** – choose the project, the configuration and the books to print.
+* **Basic tab** – choose the project, the layout and the books to print.
 * **Layout tab** – page size, margins, columns, font size and line spacing.
 * **Fonts+Script tab** – fonts, writing system, hyphenation and spacing.
 * **Body tab** – what is printed from each book (introductions, headings, verse numbers…).
@@ -408,7 +408,7 @@ about the PDF Preview window, importing settings and getting help.
 * **Finishing tab** – PDF type for the printer, crop marks, booklets and comparing PDFs.
 * **Printers tab** – price estimates and orders from print companies.
 * **PDF Preview window, layout analysis and page filling** – look at the PDF and fix the layout of pages.
-* **Importing settings** – copy settings from a PDF, an archive or another configuration.
+* **Importing settings** – copy settings from a PDF, an archive or another layout.
 * **Help tab and getting support** – find your files, and ask for help.
 
 **Part 4: Glossary**
@@ -518,18 +518,19 @@ menu and view levels**.
 If your projects are not in the **Project** list, PTXprint may be looking in the wrong folder. See
 "Use projects from another Paratext folder" in the chapter **Help tab and getting support**.
 
-## 2.4 Choose the project and the configuration
+## 2.4 Choose the project and the layout
 
 Everything starts on the **Basic** tab.
 
 1. Click the **Basic** tab.
 2. In the **Project** list, choose your Paratext project. PTXprint shows the full name of the
    project next to the list.
-3. In the **Layout Configuration** area, look at the **Name** list. The first time, it shows
+3. In the **Layout** area, look at the **Name** list. The first time, it shows
    **Default**.
 
-A **configuration** is a named set of PTXprint settings for one project: page size, fonts,
-pictures and so on. Every project has a configuration called **Default**. You can make more later
+A **layout** is a named set of PTXprint settings for one project: page size, fonts,
+pictures and so on. (Older versions of PTXprint called it a configuration.) Every project has a
+layout called **Default**. You can make more later
 (see "Keep different settings for different outputs" below). For now, use **Default**.
 
 ## 2.5 Choose the books
@@ -641,46 +642,47 @@ You often need more than one kind of PDF from the same project. For example:
 * a **final** PDF for the printer, with high-quality pictures and the PDF type that the printer
   asks for.
 
-Do not change one configuration back and forth. Make a separate configuration for each kind of
-output. Each configuration remembers its own settings.
+Do not change one layout back and forth. Make a separate layout for each kind of
+output. Each layout remembers its own settings.
 
-### Make a new configuration
+### Make a new layout
 
 1. Click **Save** at the bottom of the window, so that your latest changes are kept.
-2. On the **Basic** tab, in the **Layout Configuration** area, click the **Save As** button (the
-   icon next to the **Name** list).
-3. The **Save Current Configuration As...** dialog opens. Type a name, for example `Draft` or
+2. On the **Basic** tab, in the **Layout** area, click **New Layout...**.
+3. The **New Layout** dialog opens. Leave **A copy of the current layout** selected in
+   **Start from:**. (Or choose a template, a ready-made layout that PTXprint fits to your text.)
+   Type a name, for example `Draft` or
    `Final_A5`. Use only letters, numbers, brackets `( )`, underscores `_` and hyphens `-`. No
    spaces.
-4. Click **OK**. PTXprint makes the new configuration as a copy of the current settings, and
+4. Click **OK**. PTXprint makes the new layout as a copy of the current settings, and
    changes to it.
-5. Now change the settings for this kind of output. The other configuration stays as it was.
+5. Now change the settings for this kind of output. The other layout stays as it was.
 
-### Change to another configuration
+### Change to another layout
 
-1. Click **Save** first. PTXprint does **not** save the current configuration when you choose
+1. Click **Save** first. PTXprint does **not** save the current layout when you choose
    another one.
-2. On the **Basic** tab, choose the configuration in the **Name** list.
+2. On the **Basic** tab, choose the layout in the **Name** list.
 
-You can lock a finished configuration with a password, so that nobody changes it by mistake. See
-"Protect a finished configuration" in the **Basic tab** chapter.
+You can lock a finished layout with a password, so that nobody changes it by mistake. See
+"Protect a finished layout" in the **Basic tab** chapter.
 
 ## 2.10 How PTXprint saves your settings
 
-* **Save** (or **Ctrl+S**) saves the settings of the current configuration.
+* **Save** (or **Ctrl+S**) saves the settings of the current layout.
 * **Print (Make PDF)** always saves the settings first, then makes the PDF.
-* When you choose a different **project**, PTXprint saves the current configuration first.
-* When you choose a different **configuration**, PTXprint does **not** save first.
+* When you choose a different **project**, PTXprint saves the current layout first.
+* When you choose a different **layout**, PTXprint does **not** save first.
 * **Quit** closes PTXprint **without saving**. Click **Save** before you click **Quit**.
 
-PTXprint keeps the configurations inside the Paratext project. So when you use Send/Receive in
-Paratext, the other people on your team get the same configurations.
+PTXprint keeps the layouts inside the Paratext project. So when you use Send/Receive in
+Paratext, the other people on your team get the same layouts.
 
 ## 2.11 Where the PDF is saved
 
 PTXprint saves the PDF inside the Paratext project, in a folder called `local\ptxprint`. This
 folder is not shared by Send/Receive. The file name is made from the project code, the
-configuration name and the books, for example `ABC_Default_JHN_ptxp.pdf`.
+layout name and the books, for example `ABC_Default_JHN_ptxp.pdf`.
 
 To open the folder, do one of these:
 
@@ -708,7 +710,7 @@ different name** in the PDF Preview window.
 
 ## 2.13 What to read next
 
-* **The main window, menu and view levels** – more about configurations, view levels and saving.
+* **The main window, menu and view levels** – more about layouts, view levels and saving.
 * **Basic tab** and **Layout tab** – the most important settings for every publication.
 * **How do I...? (step-by-step tasks)** – short instructions for many common jobs.
 
@@ -723,28 +725,28 @@ The main window is where you do all your work in PTXprint. It has three parts:
 * **The ≡ main menu** button at the top-left corner, before the first tab. It holds settings about PTXprint itself, not about your book: how to show the PDF, the **View Level**, the interface **Language**, and links to **Donate** and **Give Feedback**.
 * **The bar at the bottom of the window**, with the **Search for settings** box, the button to open the output folder, the **Quick Run** and **Layout Only** check boxes, and the **Save**, **Print (Make PDF)** and **Quit** buttons.
 
-This chapter also explains three ideas that you need everywhere in PTXprint: **configurations**, **view levels**, and how PTXprint **saves** your settings.
+This chapter also explains three ideas that you need everywhere in PTXprint: **layouts**, **view levels**, and how PTXprint **saves** your settings.
 
-## 3.2 Projects and configurations
+## 3.2 Projects and layouts
 
 A **project** is a Paratext project – the Scripture text that you want to print. You choose it on the **Basic** tab, in the **Project** list.
 
-A **configuration** (also called a "layout" or "config") is a named set of PTXprint settings for one project. One project can have many configurations, for example `Default` for a draft, `NT_A5` for a small New Testament, and `Large_Print`. Each configuration remembers its own page size, fonts, pictures, styles, front matter and so on.
+A **layout** (called a "configuration" or "config" in older versions of PTXprint) is a named set of PTXprint settings for one project. It is not the same as the **Layout** tab, which holds only some of those settings. One project can have many layouts, for example `Default` for a draft, `NT_A5` for a small New Testament, and `Large_Print`. Each layout remembers its own page size, fonts, pictures, styles, front matter and so on.
 
-* Every project has a configuration called **Default**. You cannot delete it, lock it or copy it to other projects, but you can reset it.
-* You choose, create, lock, copy and delete configurations on the **Basic** tab, in the **Layout Configuration** area. See the chapter about the Basic tab.
-* PTXprint keeps the configurations inside the Paratext project folder. So when you use **Send/Receive** in Paratext, other people on the team get the same configurations.
+* Every project has a layout called **Default**. You cannot delete it, lock it or copy it to other projects, but you can reset it.
+* You choose, create, lock, copy and delete layouts on the **Basic** tab, in the **Layout** area. See the chapter about the Basic tab.
+* PTXprint keeps the layouts inside the Paratext project folder. So when you use **Send/Receive** in Paratext, other people on the team get the same layouts.
 
 ## 3.3 How PTXprint saves your settings
 
-* **Save** (or **Ctrl+S**) saves the settings of the current configuration.
+* **Save** (or **Ctrl+S**) saves the settings of the current layout.
 * **Print (Make PDF)** (or **Ctrl+P**) **always saves** the settings first, then makes the PDF.
-* When you choose a **different project** in the **Project** list, PTXprint saves the current configuration first.
-* When you choose a **different configuration** in the **Layout Configuration** list, PTXprint does **not** save the current one first. Click **Save** before you change, or your recent changes are lost.
+* When you choose a **different project** in the **Project** list, PTXprint saves the current layout first.
+* When you choose a **different layout** in the **Name** list on the **Basic** tab, PTXprint does **not** save the current one first. Click **Save** before you change, or your recent changes are lost.
 * **Quit** closes PTXprint **without saving**. Click **Save** or **Print (Make PDF)** before **Quit** to keep your changes.
-* If a configuration is **locked** with a password, PTXprint does not save changes to it. You can still change settings on the screen and make a PDF, but the changes are not kept.
+* If a layout is **locked** with a password, PTXprint does not save changes to it. You can still change settings on the screen and make a PDF, but the changes are not kept.
 
-Some things are remembered for you (the user), not for the configuration: the view level, the interface language, the **Show PDF** choice and the **Quick Run** setting. These stay the same for all projects and configurations.
+Some things are remembered for you (the user), not for the layout: the view level, the interface language, the **Show PDF** choice and the **Quick Run** setting. These stay the same for all projects and layouts.
 
 ## 3.4 View levels
 
@@ -752,14 +754,14 @@ PTXprint has hundreds of settings. Most people need only a few. So PTXprint can 
 
 | View level | What you see | Good for |
 |---|---|---|
-| **Mini** | Only the **Basic**, **Layout**, **Fonts+Script** and **Help** tabs, and only the most important settings on them: project, books, configuration name, page size, font size, two columns, the main font. | A first look at PTXprint, or a quick draft. |
+| **Mini** | Only the **Basic**, **Layout**, **Fonts+Script** and **Help** tabs, and only the most important settings on them: project, books, layout name, page size, font size, two columns, the main font. | A first look at PTXprint, or a quick draft. |
 | **Basic** | Adds the **Body**, **Notes+Refs**, **Header+Footer**, **Pictures**, **Peripherals** and **Finishing** tabs, and more settings on each tab (margins, line spacing, bold and italic fonts, the **Import Settings** button…). On **Peripherals** and **Finishing** it shows only the main settings (table of contents and front matter; pages per sheet and comparing PDFs). | Most simple publications. |
 | **Regular** | Adds the **Diglot**, **Tabs+Borders**, **Styles**, **Advanced** and **View+Edit** tabs, and many more settings on all tabs. | Most typesetters. PTXprint uses this level the first time it starts. |
 | **Full** | Shows every setting, including the **Publications** and **Printers** tabs. | Experienced users who need special settings. |
 
 **How to change the view level:** click the **≡** button (top-left), point to **View Level**, and click **Mini View**, **Basic View**, **Regular View** or **Full View**. The current level is shown in blue and bold in that list. The change happens at once, without a restart.
 
-**Hidden settings still work.** A lower view level only *hides* settings. A hidden setting keeps its value, is still saved with the configuration, and still changes the PDF. For example, if you turned on pictures or a diglot in the **Regular** view and then change to the **Mini** view, the pictures or the diglot are still in the PDF, though you cannot see the tab. If the PDF looks different from what you expect, change to the **Full** view and check the settings again.
+**Hidden settings still work.** A lower view level only *hides* settings. A hidden setting keeps its value, is still saved with the layout, and still changes the PDF. For example, if you turned on pictures or a diglot in the **Regular** view and then change to the **Mini** view, the pictures or the diglot are still in the PDF, though you cannot see the tab. If the PDF looks different from what you expect, change to the **Full** view and check the settings again.
 
 **Search finds hidden settings.** If you choose a setting in **Search for settings** that is hidden at your view level, PTXprint changes to a higher view level to show it.
 
@@ -832,15 +834,15 @@ Click **≡** › **View Level** › **Full View** to see every setting, or **Mi
 
 ### Make a PDF
 
-1. On the **Basic** tab, choose the project, the configuration and the books.
+1. On the **Basic** tab, choose the project, the layout and the books.
 2. Click **Print (Make PDF)** (or press **Ctrl+P**).
 3. Wait. A progress bar shows that PTXprint is working. Then the PDF appears (in the preview pane, the system viewer or the output folder, depending on **Show PDF**).
 
-### Make the PDF faster while you work on the layout
+### Make the PDF faster while you adjust the pages
 
 1. Tick **Quick Run** (or press **Ctrl+Q**).
-2. If you only change layout settings (spacing, margins, styles), you can also tick **Layout Only** (Regular and Full views).
-3. When the layout is ready, untick **Quick Run** and click **Print (Make PDF)** one more time, so that the table of contents, page references and other details are correct.
+2. If you only change formatting settings (spacing, margins, styles), you can also tick **Layout Only** (Regular and Full views).
+3. When the pages look right, untick **Quick Run** and click **Print (Make PDF)** one more time, so that the table of contents, page references and other details are correct.
 
 ### Show the PDF in another program
 
@@ -854,7 +856,7 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 
 1. Click **Save** first, so you do not lose changes.
 2. Click **≡** › **Language** and click a language.
-3. PTXprint closes its window and opens it again in the new language, with the same project and configuration.
+3. PTXprint closes its window and opens it again in the new language, with the same project and layout.
 
 ## 3.10 Common problems
 
@@ -866,9 +868,9 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 
 **Likely cause:** The setting was turned on in a higher view level, and now that tab is hidden. Hidden settings still work. **What to do:** Change to **Full View** and turn the feature off on its tab.
 
-### I lost my changes after I chose another configuration
+### I lost my changes after I chose another layout
 
-**Likely cause:** PTXprint does not save the current configuration when you choose another one in the **Layout Configuration** list. **What to do:** Always click **Save** (or **Print (Make PDF)**) before you change to another configuration.
+**Likely cause:** PTXprint does not save the current layout when you choose another one in the **Name** list on the **Basic** tab. **What to do:** Always click **Save** (or **Print (Make PDF)**) before you change to another layout.
 
 ### I lost my changes after I clicked Quit
 
@@ -900,7 +902,7 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 
 ### The changes I make are not kept
 
-**Likely cause:** The configuration is locked with a password, so it is not saved. **What to do:** On the **Basic** tab, click the lock button and enter the password to unlock it. Or use **Save As** to make a new configuration.
+**Likely cause:** The layout is locked with a password, so it is not saved. **What to do:** On the **Basic** tab, click the lock button and enter the password to unlock it. Or use **New Layout...** to make a new layout.
 
 ## 3.11 Settings reference
 
@@ -920,7 +922,7 @@ Menu button · Mini+ · `btn_menu_level`
 
 > Choose how many settings PTXprint shows. Hidden settings keep their values and still take effect.
 
-The current level is shown in blue. PTXprint remembers the view level for you, not for each configuration. The first time PTXprint starts, it uses the **Regular View**.
+The current level is shown in blue. PTXprint remembers the view level for you, not for each layout. The first time PTXprint starts, it uses the **Regular View**.
 
 #### Language
 
@@ -928,7 +930,7 @@ Menu button · Mini+ · `btn_menu_lang`
 
 > Change the language of the PTXprint user interface.
 
-The current language is shown in blue. When you choose another language, PTXprint closes and opens its window again in that language, with the same project and configuration. PTXprint saves your settings first (a locked configuration is not saved). This changes only the PTXprint menus and labels, not the language of your book.
+The current language is shown in blue. When you choose another language, PTXprint closes and opens its window again in that language, with the same project and layout. PTXprint saves your settings first (a locked layout is not saved). This changes only the PTXprint menus and labels, not the language of your book.
 
 #### Donate
 
@@ -964,9 +966,9 @@ Label · Mini+ · `lb_Basic`
 
 > Select the Project and Book(s), to be used to create the PDF file.
 >
-> You can also Save/Share Configuration settings.
+> You can also Save/Share Layout settings.
 
-Choose the project, the configuration and the books here. Always visible.
+Choose the project, the layout and the books here. Always visible.
 
 #### Layout
 
@@ -1020,7 +1022,7 @@ The label turns blue when pictures are included in the PDF. In the **Mini** view
 
 Label · Regular+ · `lb_Diglot`
 
-> Create a diglot publication by selecting a secondary project and configuration.
+> Create a diglot publication by selecting a secondary project and layout.
 
 For printing two (or more) texts side by side. The label turns blue when the diglot is turned on.
 
@@ -1068,9 +1070,9 @@ Front matter, table of contents, back matter and variables. The label turns blue
 
 Label · Full · `lb_Publications`
 
-> Define several publications (each with its own books, titles and other variables) from this one configuration, and print them all in one go.
+> Define several publications (each with its own books, titles and other variables) from this one layout, and print them all in one go.
 
-Define several publications from one configuration and print them together.
+Define several publications from one layout and print them together.
 
 #### Cover
 
@@ -1163,7 +1165,7 @@ Also: Quick run (to speed up process)
 >
 > Shortcut: Ctrl-Q
 
-Without it, PTXprint runs the typesetting several times (up to 5) so that the table of contents, cross-page details and page layout are correct. With it, it runs only once. Tick it while you try out settings. Untick it for the final PDF. PTXprint remembers this setting for you, not for the configuration.
+Without it, PTXprint runs the typesetting several times (up to 5) so that the table of contents, cross-page details and page layout are correct. With it, it runs only once. Tick it while you try out settings. Untick it for the final PDF. PTXprint remembers this setting for you, not for the layout.
 
 #### Layout Only
 
@@ -1176,15 +1178,15 @@ Also: Layout Only (skip USFM processing)
 >
 > PTXprint still re-processes the USFM when the text has changed in Paratext, or when you change a setting that affects the text (the box then shows a dash until the next successful print).
 >
-> This setting is not saved with the configuration.
+> This setting is not saved with the layout.
 
-Faster when you only change layout, spacing or style settings. Settings that change the text include which books, footnotes, or verse numbers to include. If you tick it while the colophon is turned on, PTXprint turns the colophon off.
+Faster when you only change page, spacing or style settings. Settings that change the text include which books, footnotes, or verse numbers to include. If you tick it while the colophon is turned on, PTXprint turns the colophon off.
 
 #### Print
 
 Button · Mini+ · `b_print2ndDiglotText`
 
-> The configuration displayed now is for the secondary project of the Diglot. You can use this button to create a PDF with just the secondary text to check the settings specified.
+> The layout displayed now is for the secondary project of the Diglot. You can use this button to create a PDF with just the secondary text to check the settings specified.
 >
 > Use the larger 'Return to Primary' button to get back to the primary project in order to print a diglot with both texts.
 
@@ -1193,13 +1195,13 @@ Only appears when the main window shows the secondary project of a diglot (after
 #### Save
 
 Button · Mini+ · `btn_saveConfig`  
-Also: Save configuration
+Also: Save layout
 
-> Save current settings in named Configuration (set on the Basic tab).
+> Save current settings in named Layout (set on the Basic tab).
 >
 > Shortcut: Ctrl-S
 
-Saves all settings of the current configuration, including hidden ones. You do not need it before **Print (Make PDF)**, because printing saves too. Greyed out when PTXprint cannot print (for example when no project is selected) and when the configuration is locked. If you typed a new name in the configuration name box on the **Basic** tab, **Save** creates a new configuration with that name.
+Saves all settings of the current layout, including hidden ones. You do not need it before **Print (Make PDF)**, because printing saves too. Greyed out when PTXprint cannot print (for example when no project is selected) and when the layout is locked. If you typed a new name in the layout **Name** box on the **Basic** tab, **Save** creates a new layout with that name.
 
 #### Print (Make PDF)
 
@@ -1232,14 +1234,14 @@ For every task:
 
 * Most changes appear in the PDF only after you click **Print (Make PDF)** again.
 * Lower **view levels** hide many settings. If you cannot see a tab or setting, click **≡** (top-left) › **View Level** › **Full View**, or type its name in the **Search for settings** box (bottom-left).
-* Click **Save** before you change to another configuration. PTXprint does not save the current configuration when you choose another one.
+* Click **Save** before you change to another layout. PTXprint does not save the current layout when you choose another one.
 * "pt" means point. 1 pt is about 0.35 mm.
 
 ## 4.2 Printing: what goes into the PDF
 
 ### How do I make a PDF?
 
-1. On the **Basic** tab, choose the **Project**, the configuration (**Name**) and the books.
+1. On the **Basic** tab, choose the **Project**, the layout (**Name**) and the books.
 2. Click **Print (Make PDF)** at the bottom of the window (or press **Ctrl+P**).
 3. Wait for the progress bar to finish. The PDF opens in the **PDF Preview** window.
 
@@ -1292,7 +1294,7 @@ See also: Main window.
 
 Click **Open folder containing the PDF** at the bottom of the window (Regular and Full views), or **≡** › **Show PDF** › **Output Folder**. Or click the blue link next to **Output PDF Location** on the **Help** tab.
 
-The PDF name starts with the project name, then the configuration name and the books, for example `ABC_NT_A5_MAT-REV_ptxp.pdf`.
+The PDF name starts with the project name, then the layout name and the books, for example `ABC_NT_A5_MAT-REV_ptxp.pdf`.
 
 See also: Main window; Help tab.
 
@@ -1315,7 +1317,7 @@ See also: Basic tab.
 
 ### How do I learn PTXprint with a tutorial?
 
-1. Choose a practice project and configuration (make one with **Save As**). The tutorial changes its settings.
+1. Choose a practice project and layout (make one with **New Layout...**). The tutorial changes its settings.
 2. On the **Basic** tab, click **Run Tutorial...** (Basic, Regular and Full views) and choose the tutorial file (.json, or a recorded test in a .zip). You may get one from a trainer.
 3. A small tutorial window shows the next step, and PTXprint highlights the control it uses.
 4. Click **Step** (or press **Space**) for the next step, **Skip** (**S**) to leave it out, **Play** (**P**) to run the steps one after another, or **Run to end**.
@@ -1812,9 +1814,9 @@ See also: Pictures tab.
 ### How do I make a diglot (two languages side by side)?
 
 1. Make sure both projects print well on their own.
-2. Open the primary project. On the **Basic** tab, click **Save As** and give the diglot its own configuration name, for example `Diglot`.
+2. Open the primary project. On the **Basic** tab, click **New Layout...** and give the diglot its own layout name, for example `Diglot`.
 3. On the **Diglot** tab (Regular and Full views), tick **Diglot (or Polyglot)**. Click **Yes** in the message.
-4. In the **R** row of the table, choose the second **Project**, then its **Configuration**.
+4. In the **R** row of the table, choose the second **Project**, then its **Layout**.
 5. Check that the **% Width** values add up to 100 (for example 50 and 50).
 6. Choose one short book that is in both projects, and print.
 
@@ -1831,7 +1833,7 @@ See also: Diglot tab.
 ### How do I change the font of the second text in a diglot?
 
 1. On the **Diglot** tab, right-click the **R** row and choose **Edit Settings…**.
-2. The window now shows the second text's configuration. On the **Fonts+Script** tab, change the font.
+2. The window now shows the second text's layout. On the **Fonts+Script** tab, change the font.
 3. Click **Return to Primary** (the big button at the bottom), then print.
 
 To change only the font size or line spacing, type it in the **Font Size** or **Spacing** cell of that row on the **Diglot** tab.
@@ -1859,16 +1861,16 @@ See also: Diglot tab.
 ### How do I add a third text (polyglot)?
 
 1. On the **Diglot** tab, right-click in the table and choose **Add a row/text**.
-2. Choose the **Project** and **Configuration** for the new row.
+2. Choose the **Project** and **Layout** for the new row.
 3. Right-click a row and choose **Distribute Widths**, then print.
 
 See also: Diglot tab.
 
-### How do I turn a diglot back into a normal (one text) configuration?
+### How do I turn a diglot back into a normal (one text) layout?
 
 1. On the **Diglot** tab, untick **Diglot (or Polyglot)**. The **Save As Monoglot** dialog opens.
-2. Type a new configuration name (no spaces) and click **OK**.
-3. PTXprint opens the new one-text configuration. The diglot configuration is still there.
+2. Type a new layout name (no spaces) and click **OK**.
+3. PTXprint opens the new one-text layout. The diglot layout is still there.
 
 See also: Diglot tab.
 
@@ -2229,42 +2231,51 @@ See also: Finishing tab.
 
 See also: Printers tab.
 
-## 4.16 Configurations and settings
+## 4.16 Layouts and settings
 
-### How do I save my settings as a new configuration?
+### How do I save my settings as a new layout?
 
-1. Click **Save** first, so the new configuration starts from your latest settings.
-2. On the **Basic** tab, in **Layout Configuration**, click the **Save As** button (the icon next to **Name**).
-3. Type a name, for example `NT_A5`. Use only letters, numbers, `(`, `)`, `_` and `-`. No spaces.
-4. Click **OK**. PTXprint changes to the new configuration. The old one stays as it was.
+1. On the **Basic** tab, in the **Layout** area, click **New Layout...**.
+2. In **Start from:**, leave **A copy of the current layout** selected.
+3. In **Layout Name:**, type a name, for example `NT_A5`. Use only letters, numbers, `(`, `)`, `_` and `-`. No spaces.
+4. Click **OK**. PTXprint saves your current settings under the new name and changes to the new layout. The old layout stays as it was last saved.
+
+### How do I start a new layout from a template?
+
+1. On the **Basic** tab, in the **Layout** area, click **New Layout...**.
+2. In **Start from:**, click a template, for example **Pew Bible, A5, two columns**. Its description and a picture of a page appear beside the list.
+3. PTXprint fills in **Layout Name:** for you. Type another name if you like.
+4. Click **OK**. The **New Layout...** button stays green while PTXprint works. PTXprint chooses a font, font size and line spacing that suit the text of this project. Then it changes to the new layout and shows what it chose.
+
+To add templates that someone sent you as a ZIP file, click **Add Templates...** in the same dialog.
 
 See also: Basic tab.
 
-### How do I replace an existing configuration with my current settings?
+### How do I replace an existing layout with my current settings?
 
-1. Click **Save**, then click the **Save As** button on the **Basic** tab.
-2. Type the name of the configuration to replace, and tick **Replace it if it already exists**.
-3. Click **OK**. PTXprint deletes the old configuration and saves the current settings in its place. This cannot be undone.
+1. On the **Basic** tab, click **New Layout...**.
+2. In **Layout Name:**, type the name of the layout to replace, and tick **Replace it if it already exists**.
+3. Click **OK**. PTXprint deletes the old layout and saves the current settings in its place. This cannot be undone.
 
-The **Default** configuration can never be replaced. The box is unticked each time the dialog opens.
+The **Default** layout can never be replaced. The box is unticked each time the dialog opens.
 
 See also: Basic tab.
 
-### How do I change to another configuration without losing my changes?
+### How do I change to another layout without losing my changes?
 
 1. Click **Save** (or **Print (Make PDF)**, which also saves).
-2. On the **Basic** tab, choose the other configuration in **Name**.
+2. On the **Basic** tab, choose the other layout in **Name**.
 
 See also: Basic tab; Main window.
 
-### How do I copy a configuration to other projects?
+### How do I copy a layout to other projects?
 
-1. Choose the configuration (not **Default** – it is never copied) and click **Save**.
-2. On the **Basic** tab, click **Copy configuration to other projects** (Regular and Full views).
+1. Choose the layout (not **Default** – it is never copied) and click **Save**.
+2. On the **Basic** tab, click **Copy layout to other projects** (the share icon; Regular and Full views).
 3. Click the target project(s).
-4. Choose **Do NOT Replace Existing Config** (the safe choice the first time).
+4. Choose **Do NOT Replace Existing Layout** (the safe choice the first time).
 5. Leave **Keep each project's own language-specific variables** ticked, so each project keeps its own titles and language name. Click **OK**.
-6. Choose the target project in **Project** and check the copied configuration.
+6. Choose the target project in **Project** and check the copied layout.
 
 Adjust lists (paragraph adjustments) are not copied.
 
@@ -2274,10 +2285,10 @@ See also: Basic tab.
 
 1. On the **Basic** tab, click **Import Settings...**.
 2. Click **PDF file (with embedded settings) or ZIP archive file**, then **Select...**, and choose the PDF.
-3. Under **Target**, choose **A New/Existing Project and/or Configuration** and type a new configuration name, for example `FromPDF`. PTXprint ticks **Everything** for a new name.
+3. Under **Target**, choose **A New/Existing Project and/or Layout** and type a new layout name, for example `FromPDF`. PTXprint ticks **Everything** for a new name.
 4. Click **OK**.
 
-This only works if the PDF was made with **Include Config Settings Within PDF** ticked on the **Finishing** tab.
+This only works if the PDF was made with **Include Layout Settings Within PDF** ticked on the **Finishing** tab.
 
 See also: Importing settings; Finishing tab.
 
@@ -2285,26 +2296,26 @@ See also: Importing settings; Finishing tab.
 
 1. On the **Basic** tab, click **Import Settings...**.
 2. Click **PDF file (with embedded settings) or ZIP archive file**, then **Select...**, and choose the ZIP file.
-3. Choose the **Target** configuration. A new name is safest.
-4. Tick **Everything**, or only the groups you want (into an existing configuration). Click **OK**.
+3. Choose the **Target** layout. A new name is safest.
+4. Tick **Everything**, or only the groups you want (into an existing layout). Click **OK**.
 
 See also: Importing settings.
 
-### How do I copy only some settings (for example only the pictures or the headers) from another configuration?
+### How do I copy only some settings (for example only the pictures or the headers) from another layout?
 
 1. On the **Basic** tab, click **Import Settings...**.
-2. Click **A Previously Saved Configuration** and choose the source **Project** and **Configuration**.
-3. Choose an **existing** target configuration. (For a new name PTXprint always imports everything.)
+2. Click **A Previously Saved Layout** and choose the source **Project** and **Layout**.
+3. Choose an **existing** target layout. (For a new name PTXprint always imports everything.)
 4. Change to the **Regular** view if needed, and untick **Everything**.
 5. Tick only the group you want, for example **Pictures**, or **Other** and then **Header+Footer settings** on the **Other** tab. Click **OK**.
 
-There is no Undo. If you are not sure, first try it on a copy made with **Save As**.
+There is no Undo. If you are not sure, first try it on a copy made with **New Layout...**.
 
 See also: Importing settings.
 
-### How do I lock a configuration so nobody changes it?
+### How do I lock a layout so nobody changes it?
 
-1. On the **Basic** tab, choose the configuration in **Name** (not **Default** – it cannot be locked).
+1. On the **Basic** tab, choose the layout in **Name** (not **Default** – it cannot be locked).
 2. Click the **lock** button, type a password (it cannot be empty), and click **OK**. Remember the password.
 
 To unlock, click the lock button again and type the same password. **Cancel** never locks or unlocks.
@@ -2320,20 +2331,20 @@ See also: Basic tab.
 
 See also: Advanced tab.
 
-### How do I delete a configuration I do not need?
+### How do I delete a layout I do not need?
 
-1. On the **Basic** tab, choose the configuration in **Name**.
-2. Click **Delete**. Check that the message names the right configuration, then click **Yes**.
-3. PTXprint changes to **Default** and deletes the settings and working files of the old configuration. This cannot be undone.
+1. On the **Basic** tab, choose the layout in **Name**.
+2. Click **Delete**. Check that the message names the right layout, then click **Yes**.
+3. PTXprint changes to **Default** and deletes the settings and working files of the old layout. This cannot be undone.
 
-The PDFs you made from it stay in the output folder. Other configurations are not touched.
+The PDFs you made from it stay in the output folder. Other layouts are not touched.
 
 See also: Basic tab.
 
 ### How do I go back to the PTXprint default settings?
 
-* **Default** configuration: choose **Default** in **Name** and click **Reset** (Regular and Full views; it replaces **Delete**). PTXprint does not ask first. It also removes the files of **Default**, such as its styles and picture list.
-* Another configuration: click **Import Settings...** and then **RESET**. Style settings are not reset. Click **Save** if you want to keep the result.
+* **Default** layout: choose **Default** in **Name** and click **Reset** (Regular and Full views; it replaces **Delete**). PTXprint does not ask first. It also removes the files of **Default**, such as its styles and picture list.
+* Another layout: click **Import Settings...** and then **RESET**. Style settings are not reset. Click **Save** if you want to keep the result.
 
 See also: Basic tab; Importing settings.
 
@@ -2357,7 +2368,7 @@ See also: Main window.
 
 ### How do I send my project to the support team?
 
-1. Choose the project, configuration and only the book(s) that show the problem.
+1. Choose the project, layout and only the book(s) that show the problem.
 2. If the problem is not about pictures, untick **Include Pictures (illustrations)** on the **Pictures** tab to make the file smaller.
 3. On the **Help** tab, click **Create Archive...**.
 4. Choose where to save the ZIP file and click **Save**. PTXprint prints again and then makes the ZIP file.
@@ -2377,7 +2388,7 @@ See also: Help tab; PDF Preview window.
 
 ### How do I change the language of PTXprint's menus?
 
-Click **≡** › **Language** and choose a language. PTXprint saves the configuration and opens again in the new language, with the same project and configuration.
+Click **≡** › **Language** and choose a language. PTXprint saves the layout and opens again in the new language, with the same project and layout.
 
 See also: Main window.
 
@@ -2406,7 +2417,7 @@ First try these three quick checks. They solve many problems:
 
 1. **Print again.** Most changes appear in the PDF only after you click **Print (Make PDF)**.
 2. **Check the view level.** A setting can be hidden but still turned on. Click **≡** › **View Level** › **Full View** to see every setting.
-3. **Check the configuration name.** Look at **Name** on the **Basic** tab. Is it the configuration you think it is?
+3. **Check the layout name.** Look at **Name** on the **Basic** tab. Is it the layout you think it is?
 
 "pt" means point. 1 pt is about 0.35 mm.
 
@@ -2444,13 +2455,13 @@ First try these three quick checks. They solve many problems:
 
 ### The Print (Make PDF) and Save buttons are greyed out
 
-**Why this happens:** PTXprint cannot print yet. For example, no project is selected, or a diglot row has no project or configuration.
+**Why this happens:** PTXprint cannot print yet. For example, no project is selected, or a diglot row has no project or layout.
 
 **What to do:**
 
 1. Read the message in the status line above the bottom bar.
 2. Choose a project on the **Basic** tab.
-3. For a diglot, check that every row on the **Diglot** tab has a **Project** and a **Configuration**.
+3. For a diglot, check that every row on the **Diglot** tab has a **Project** and a **Layout**.
 
 ### An error window says "Failed to create: … .pdf"
 
@@ -2466,7 +2477,7 @@ First try these three quick checks. They solve many problems:
 
 | Hint in the error window | What it usually means | What to do in PTXprint |
 |---|---|---|
-| "Cannot find the Font specified. Install it, restart PTXprint and try again" | A font in the configuration (on **Fonts+Script**, or in a style) is not installed. The message may name the marker that uses it. | Install the font for all users and restart PTXprint. Or choose an installed font on **Fonts+Script**, or in the named style on the **Styles** tab. |
+| "Cannot find the Font specified. Install it, restart PTXprint and try again" | A font in the layout (on **Fonts+Script**, or in a style) is not installed. The message may name the marker that uses it. | Install the font for all users and restart PTXprint. Or choose an installed font on **Fonts+Script**, or in the named style on the **Styles** tab. |
 | "Fallback Font issue - set a font on the Fonts+Scripts tab" | **Use Fallback Font** is ticked, but no valid fallback font is chosen. | On **Fonts+Script**, choose a fallback font, or untick **Use Fallback Font**. |
 | "Fallback font probably being applied to text in a footnote (not permitted!)" | A character that needs the fallback font is in a footnote. | Choose a Regular font that has the character, or remove it from the fallback character list. |
 | "Check if picture file is located in 'Figures', 'local\figures' or a specified folder" | A picture file cannot be found or loaded. | On the **Pictures** tab, look for grey rows and fix the file name or folder. Or tick **Omit Missing Pictures**. |
@@ -2519,7 +2530,7 @@ First try these three quick checks. They solve many problems:
 * You did not print again, or the last print failed. The preview still shows the old PDF.
 * The PDF is shown in another program that has not reloaded it.
 * Another setting overrides yours (for example a style, or an extra stylesheet).
-* You changed a different configuration, or the secondary text of a diglot.
+* You changed a different layout, or the secondary text of a diglot.
 * **Layout Only** is ticked, so PTXprint did not process the text again.
 
 **What to do:**
@@ -2544,13 +2555,13 @@ First try these three quick checks. They solve many problems:
 
 ### My changes are not kept after I close PTXprint, or Save does nothing
 
-**Why this happens:** **Quit** does not save. Or the configuration is locked. A locked configuration is never saved, not even when you print.
+**Why this happens:** **Quit** does not save. Or the layout is locked. A locked layout is never saved, not even when you print.
 
 **What to do:**
 
 1. Click **Save** (or **Print (Make PDF)**) before **Quit**.
-2. If **Save**, **Delete** and **Notes** are greyed out, the configuration is locked. On the **Basic** tab, click the lock button and type the password.
-3. Or click **Save As** and make a new, unlocked configuration.
+2. If **Save**, **Delete** and **Notes** are greyed out, the layout is locked. On the **Basic** tab, click the lock button and type the password.
+3. Or click **New Layout...** and make a new, unlocked layout.
 
 ### The PDF has only a few chapters, or it starts in the middle of a book
 
@@ -2754,7 +2765,7 @@ First try these three quick checks. They solve many problems:
 
 ### My PDF suddenly looks different, but I did not change anything on the main tabs
 
-**Why this happens:** An **Advanced** tab setting may have changed, or an extra file (changes file, mods file) may be on. Someone on the team may have changed the configuration through Paratext Send/Receive.
+**Why this happens:** An **Advanced** tab setting may have changed, or an extra file (changes file, mods file) may be on. Someone on the team may have changed the layout through Paratext Send/Receive.
 
 **What to do:**
 
@@ -2843,7 +2854,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### My picture checks, credits or notes are gone
 
-**Why this happens:** In older PTXprint versions, the **Checklist** answers, credits and picture notes were not read back when a configuration was opened. Saving could then overwrite them. This is fixed now, but answers lost before the fix cannot be recovered.
+**Why this happens:** In older PTXprint versions, the **Checklist** answers, credits and picture notes were not read back when a layout was opened. Saving could then overwrite them. This is fixed now, but answers lost before the fix cannot be recovered.
 
 **What to do:** On the **Pictures** tab, **Checklist** sub-tab (and **Copyright Attribution** on **Details**), enter the lost answers again. They are now kept.
 
@@ -2908,17 +2919,17 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### My change has no effect in a diglot
 
-**Why this happens:** Each text has its own configuration. The second text's fonts, font size, styles and notes come from its own (secondary) configuration. Page settings (page size, margins, header and footer positions, the footnote rule and others) always come from the primary configuration.
+**Why this happens:** Each text has its own layout. The second text's fonts, font size, styles and notes come from its own (secondary) layout. Page settings (page size, margins, header and footer positions, the footnote rule and others) always come from the primary layout.
 
 **What to do:**
 
 1. For the second text's fonts, styles or notes: on the **Diglot** tab, right-click its row and choose **Edit Settings…**. Make the change, then click **Return to Primary**.
-2. For page size, margins or headers: make sure you are in the primary configuration (the big button says **Print (Make PDF)**, not **Return to Primary**).
-3. Print from the primary configuration.
+2. For page size, margins or headers: make sure you are in the primary layout (the big button says **Print (Make PDF)**, not **Return to Primary**).
+3. Print from the primary layout.
 
 ### The big button says "Return to Primary" instead of "Print"
 
-**Why this happens:** You are in the secondary configuration of a diglot (after **Edit Settings…**).
+**Why this happens:** You are in the secondary layout of a diglot (after **Edit Settings…**).
 
 **What to do:** Click **Return to Primary**, then **Print (Make PDF)**. (The small **Print** button prints only the secondary text.)
 
@@ -2938,11 +2949,11 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 2. If you use a changes file (**Advanced** tab), check that a rule has not caused the error.
 3. Print each text on its own first, then the diglot.
 
-### The status line says "No Config found for diglot", or Print is greyed out
+### The status line says "No layout found for diglot", or Print is greyed out
 
-**Why this happens:** A row on the **Diglot** tab has no project or configuration.
+**Why this happens:** A row on the **Diglot** tab has no project or layout.
 
-**What to do:** On the **Diglot** tab, choose a **Project** and then a **Configuration** in every row.
+**What to do:** On the **Diglot** tab, choose a **Project** and then a **Layout** in every row.
 
 ### The diglot columns have big gaps, or the texts do not line up well
 
@@ -2971,7 +2982,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 **Why this happens:** This is on purpose, so that you do not lose your diglot settings. PTXprint opens the **Save As Monoglot** dialog instead.
 
-**What to do:** Type a new configuration name and click **OK**. PTXprint opens a one-text copy. The diglot configuration stays as it was.
+**What to do:** Type a new layout name and click **OK**. PTXprint opens a one-text copy. The diglot layout stays as it was.
 
 ### Two Column Layout on the Layout tab is greyed out
 
@@ -3005,7 +3016,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 **Why this happens:** Older PTXprint versions saved the footer item **Time (HH:MM)** wrongly.
 
-**What to do:** Update PTXprint. Configurations with this problem are corrected when they are opened. Then print again.
+**What to do:** Update PTXprint. Layouts with this problem are corrected when they are opened. Then print again.
 
 ### The page numbers do not start at the number I set
 
@@ -3057,7 +3068,7 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### The Cover Wizard says "Existing cover settings found"
 
-**Why this happens:** The configuration has cover styles or cover sections that the wizard did not make, or that were changed by hand. The wizard cannot build on them.
+**Why this happens:** The layout has cover styles or cover sections that the wizard did not make, or that were changed by hand. The wizard cannot build on them.
 
 **What to do:** Click **Delete and Continue** to delete the old cover and start a new one with the wizard. Or click **Cancel (keep my settings)** to keep the cover as it is and change it by hand (the wizard does not open).
 
@@ -3073,58 +3084,58 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 **What to do:** On the **Peripherals** tab, tick **Colophon at End of Publication** again. Untick **Layout Only** at the bottom of the window, and print again.
 
-## 5.10 Settings and configurations
+## 5.10 Settings and layouts
 
-### I lost my changes after I chose another configuration
+### I lost my changes after I chose another layout
 
-**Why this happens:** When you choose another configuration in **Name**, PTXprint does **not** save the current one. (When you choose another **Project**, it does save first.)
+**Why this happens:** When you choose another layout in **Name**, PTXprint does **not** save the current one. (When you choose another **Project**, it does save first.)
 
-**What to do:** The lost changes cannot be recovered. Make them again. In future, click **Save** (or **Print (Make PDF)**) before you change configuration.
+**What to do:** The lost changes cannot be recovered. Make them again. In future, click **Save** (or **Print (Make PDF)**) before you change layout.
 
-### I deleted a configuration and want to know what is gone
+### I deleted a layout and want to know what is gone
 
-**Why this happens:** **Delete** (after **Yes**) removes the settings and working files of that one configuration. This cannot be undone. PTXprint then changes to **Default**. The PDFs you made are **not** deleted, and other configurations are not touched. (Older PTXprint versions also emptied the output folder of all configurations. This is fixed.)
+**Why this happens:** **Delete** (after **Yes**) removes the settings and working files of that one layout. This cannot be undone. PTXprint then changes to **Default**. The PDFs you made are **not** deleted, and other layouts are not touched. (Older PTXprint versions also emptied the output folder of all layouts. This is fixed.)
 
 **What to do:**
 
-1. To get the settings back, use **Import Settings...** on the **Basic** tab with a PDF made with **Include Config Settings Within PDF**, or with a ZIP archive.
+1. To get the settings back, use **Import Settings...** on the **Basic** tab with a PDF made with **Include Layout Settings Within PDF**, or with a ZIP archive.
 2. If the status line lists files that could not be deleted, close them in other programs (for example the PDF viewer).
 
 ### I clicked Reset and all my settings in Default are gone
 
-**Why this happens:** For the **Default** configuration, **Delete** is replaced by **Reset** (Regular and Full views). **Reset** does not ask first. It sets every setting of **Default** back to the PTXprint defaults, and removes the saved files of **Default** (including its styles and picture list). Other configurations and PDFs are not changed.
+**Why this happens:** For the **Default** layout, **Delete** is replaced by **Reset** (Regular and Full views). **Reset** does not ask first. It sets every setting of **Default** back to the PTXprint defaults, and removes the saved files of **Default** (including its styles and picture list). Other layouts and PDFs are not changed.
 
 **What to do:**
 
-1. If the settings are in a PDF made with **Include Config Settings Within PDF**, use **Import Settings...** on the **Basic** tab to bring them back.
-2. Or import them from another configuration, or from a ZIP archive.
-3. In future, use **Save As** to keep your work in a named configuration, not in **Default**.
+1. If the settings are in a PDF made with **Include Layout Settings Within PDF**, use **Import Settings...** on the **Basic** tab to bring them back.
+2. Or import them from another layout, or from a ZIP archive.
+3. In future, use **New Layout...** to keep your work in a named layout, not in **Default**.
 
-### The lock button or the Copy configuration button is greyed out
+### The lock button or the Copy layout button is greyed out
 
-**Why this happens:** The **Default** configuration is selected. It cannot be locked, and it is never copied to other projects.
+**Why this happens:** The **Default** layout is selected. It cannot be locked, and it is never copied to other projects.
 
-**What to do:** Use **Save As** to make a named configuration, then lock or copy that one.
+**What to do:** Use **New Layout...** to make a named layout, then lock or copy that one.
 
-### I cannot lock or unlock my configuration
+### I cannot lock or unlock my layout
 
 **Why this happens:** To unlock, the password must be the same as when you locked. To lock, the password box must not be empty. **Cancel** never locks or unlocks.
 
 **What to do:**
 
 1. Click the lock button, type the password and click **OK**. If it is wrong, the status line says "Incorrect password".
-2. If you cannot unlock it, use **Save As** to make a new, unlocked copy.
+2. If you cannot unlock it, use **New Layout...** to make a new, unlocked copy.
 
-### The OK button in "Save Current Configuration As..." is greyed out
+### The OK button in "New Layout" is greyed out
 
 **Why this happens:** The name is empty, has spaces or special characters, or is already used.
 
 **What to do:**
 
 1. Read the message below the box. Use only letters a–z and A–Z, numbers, `(`, `)`, `_` and `-`.
-2. To replace an existing configuration with that name, tick **Replace it if it already exists**. (**Default** can never be replaced.)
+2. To replace an existing layout with that name, tick **Replace it if it already exists**. (**Default** can never be replaced.)
 
-### Copy Configuration changed the titles in the other projects
+### Copy Layout changed the titles in the other projects
 
 **Why this happens:** **Keep each project's own language-specific variables** was unticked, so the target projects got this project's titles and language name.
 
@@ -3132,22 +3143,22 @@ The coloured bars and boxes in the **PDF Preview** window (**Adjustments**, **Pa
 
 ### Import Settings says "Cannot find any settings to import from the selected file"
 
-**Why this happens:** The PDF was made without **Include Config Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version.
+**Why this happens:** The PDF was made without **Include Layout Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version.
 
-**What to do:** Use another source, for example a ZIP archive made with **Create Archive...**, or a saved configuration. In future, keep **Include Config Settings Within PDF** ticked.
+**What to do:** Use another source, for example a ZIP archive made with **Create Archive...**, or a saved layout. In future, keep **Include Layout Settings Within PDF** ticked.
 
 ### I imported only one group of settings, but everything changed
 
-**Why this happens:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked. Also, when the target is a **new** configuration name or an external folder, PTXprint always ticks **Everything**.
+**Why this happens:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked. Also, when the target is a **new** layout name or an external folder, PTXprint always ticks **Everything**.
 
 **What to do:**
 
-1. Choose an existing configuration as the target.
+1. Choose an existing layout as the target.
 2. Change to the **Regular** view, open **Import Settings...** again, and untick **Everything** before you tick the groups you want.
 
 ### Imported styles did not change
 
-**Why this happens:** PTXprint only updates styles that you have not changed in the target configuration. The fonts inside styles come with **Fonts+Script**, not with **Styles**.
+**Why this happens:** PTXprint only updates styles that you have not changed in the target layout. The fonts inside styles come with **Fonts+Script**, not with **Styles**.
 
 **What to do:** In the **Import Settings** dialog, tick **Override ALL Style Settings**. For style fonts, also tick **Fonts+Script**.
 
@@ -3221,8 +3232,8 @@ Extra pages at the end of the longer PDF always show as changed. This is correct
 | Greyed-out setting | What it needs |
 |---|---|
 | Almost all of **Layout**, **Fonts+Script** and **Styles** | Untick **Lock UI Layout Settings** (**Advanced** tab, Full view). |
-| **Save**, **Delete**, **Notes** | Unlock the configuration (lock button on the **Basic** tab). |
-| Lock button, **Copy configuration to other projects** | Choose a configuration other than **Default**. |
+| **Save**, **Delete**, **Notes** | Unlock the layout (lock button on the **Basic** tab). |
+| Lock button, **Copy layout to other projects** | Choose a layout other than **Default**. |
 | **Reset** (Basic tab) | Regular or Full view. |
 | **Two Column Layout** | Turn off the diglot. A diglot always uses columns. |
 | **Verse** (header references) | Tick **Chapter** first. |
@@ -3238,10 +3249,10 @@ Extra pages at the end of the longer PDF always show as changed. This is correct
 | **Locate...** (PDF Preview) | Tick **Layout Analysis**. |
 | Fine-tune buttons (Layout) | Nothing to fix: **Lines Per Page** is already blue. |
 | **Mirror** (picture) | Choose **OK to mirror** on the picture's **Checklist** sub-tab. |
-| **Generate** (Front Matter) | Unlock the configuration. |
+| **Generate** (Front Matter) | Unlock the layout. |
 | **Cover Wizard...** | Tick **Create Cover Page** (**Peripherals** tab). |
 | **Auto-calculate optimum widths of diglot columns** | A diglot with exactly two texts, and **Print** must be available. |
-| **Custom Script** (Import Settings) | Import from a ZIP archive or a saved configuration, not a PDF. |
+| **Custom Script** (Import Settings) | Import from a ZIP archive or a saved layout, not a PDF. |
 | **Include Transcelerator Questions** | The project needs Transcelerator data. |
 
 **What to do:** Hover the mouse over the greyed-out setting; the tooltip often explains it. See also the chapter about that tab.
@@ -3275,17 +3286,17 @@ If your problem is not in this chapter:
 The **Basic** tab is the first tab in PTXprint. You come here to:
 
 * choose the **project** (the Paratext project with the Scripture text),
-* choose, save, lock, copy or delete a **configuration** (a named set of settings),
-* choose **what to print** – one book, part of a book, several books, or a Bible module,
+* choose, make, lock, copy or delete a **layout** (a named set of settings),
+* choose **what to print** – one book, part of a book, several books, or a module,
 * check the **copyright and license** statement for the publication.
 
-Start here every time. Most other settings depend on the project and configuration that you choose here.
+Start here every time. Most other settings depend on the project and layout that you choose here.
 
 ## 6.2 Project
 
 Choose your Paratext project in the **Project** list. PTXprint shows the full name of the project next to the list.
 
-* When you change to another project, PTXprint first saves the current configuration. Then it opens the configuration that you last used with the new project (or **Default**).
+* When you change to another project, PTXprint first saves the current layout. Then it opens the layout that you last used with the new project (or **Default**).
 * The last item in the **Project** list is a blue **Import...** item. It opens the **Import Scripture...** dialog. Use it when you have a Scripture text bundle (a .zip file) but not a Paratext project, or to install the sample text (the Berean Standard Bible).
 
 ### Copyright & Licensing
@@ -3297,20 +3308,20 @@ Choose your Paratext project in the **Project** list. PTXprint shows the full na
 
 PTXprint puts these texts into the front matter (for example on the back of the title page) through the variables `\zcopyright` and `\zlicense`. Special codes work in both boxes: `(c)` becomes ©, `(r)` becomes ®, `(tm)` becomes ™, `~` is a non-breaking space, and `//` forces a new line.
 
-## 6.3 Layout Configuration
+## 6.3 Layout
 
-A **configuration** (or layout) is a named set of settings. One project can have many configurations, for example one for a draft and one for the final book. See the chapter about the main window for more about configurations and saving.
+A **layout** (called a configuration in older versions of PTXprint) is a named set of settings. One project can have many layouts, for example one for a draft and one for the final book. Do not confuse a layout with the **Layout** tab, which holds the page size, margins and columns of the current layout. See the chapter about the main window for more about layouts and saving.
 
-* **Name** – the list of saved configurations. Choose one to load its settings. Or type a new name here and click **Save** to make a new configuration. Use only the letters a–z and A–Z, numbers, brackets `( )`, underscores `_` and hyphens `-`. No spaces.
-* The **Save As** button (an icon next to the name) opens the **Save Current Configuration As...** dialog.
-* The **lock** button locks or unlocks the configuration with a password.
-* The **Copy configuration to other projects** button opens the **Copy Configuration To...** dialog. (Regular and Full views.) It is greyed out for the **Default** configuration, because **Default** is never copied to other projects.
-* **Delete** removes the selected configuration. For the **Default** configuration, this button is replaced by **Reset**.
-* **Import Settings...** opens the **Import Settings** dialog, to bring in settings from a PDF, a ZIP archive, or another configuration. See the chapter "Importing settings". (Basic, Regular and Full views.)
-* **Run Tutorial...** steps through a tutorial file on the current project and configuration. See "Run a tutorial" below. (Basic, Regular and Full views.)
-* **Notes** – an optional description of the configuration, for you and your team. (Basic, Regular and Full views.)
+* **Name** – the list of saved layouts. Choose one to load its settings. Or type a new name here and click **Save** to make a new layout. Use only the letters a–z and A–Z, numbers, brackets `( )`, underscores `_` and hyphens `-`. No spaces.
+* **New Layout...** opens the **New Layout** dialog. A new layout can be a copy of the current one, or start from a template.
+* The **lock** button locks or unlocks the layout with a password.
+* The **Copy layout to other projects** button opens the **Copy Layout To...** dialog. (Regular and Full views.) It is greyed out for the **Default** layout, because **Default** is never copied to other projects.
+* **Delete** removes the selected layout. For the **Default** layout, this button is replaced by **Reset**.
+* **Import Settings...** opens the **Import Settings** dialog, to bring in settings from a PDF, a ZIP archive, or another layout. See the chapter "Importing settings". (Basic, Regular and Full views.)
+* **Run Tutorial...** steps through a tutorial file on the current project and layout. See "Run a tutorial" below. (Basic, Regular and Full views.)
+* **Notes** – an optional description of the layout, for you and your team. (Basic, Regular and Full views.)
 
-When you choose another configuration in the **Name** list, PTXprint does **not** save the current one. Click **Save** first.
+When you choose another layout in the **Name** list, PTXprint does **not** save the current one. Click **Save** first.
 
 ## 6.4 What to Print
 
@@ -3318,7 +3329,7 @@ Choose one of three ways to say what goes into the PDF:
 
 * **Single Book** – choose one book in the list. To print only part of the book, type chapter numbers in **From Chapter** and **To**. When you choose a new book, PTXprint sets the chapters to the whole book.
 * **Portions or Multiple Books** – click **Select Multiple Books...** to choose books by clicking them, or type a list in the box. You can type book codes (`MAT MRK LUK JHN`), book ranges (`MAT-REV`) and references (`JHN 2:1-12`, `PSA 23; 100; 117`, `GEN 1:1-2:3`). Use the 3-letter USFM codes (for example `JHN`, not `John`). Press **Ctrl+B** to jump to this box.
-* **Bible Module** – print a Paratext module (a .sfm file that lists passages to include). Click **Choose...** to select the module file. Click **Edit...** to see it on the **View+Edit** tab. (Bible Module: Basic, Regular and Full views; **Edit...**: Regular and Full.)
+* **Module** – print a module file. It can be a Paratext module (a .sfm file that lists passages to include), or a Markdown file (.md, a plain-text document with simple formatting marks), which PTXprint will try to typeset as it is. Click **Choose...** to select the file. Click **Edit...** to see it on the **View+Edit** tab. (Module: Basic, Regular and Full views; **Edit...**: Regular and Full.)
 
 If you type in **From Chapter** or **To**, PTXprint changes to **Single Book**. If you type in the book list, PTXprint changes to **Portions or Multiple Books**.
 
@@ -3326,40 +3337,49 @@ The FRT (front matter) book is not in the book lists. Set up the front matter on
 
 ## 6.5 Dialogs on this tab
 
-### Save Current Configuration As...
+### New Layout
 
-Opens when you click the **Save As** button. Type a name in **Configuration Name** and click **OK**. PTXprint makes a new configuration with a copy of the current settings, saves it, and changes to it. **OK** stays greyed out until the name is valid. A message below the box says if the name has spaces or special characters, or if a configuration with that name already exists.
+Opens when you click **New Layout...**. It has three parts:
 
-If the name already exists, you can tick **Replace it if it already exists**. Then PTXprint deletes the old configuration and saves the current settings in its place. The **Default** configuration can never be replaced. The box is unticked each time the dialog opens, so you must choose to replace each time.
+* **Start from:** – what the new layout starts from. The first item, **A copy of the current layout**, copies the current settings. The other items are **templates**: ready-made layouts that come with PTXprint, for example **Mobile phone**, **Pew Bible, A5, two columns**, **Pew Bible, A5 booklet on A4** and **Draft, A4, double-spaced**. Click an item to see its description and a picture of a page.
+* **Layout Name:** – the name of the new layout. When you choose a template, PTXprint fills in a short name for it (for example `pewA5`) until you type your own. **OK** stays greyed out until the name is valid. A message below the box says if the name has spaces or special characters, or if a layout with that name already exists.
+* **Add Templates...** – adds templates from an add-on file (see the control notes).
 
-Tip: Click **Save** before **Save As...**, so that the new configuration starts from your latest settings.
+Click **OK**. While PTXprint makes the layout, the **New Layout...** button stays green and the status line says what it is doing. Then PTXprint saves the new layout and changes to it.
 
-### Lock/Unlock Configuration
+* **A copy of the current layout:** the new layout gets the current settings, including changes that are not saved yet.
+* **A template:** PTXprint fits the template to your project. It chooses a font that covers the text of the project (the font set in Paratext comes first), and sets the font size and line spacing from the project's own text, so that the page looks as the template intends in your script. A message then tells you which font, size and line spacing it chose, and why. Check them on the **Fonts+Script** and **Layout** tabs.
 
-Opens when you click the **lock** button. Locking protects a configuration so that nobody changes or deletes it by mistake.
+If the name already exists, you can tick **Replace it if it already exists**. Then PTXprint deletes the old layout and makes the new one in its place. The **Default** layout can never be replaced. The box is unticked each time the dialog opens, so you must choose to replace each time.
 
-* **To lock:** type a password (up to 16 characters) and click **OK**. PTXprint saves the configuration and then locks it. The lock icon changes, and dots appear in the box next to the name.
-* **To unlock:** click the lock button again, type the same password, and click **OK**. If the password is wrong, the configuration stays locked and the status line says "Incorrect password".
-* You must type a password to lock. If the box is empty, PTXprint does not lock the configuration and asks you for a password.
+Tip: Click **Save** before **New Layout...**, so that the current layout also keeps your latest settings.
+
+### Lock/Unlock Layout
+
+Opens when you click the **lock** button. Locking protects a layout so that nobody changes or deletes it by mistake.
+
+* **To lock:** type a password (up to 16 characters) and click **OK**. PTXprint saves the layout and then locks it. The lock icon changes, and dots appear in the box next to the name.
+* **To unlock:** click the lock button again, type the same password, and click **OK**. If the password is wrong, the layout stays locked and the status line says "Incorrect password".
+* You must type a password to lock. If the box is empty, PTXprint does not lock the layout and asks you for a password.
 * **Cancel** (or closing the dialog) never locks or unlocks anything.
-* While a configuration is locked, **Save**, **Delete** and **Notes** are greyed out, and PTXprint does not save changes (not even when you print). You can still try out settings and print, but the changes are not kept.
-* You cannot lock the **Default** configuration.
+* While a layout is locked, **Save**, **Delete** and **Notes** are greyed out, and PTXprint does not save changes (not even when you print). You can still try out settings and print, but the changes are not kept.
+* You cannot lock the **Default** layout.
 
-### Copy Configuration To...
+### Copy Layout To...
 
-Opens when you click the **Copy configuration to other projects** button. Use it when several projects need the same layout (for example, a series of New Testaments in related languages).
+Opens when you click the **Copy layout to other projects** button. Use it when several projects need the same layout (for example, a series of New Testaments in related languages).
 
-1. Click the projects that should receive a copy of the current configuration. The current project is shown in black and cannot be chosen. The **Recent** list at the bottom shows your selection, and remembers your last 10 selections.
-2. Choose what to do if a target project already has a configuration with the same name:
-   * **Do NOT Replace Existing Config** – skip those projects. Use this the first time you copy.
-   * **Merge Configurations From Both** – combine the two. Settings that were changed in the target project since the first copy are kept.
+1. Click the projects that should receive a copy of the current layout. The current project is shown in black and cannot be chosen. The **Recent** list at the bottom shows your selection, and remembers your last 10 selections.
+2. Choose what to do if a target project already has a layout with the same name:
+   * **Do NOT Replace Existing Layout** – skip those projects. Use this the first time you copy.
+   * **Merge Layouts From Both** – combine the two. Settings that were changed in the target project since the first copy are kept.
    * **Overwrite With Recent Changes** – settings that were changed in this (source) project replace the target settings.
 3. Leave **Keep each project's own language-specific variables** ticked (the normal choice), so that each target project keeps its own titles and language name. Untick it only if the target projects should get the same values as this project.
 4. Click **OK**.
 
-The **Default** configuration is never copied, and the button is greyed out while **Default** is selected. Use **Save As** to give the configuration a name first.
+The **Default** layout is never copied, and the button is greyed out while **Default** is selected. Use **New Layout...** to give the layout a name first.
 
-PTXprint copies the saved files of the configuration: the settings, the styles, the changes and TeX files, and the front matter. Adjust lists (paragraph adjustments) are not copied, because they belong to one text. Click **Save** before you copy, so that the copy has your latest settings.
+PTXprint copies the saved files of the layout: the settings, the styles, the changes and TeX files, and the front matter. Adjust lists (paragraph adjustments) are not copied, because they belong to one text. Click **Save** before you copy, so that the copy has your latest settings.
 
 ### Select Books To Export to PDF
 
@@ -3381,18 +3401,27 @@ PTXprint creates the new project in a folder called `_PTXprint` inside your Para
 
 PTXprint asks you to confirm before something that cannot be undone:
 
-* **"You are about to REMOVE the '...' configuration"** – appears when you click **Delete**. It names the configuration. Click **Yes** to delete it, or **No** to keep it. Its settings and working files are deleted. PDF files that you made from it are **not** deleted.
-* **"You are about to CREATE a diglot (or polyglot) configuration"** – appears when you turn on a diglot. PTXprint suggests that you first use **Save As...** to make a new configuration for the diglot.
+* **"You are about to REMOVE the '...' layout"** – appears when you click **Delete**. It names the layout. Click **Yes** to delete it, or **No** to keep it. Its settings and working files are deleted. PDF files that you made from it are **not** deleted.
+* **"You are about to CREATE a diglot (or polyglot) layout"** – appears when you turn on a diglot. PTXprint suggests that you first use **New Layout...** to make a new layout for the diglot.
 
 ## 6.6 Common tasks
 
-### Start a new publication from an existing configuration
+### Start a new publication from an existing layout
 
 1. In **Project**, choose the project.
-2. In **Name**, choose the configuration that is closest to what you want.
+2. In **Name**, choose the layout that is closest to what you want.
 3. Click **Save** (so that the latest settings are on disk).
-4. Click the **Save As** button. Type a new name (for example `NT_A5`) and click **OK**.
-5. Now change the settings. The old configuration stays as it was.
+4. Click **New Layout...**. Leave **A copy of the current layout** selected, type a new name (for example `NT_A5`) and click **OK**.
+5. Now change the settings. The old layout stays as it was.
+
+### Start a new publication from a template
+
+1. In **Project**, choose the project.
+2. Click **New Layout...**.
+3. In **Start from:**, click a template, for example **Pew Bible, A5, two columns**. Read the description and look at the picture.
+4. Keep the suggested name, or type your own, and click **OK**.
+5. Wait until the **New Layout...** button is no longer green. Read the message about the font, size and line spacing, and click **OK**.
+6. Print a book, and change any settings you want.
 
 ### Print one book, or part of a book
 
@@ -3406,19 +3435,19 @@ PTXprint asks you to confirm before something that cannot be undone:
 2. Or type in the book list, for example `MAT-ACT` or `PSA 23; 100; 117 LUK 15:11-32`.
 3. Click **Print (Make PDF)**.
 
-### Protect a finished configuration
+### Protect a finished layout
 
-1. Choose the configuration in **Name** (not **Default**).
+1. Choose the layout in **Name** (not **Default**).
 2. Click the **lock** button.
 3. Type a password and click **OK**. Remember the password.
 
 ### Use the same layout for another project
 
 1. Click **Save**.
-2. Click the **Copy configuration to other projects** button. (Regular or Full view. The configuration must not be **Default**.)
+2. Click the **Copy layout to other projects** button. (Regular or Full view. The layout must not be **Default**.)
 3. Click the target project(s).
-4. Choose **Do NOT Replace Existing Config**, leave **Keep each project's own language-specific variables** ticked, and click **OK**.
-5. In **Project**, choose the target project and check the copied configuration.
+4. Choose **Do NOT Replace Existing Layout**, leave **Keep each project's own language-specific variables** ticked, and click **OK**.
+5. In **Project**, choose the target project and check the copied layout.
 
 ### Set or correct the copyright statement
 
@@ -3432,17 +3461,17 @@ PTXprint asks you to confirm before something that cannot be undone:
 1. Open the **Project** list and choose **Import...** (the last item).
 2. Click **Install BSB**. PTXprint installs and opens the BSB project.
 
-### Delete a configuration that you do not need
+### Delete a layout that you do not need
 
 1. Choose it in **Name**.
-2. Click **Delete**. Check that the message names the right configuration, then click **Yes**.
-3. PTXprint changes to the **Default** configuration and deletes the settings and working files of the old one. The PDF files that you made from it stay in the output folder.
+2. Click **Delete**. Check that the message names the right layout, then click **Yes**.
+3. PTXprint changes to the **Default** layout and deletes the settings and working files of the old one. The PDF files that you made from it stay in the output folder.
 
 ### Run a tutorial
 
 A tutorial is a file with a list of steps (a .json file, or a recorded test in a .zip file). You may get one from a trainer.
 
-1. Choose the project and configuration to practise on. The tutorial makes its changes there, so use a practice configuration (for example make one with **Save As**).
+1. Choose the project and layout to practise on. The tutorial makes its changes there, so use a practice layout (for example make one with **New Layout...**).
 2. Click **Run Tutorial...** and choose the tutorial file.
 3. A small tutorial window opens. It shows the next step, and PTXprint highlights the control that the step uses.
 4. Click **Step** (or press **Space**) to do the next step, **Skip** (or **S**) to leave it out, or **Play** (or **P**) to do the steps one after another. **Run to end** does all the remaining steps.
@@ -3450,25 +3479,29 @@ A tutorial is a file with a list of steps (a .json file, or a recorded test in a
 
 ## 6.7 Common problems
 
-### My recent changes were lost when I chose another configuration
+### My recent changes were lost when I chose another layout
 
-**Cause:** Choosing another configuration in the **Name** list does not save the current one. **What to do:** Always click **Save** before you change configurations.
+**Cause:** Choosing another layout in the **Name** list does not save the current one. **What to do:** Always click **Save** before you change layouts.
 
 ### The lock button is greyed out
 
-**Cause:** The **Default** configuration cannot be locked. **What to do:** Use **Save As** to make a named configuration, then lock that one.
+**Cause:** The **Default** layout cannot be locked. **What to do:** Use **New Layout...** to make a named layout, then lock that one.
 
 ### I cannot save, and Delete and Notes are greyed out
 
-**Cause:** The configuration is locked. **What to do:** Click the lock button and enter the password, or use **Save As** to make a new, unlocked copy.
+**Cause:** The layout is locked. **What to do:** Click the lock button and enter the password, or use **New Layout...** to make a new, unlocked copy.
 
 ### There is a Reset button instead of Delete
 
-**Cause:** The **Default** configuration is selected. It cannot be deleted, so **Reset** is shown instead. Be careful: **Reset** asks no question. It at once sets all settings of the Default configuration back to the PTXprint defaults, and deletes the files in the Default configuration folder. Other configurations are not changed.
+**Cause:** The **Default** layout is selected. It cannot be deleted, so **Reset** is shown instead. Be careful: **Reset** asks no question. It at once sets all settings of the Default layout back to the PTXprint defaults, and deletes the files in the Default layout folder. Other layouts are not changed.
 
-### The OK button in "Save Current Configuration As..." is greyed out
+### The OK button in "New Layout" is greyed out
 
 **Cause:** The name is empty, has spaces or special characters, or is already used. **What to do:** Read the message below the box. Use only letters a–z and A–Z, numbers, `(`, `)`, `_` and `-`.
+
+### Nothing seems to happen after I click OK in "New Layout"
+
+**Cause:** Making a layout from a template takes some time, because PTXprint measures the project's text. **What to do:** Wait while the **New Layout...** button is green. A message appears when the layout is ready.
 
 ### PTXprint says "Unknown book code"
 
@@ -3482,13 +3515,13 @@ A tutorial is a file with a list of steps (a .json file, or a recorded test in a
 
 **Cause:** **Disable ALL Internet Use** is ticked on the **Advanced** tab. **What to do:** Untick it, or download the bundle another way and use **Locate...**.
 
-### Copyright & Licensing or Copy configuration are missing, or Reset is greyed out
+### Copyright & Licensing or Copy layout are missing, or Reset is greyed out
 
 **Cause:** They are only available in the **Regular** and **Full** views. **What to do:** Click **≡** › **View Level** › **Regular View**.
 
-### The Copy configuration to other projects button is greyed out
+### The Copy layout to other projects button is greyed out
 
-**Cause:** The **Default** configuration is selected. PTXprint never copies **Default** to other projects. **What to do:** Use **Save As** to save the settings under another name, then copy that configuration.
+**Cause:** The **Default** layout is selected. PTXprint never copies **Default** to other projects. **What to do:** Use **New Layout...** to save the settings under another name, then copy that layout.
 
 ## 6.8 Settings reference
 
@@ -3561,25 +3594,42 @@ Also: Visit the Open.Bible site to download a Scripture bundle
 
 Opens the Open.Bible website in your browser. Its bundles are openly licensed.
 
-### Save Current Configuration As... (dialog)
+### New Layout (dialog)
+
+#### Add Templates...
+
+Button · Mini+ · `btn_addTemplates`
+
+> Add the templates in an add-on ZIP file to the list.
+
+Adds templates from an add-on: a .zip file of templates that your organization or a trainer gives you. PTXprint installs them for you on this computer, adds them to the **Start from:** list and selects the first new one. A template with the same name as one you already have replaces it. If the file holds no templates, PTXprint says so and installs nothing.
 
 #### OK
 
-Button · Basic+ · `btn_cfg_ok`
+Button · Mini+ · `btn_cfg_ok`
 
-Creates the new configuration, saves it, and changes to it. Greyed out until the name is valid.
+Creates the new layout, saves it, and changes to it. Greyed out until the name is valid.
 
 #### Cancel
 
-Button · Basic+ · `btn_cfg_cancel`
+Button · Mini+ · `btn_cfg_cancel`
 
-Closes the dialog. No new configuration is made.
+Closes the dialog. No new layout is made.
 
-#### Configuration Name – Enter a name for the configuration to be saved
+#### Choose what the new layout starts from:
 
-Text box · Basic+ · `t_configName`
+Table · Mini+ · `tv_cfgTemplates`
 
-> Enter a name for the configuration to be saved.
+> Choose what the new layout starts from:  
+> a copy of the current one, or a template that is fitted to this project's text.
+
+**A copy of the current layout** is selected when the dialog opens. A template gives a new layout a ready-made page design (paper size, columns, margins, headers and notes). PTXprint then fits the font, font size and line spacing to this project's text. The description and picture beside the list change as you click.
+
+#### Layout Name – Enter a name for the layout to be saved
+
+Text box · Mini+ · `t_configName`
+
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens. Spaces are not permitted.
 
@@ -3587,11 +3637,11 @@ Use a short, clear name such as `NT_A5` or `Draft_2col`. Letters with accents ar
 
 #### Replace it if it already exists
 
-Checkbox, off · Basic+ · `c_overwriteConfig`
+Checkbox, off · Mini+ · `c_overwriteConfig`
 
-> If a configuration with this name already exists, delete it and save the current settings in its place. (Useful for tests and tutorials that make a fresh copy each time they run.)
+> If a layout with this name already exists, delete it and save the current settings in its place. (Useful for tests and tutorials that make a fresh copy each time they run.)
 
-Leave it unticked in normal use; then PTXprint does not accept a name that already exists. When ticked, the old configuration is deleted when you click **OK**, and this cannot be undone. If you type the name of the configuration that you are in, PTXprint makes it again from the configuration it was first copied from (if PTXprint knows it), or else just saves it.
+Leave it unticked in normal use; then PTXprint does not accept a name that already exists. When ticked, the old layout is deleted when you click **OK**, and this cannot be undone. If you type the name of the layout that you are in, PTXprint makes it again: from the template if one is chosen, or else from the layout it was first copied from (if PTXprint knows it), or else it just saves it.
 
 ### Select Books To Export to PDF (dialog)
 
@@ -3669,13 +3719,13 @@ Label · Mini+
 
 > The FRT book in Paratext contains front matter for a publication. Visit the Peripherals page to set up front matter for this publication.
 
-### Copy Configuration To... (dialog)
+### Copy Layout To... (dialog)
 
 #### OK
 
 Button · Regular+ · `btn_mps_ok`
 
-Copies the current configuration to all selected projects, using the option you chose. The copy uses the saved files, so click **Save** in the main window before you open this dialog.
+Copies the current layout to all selected projects, using the option you chose. The copy uses the saved files, so click **Save** in the main window before you open this dialog.
 
 #### Cancel
 
@@ -3691,53 +3741,53 @@ Drop-down · Regular+ · `ecb_mpsTargets`
 
 You can also type project names here, separated by spaces. PTXprint remembers your last 10 selections, which helps when you copy to the same group of projects again and again.
 
-#### Do NOT Replace Existing Config
+#### Do NOT Replace Existing Layout
 
 Radio · Regular+ · `r_copyConfig_noReplace`  
-Also: Copy Config: Do NOT Replace Existing Config
+Also: Copy Layout: Do NOT Replace Existing Layout
 
-> Selecting this option will prevent any changes overwriting an existing configuration of the same name in the target project(s).
+> Selecting this option will prevent any changes overwriting an existing layout of the same name in the target project(s).
 >
-> This option is usually used when copying a configuration to other projects for the first time.
+> This option is usually used when copying a layout to other projects for the first time.
 
-Projects that already have a configuration with this name are left unchanged. The safest choice.
+Projects that already have a layout with this name are left unchanged. The safest choice.
 
-#### Merge Configurations From Both
+#### Merge Layouts From Both
 
 Radio · Regular+ · `r_copyConfig_merge`  
-Also: Copy Config: MERGE Configurations From Both
+Also: Copy Layout: MERGE Layouts From Both
 
-> Selecting this option will MERGE the settings from the source configuration with the identically named configuration in the target project. Any changes that were made to the target project's configuration since it was first shared will be kept (i.e. modified target settings are retained if there is a clash of settings).
+> Selecting this option will MERGE the settings from the source layout with the identically named layout in the target project. Any changes that were made to the target project's layout since it was first shared will be kept (i.e. modified target settings are retained if there is a clash of settings).
 
 Settings not changed in the target are updated from this project.
 
 #### Overwrite With Recent Changes
 
 Radio · Regular+ · `r_copyConfig_overwrite`  
-Also: Copy Config: OVERWRITE With Recent Changes
+Also: Copy Layout: OVERWRITE With Recent Changes
 
-> Selecting this option will REPLACE (or overwrite) any settings in the identically named configuration in the target project IF those settings were changed in the source project since the configuration was first shared. (i.e. if both source and target projects modified a setting, then the source project's setting will "win").
+> Selecting this option will REPLACE (or overwrite) any settings in the identically named layout in the target project IF those settings were changed in the source project since the layout was first shared. (i.e. if both source and target projects modified a setting, then the source project's setting will "win").
 
 Use it when this project is the "master" layout for a group of projects.
 
 #### Keep each project's own language-specific variables
 
 Checkbox, on · Regular+ · `c_copyConfig_skipVars`  
-Also: Copy Config: Keep target project's own variables
+Also: Copy Layout: Keep target project's own variables
 
-> When checked, the variable values (such as the main title, subtitle and language name, and the Strong's index titles) are NOT copied, so each target project keeps its own. A configuration that is new to a target project starts without them, rather than with the source project's values.
+> When checked, the variable values (such as the main title, subtitle and language name, and the Strong's index titles) are NOT copied, so each target project keeps its own. A layout that is new to a target project starts without them, rather than with the source project's values.
 >
 > Uncheck this to copy these values as well.
 
-The variables are listed on the **Peripherals** tab. After the copy, fill them in on each target project that did not have this configuration before.
+The variables are listed on the **Peripherals** tab. After the copy, fill them in on each target project that did not have this layout before.
 
-### Lock/Unlock Configuration (dialog)
+### Lock/Unlock Layout (dialog)
 
 #### OK
 
 Button · Regular+ · `btn_pw_ok`
 
-Locks the configuration with the password you typed, or unlocks it if the password matches. If the configuration is not locked and the box is empty, nothing is locked and PTXprint asks for a password. If the password is wrong, the configuration stays locked and the status line says so.
+Locks the layout with the password you typed, or unlocks it if the password matches. If the layout is not locked and the box is empty, nothing is locked and PTXprint asks for a password. If the password is wrong, the layout stays locked and the status line says so.
 
 #### Cancel
 
@@ -3745,21 +3795,21 @@ Button · Regular+ · `btn_pw_cancel`
 
 Closes the dialog. Nothing is locked or unlocked, and the password box is cleared.
 
-#### Enter Password – Enter password for config
+#### Enter Password – Enter password for layout
 
 Text box · Mini+ · `t_password`
 
-> Enter a password of up to 16 characters to lock/unlock this saved configuration.
+> Enter a password of up to 16 characters to lock/unlock this saved layout.
 
-PTXprint stores only a coded form of the password. If you forget it, you cannot unlock the configuration in PTXprint, so keep it somewhere safe.
+PTXprint stores only a coded form of the password. If you forget it, you cannot unlock the layout in PTXprint, so keep it somewhere safe.
 
 ### Basic
 
-#### Layout Configuration
+#### Layout
 
 Label · Mini+
 
-> A Layout (or Config) is a collection of settings that can be saved. By naming and saving a layout you can recall those settings later.
+> A layout (formerly called a configuration) is a collection of settings that can be saved. By naming and saving a layout you can recall those settings later.
 
 #### Project
 
@@ -3768,7 +3818,7 @@ Label · Mini+
 Drop-down · Mini+ · `fcb_project`  
 Choices: Unknown
 
-When you change the project, PTXprint saves the current configuration first and opens the last configuration you used with the new project. The last item, **Import...** (in blue), opens the **Import Scripture...** dialog.
+When you change the project, PTXprint saves the current layout first and opens the last layout you used with the new project. The last item, **Import...** (in blue), opens the **Import Scripture...** dialog.
 
 ##### Copyright & Licensing
 
@@ -3839,113 +3889,113 @@ Button · Regular+ · `btn_resetCopyright`
 
 If Paratext has no copyright statement, PTXprint shows a message in the status line.
 
-#### Layout Configuration
+#### Layout
 
-##### Notes – (Optional) Notes about configuration
+##### Notes – (Optional) Notes about layout
 
 Text box · Basic+ · `t_configNotes` · cfg `config/notes`
 
-> Optional: Provide a description about the saved/shared configuration named above.
+> Optional: Provide a description about the saved/shared layout named above.
 
-For example "A5 NT for village distribution, 2 columns". Saved with the configuration, so other team members see it after Send/Receive. Greyed out when the configuration is locked.
+For example "A5 NT for village distribution, 2 columns". Saved with the layout, so other team members see it after Send/Receive. Greyed out when the layout is locked.
 
 ##### Name
 
 Text box · Basic+ · `t_invisiblePassword` · cfg `config/pwd`
 
-> Dots indicate that a password has been set for this configuration.
+> Dots indicate that a password has been set for this layout.
 
-Empty when the configuration is not locked. You cannot type here; use the lock button.
+Empty when the layout is not locked. You cannot type here; use the lock button.
 
-##### Name – Lock configuration
+##### Name – Lock layout
 
 Button · Mini+ · `btn_lockunlock`
 
-> When Config is UNLOCKED:  
-> Click to set a password to prevent anyone from accidentally changing the saved settings or deleting the configuration.
+> When the layout is UNLOCKED:  
+> Click to set a password to prevent anyone from accidentally changing the saved settings or deleting the layout.
 >
-> When Config is LOCKED:  
-> Click to enter the password to unlock this configuration and allow changes to be saved or the configuration to be deleted.
+> When the layout is LOCKED:  
+> Click to enter the password to unlock this layout and allow changes to be saved or the layout to be deleted.
 >
-> Note that the Default config cannot be locked.
+> Note that the Default layout cannot be locked.
 
-Opens the **Lock/Unlock Configuration** dialog. The icon shows whether the configuration is locked.
+Opens the **Lock/Unlock Layout** dialog. The icon shows whether the layout is locked.
 
-##### Name – Copy configuration to other projects
+##### Name – Copy layout to other projects
 
 Button · Regular+ · `btn_copyToTargetProj`
 
-> A saved configuration can be copied to other Paratext projects in order to avoid having to manually re-create all the same settings for a similar project.
+> A saved layout can be copied to other Paratext projects in order to avoid having to manually re-create all the same settings for a similar project.
 >
 > Save first: the saved files are copied. Adjust lists are not copied.
 
-Opens the **Copy Configuration To...** dialog. Greyed out when **Default** is selected (hold the mouse over the button to see why).
+Opens the **Copy Layout To...** dialog. Greyed out when **Default** is selected (hold the mouse over the button to see why).
 
 ##### Name
 
 Drop-down · Mini+ · `ecb_savedConfig`  
 Choices: Default
 
-> Select a previously-saved layout configuration to retrieve those settings.
+> Select a previously-saved layout to retrieve those settings.
 >
-> Note: changes to the current configuration are not saved automatically when you switch. Save first to keep them.
+> Note: changes to the current layout are not saved automatically when you switch. Save first to keep them.
 >
-> When the Paratext project is shared through Send/Recv, all saved layout configurations will also be made available to other PTXprint users of the same Paratext project.
+> When the Paratext project is shared through Send/Recv, all saved layouts will also be made available to other PTXprint users of the same Paratext project.
 >
-> Alternatively, select a previously-saved layout configuration to retrieve settings.
+> Alternatively, select a previously-saved layout to retrieve settings.
 
-Choose a configuration to load its settings. Click **Save** first.
+Choose a layout to load its settings. Click **Save** first.
 
-##### Enter a name for the layout configuration to be saved.
+##### Enter a name for the layout to be saved.
 
 Text box · Mini+ · `t_savedConfig`
 
-> Enter a name for the layout configuration to be saved.
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens.
 >
 > Longer descriptions may be typed into the Notes field below.
 
-The text part of the configuration **Name** box. Type a new name and click **Save** to create a new configuration from the current settings. Characters that are not allowed (such as spaces) are removed.
+The text part of the layout **Name** box. Type a new name and click **Save** to create a new layout from the current settings. Characters that are not allowed (such as spaces) are removed.
 
-##### gtk-save-as
+##### New Layout...
 
 Button · Mini+ · `b_saveAsNewConfig`
 
-> Save the current settings as a new Configuration.
+> Make a new layout, as a copy of the current one or from a template.
 >
-> When the Paratext project is shared through Send/Recv, all saved configurations will be also made available to other PTXprint users of the same Paratext project.
+> When the Paratext project is shared through Send/Recv, all saved layouts will also be made available to other PTXprint users of the same Paratext project.
 
-Opens the **Save Current Configuration As...** dialog. The new configuration starts with the current settings, including unsaved changes. Use it to start a new publication from an existing one, or to make an unlocked copy of a locked configuration.
+Opens the **New Layout** dialog. A copy of the current layout includes unsaved changes. Use it to start a new publication from an existing one or from a template, or to make an unlocked copy of a locked layout. The button stays green while the new layout is being made.
 
 ##### Delete
 
 Button · Basic+ · `btn_deleteConfig`  
-Also: Delete configuration
+Also: Delete layout
 
-> Delete this Saved Configuration
+> Delete this Saved Layout
 >
 > This also deletes the corresponding subfolder of temporary files in the local\ptxprint folder but does not delete the previously created PDF files which will remain in that folder.
 
-Deletes the selected configuration after you click **Yes** in the **Please Confirm...** dialog. The dialog names the configuration, so check the name. PTXprint first changes to the **Default** configuration, then deletes the settings and working files of the old one. Other configurations are not touched. This cannot be undone. If some files cannot be deleted (for example because they are open in another program), the status line lists them. For the **Default** configuration you see **Reset** instead. Greyed out when the configuration is locked, and in the **Mini** view.
+Deletes the selected layout after you click **Yes** in the **Please Confirm...** dialog. The dialog names the layout, so check the name. PTXprint first changes to the **Default** layout, then deletes the settings and working files of the old one. Other layouts are not touched. This cannot be undone. If some files cannot be deleted (for example because they are open in another program), the status line lists them. For the **Default** layout you see **Reset** instead. Greyed out when the layout is locked, and in the **Mini** view.
 
 ##### Reset
 
 Button · Regular+ · `btn_resetDefaults`
 
-> Reset the Default configuration to PTXprint's default settings.
+> Reset the Default layout to PTXprint's default settings.
 >
-> Warning: this also deletes the files kept in the Default configuration folder (such as styles, picture list, adjust lists and front matter). There is no confirmation.
+> Warning: this also deletes the files kept in the Default layout folder (such as styles, picture list, adjust lists and front matter). There is no confirmation.
 
-Only shown when the **Default** configuration is selected. PDF files are kept. The status line confirms when the reset is done. Use it only when you really want to start again. Greyed out in the **Mini** and **Basic** views.
+Only shown when the **Default** layout is selected. PDF files are kept. The status line confirms when the reset is done. Use it only when you really want to start again. Greyed out in the **Mini** and **Basic** views.
 
-##### Name – Import settings from PDFs, ZIP files or other Configurations
+##### Name – Import settings from PDFs, ZIP files or other Layouts
 
 Button · Basic+ · `btn_importSettings`
 
-> Open the Import Settings dialog to select options for importing settings from other PDFs, ZIP archives, or different project configurations.
+> Open the Import Settings dialog to select options for importing settings from other PDFs, ZIP archives, or different project layouts.
 >
-> By default, imported settings are applied to the current project and configuration. However, you can also choose to import them into other projects or export them to an external folder.
+> By default, imported settings are applied to the current project and layout. However, you can also choose to import them into other projects or export them to an external folder.
 
 In the dialog you also choose which groups of settings to bring in. See the chapter "Importing settings".
 
@@ -3953,9 +4003,9 @@ In the dialog you also choose which groups of settings to bring in. See the chap
 
 Button · Basic+ · `btn_runTutorial`
 
-> Step through a tutorial on the current project and configuration: a list of actions saved as .json from the test replay window, or the actions in a recorded test (.zip).
+> Step through a tutorial on the current project and layout: a list of actions saved as .json from the test replay window, or the actions in a recorded test (.zip).
 
-Opens a file chooser for the tutorial file, then a small tutorial window. The steps really change the settings, so use a practice configuration. See "Run a tutorial" in this chapter.
+Opens a file chooser for the tutorial file, then a small tutorial window. The steps really change the settings, so use a practice layout. See "Run a tutorial" in this chapter.
 
 #### What to Print
 
@@ -3975,14 +4025,14 @@ Also: Multiple book selector
 
 Opens the **Select Books To Export to PDF** dialog. Shortcut: **Alt+O**.
 
-##### Bible Module
+##### Module
 
 Radio · Basic+ · `r_book_module` · cfg `project/bookscope=module`  
-Also: Bible module selector
+Also: Module selector
 
-> Print a Paratext Bible module (a .sfm file that lists the passages to include).
+> Print a module: either a Paratext module (a .sfm file that lists the passages to include), or a Markdown (.md) file, which PTXprint will attempt to typeset as it is.
 
-The module file is usually in the project's `Modules` folder. Choose it with **Choose...**.
+A Paratext module file is usually in the project's `Modules` folder. Choose the file with **Choose...**.
 
 ##### Portions or Multiple Books
 
@@ -4065,7 +4115,7 @@ PTXprint corrects numbers that are too high or lower than **From Chapter**. Typi
 Button · Basic+ · `btn_chooseBibleModule` · cfg `project/modulefile`  
 Also: Bible module chooser button
 
-Opens a file chooser (in the project's `Modules` folder) to select the module .sfm file. The file name is then shown next to the button and **Bible Module** is selected. If you cancel, PTXprint changes back to **Single Book**. Shortcut: **Alt+O**.
+Opens a file chooser (in the project's `Modules` folder) to select the module file. Choose **Modules** in the file type list for .sfm modules, or **Markdown** for .md files. The file name is then shown next to the button and **Module** is selected. If you cancel, PTXprint changes back to **Single Book**. Shortcut: **Alt+O**.
 
 ##### Edit...
 
@@ -4099,7 +4149,7 @@ This area holds **Page Size**, **Base Font Size (pt)**, **Base Line Spacing (pt)
 
 ### Page size
 
-Choose a size from the **Page Size** list, or type your own: width, comma, height, for example `148mm, 210mm`. You can use `mm`, `cm` or `in`. A typed size is saved when you save the configuration (or click **Print**). After that, it is in the list for all your projects. To remove a saved size, select it, right-click in the box and choose **Remove**. Ask your printer for the exact trim size (the size of the finished, cut page) before you start. Changing the page size later moves every line.
+Choose a size from the **Page Size** list, or type your own: width, comma, height, for example `148mm, 210mm`. You can use `mm`, `cm` or `in`. A typed size is saved when you click **Save** (or **Print**). After that, it is in the list for all your projects. To remove a saved size, select it, right-click in the box and choose **Remove**. Ask your printer for the exact trim size (the size of the finished, cut page) before you start. Changing the page size later moves every line.
 
 ### Font size and line spacing (and how they work together)
 
@@ -4497,7 +4547,7 @@ Choices: 210mm, 297mm (A4) | 148mm, 210mm (A5) | 105mm, 148mm (A6) | 176mm, 250m
 > Type required page width and height,  
 >      for example:    148mm, 208mm or select from the list of preset values. A size you type is saved for use in all projects. To remove one, right-click it and choose Remove.
 
-The finished (trimmed) page size. You can use mm, cm or in. A typed size is saved when you save the configuration. Set this before detailed page work, because every page re-flows when it changes.
+The finished (trimmed) page size. You can use mm, cm or in. A typed size is saved when you click **Save**. Set this before detailed page work, because every page re-flows when it changes.
 
 ##### Base Font Size (pt) – Base font size
 
@@ -6489,7 +6539,7 @@ Transcelerator is a Paratext plugin from SIL for making comprehension-checking q
 
 ### Filter Categories
 
-In a study Bible, notes and sidebars can have a category, for example `\cat History\cat*`. **Filter Categories** (only in the **Full** view) shows a list of the categories in the project, with a tick box for extended notes and for sidebars. In this version, PTXprint does not save this list with the configuration, and it does not use it when it makes the PDF.
+In a study Bible, notes and sidebars can have a category, for example `\cat History\cat*`. **Filter Categories** (only in the **Full** view) shows a list of the categories in the project, with a tick box for extended notes and for sidebars. In this version, PTXprint does not save this list with the layout, and it does not use it when it makes the PDF.
 
 ## 10.5 Generate Strong's Index dialog
 
@@ -6821,7 +6871,7 @@ Checkbox, off · Regular+ · `c_strongsNotes` · cfg `strongsndx/notes`
 
 > This is the Description field from the project's Biblical Terms renderings.
 
-Adds this description text to each index entry. It is saved with the configuration, like the other settings in this dialog.
+Adds this description text to each index entry. It is saved with the layout, like the other settings in this dialog.
 
 #### If No Local Rendering Found:
 
@@ -8000,7 +8050,7 @@ This area is only shown in the **Regular** and **Full** views.
 
 * **Starting Page Number (for Scripture Books)** – the page number of the first page of the first
   Scripture book.
-* **Print Page Number at Bottom of Intro Page(s)** and **Print Name of Saved Config on Intro Page(s)**
+* **Print Page Number at Bottom of Intro Page(s)** and **Print Name of Saved Layout on Intro Page(s)**
   choose what goes in the footer of the first page of each book. Only one can be ticked; ticking one
   unticks the other.
 
@@ -8015,7 +8065,7 @@ the date. Its list has fewer items than the header lists: **-empty-**, **Page Nu
 The footer of the first page of each book follows the **Other** area:
 
 * **Print Page Number at Bottom of Intro Page(s)** ticked: the page number.
-* else, **Print Name of Saved Config on Intro Page(s)** ticked: the configuration name.
+* else, **Print Name of Saved Layout on Intro Page(s)** ticked: the layout name.
 * else: the same as **Center Footer**.
 
 In a diglot or polyglot, the letter drop-down in front of **Center Footer** chooses which text's
@@ -8058,10 +8108,10 @@ Footer** and **Place Footer Text Above the Bottom Margin**).
 2. Set **Space between Rule and Top of Text (pt)** (a pt, or point, is about 0.35 mm).
 3. The rule is not drawn on the first page of each book.
 
-### How do I show the name of my configuration on the printout?
+### How do I show the name of my layout on the printout?
 
 1. Switch to the **Regular** or **Full** view.
-2. On the **Header+Footer** tab, in **Other**, tick **Print Name of Saved Config on Intro Page(s)**.
+2. On the **Header+Footer** tab, in **Other**, tick **Print Name of Saved Layout on Intro Page(s)**.
 3. The name is printed at the bottom of the first page of each book, instead of the page number.
 
 ### How do I set the headers for a diglot or polyglot?
@@ -8109,7 +8159,7 @@ Pages where that text has no verses also show no reference for it.
 Cause: the text it used was removed from the **Diglot** tab, or its code was changed. Choose the
 letter again.
 
-**"Print Name of Saved Config" unticked itself.**
+**"Print Name of Saved Layout" unticked itself.**
 Cause: you ticked **Print Page Number at Bottom of Intro Page(s)**. Only one of the two can be used.
 
 **My own header text prints wrongly, or the PDF fails.**
@@ -8137,7 +8187,7 @@ Choices: L | R
 Only shown for a diglot or polyglot. **L** is the primary text and **R** the secondary text; a
 polyglot adds the letters **A** to **G** set up on the **Diglot** tab. References in this place use
 that text's book names, and its header font is used. Open the list to see the project behind each
-letter. Configurations saved with the older **Pri** / **Sec** buttons open as **L** / **R**.
+letter. Layouts saved with the older **Pri** / **Sec** buttons open as **L** / **R**.
 
 ##### Inner (Left) – Inner (left) page header settings
 
@@ -8321,17 +8371,17 @@ Also: Print page number at each book's Intro page footer
 
 > Print the page number at the bottom of the first page of each book (the title page, where the header is not shown).
 >
-> This cannot be used together with 'Print Name of Saved Config on Intro Page(s)'.
+> This cannot be used together with 'Print Name of Saved Layout on Intro Page(s)'.
 
 That page has no header, so without this it has no page number at all. Ticking this unticks
-**Print Name of Saved Config on Intro Page(s)**.
+**Print Name of Saved Layout on Intro Page(s)**.
 
-##### Print Name of Saved Config on Intro Page(s)
+##### Print Name of Saved Layout on Intro Page(s)
 
 Checkbox, off · Regular+ · `c_printConfigName` · cfg `footer/ifprintconfigname`  
-Also: Print the name of the config on Intro pages' footer
+Also: Print the name of the layout on Intro pages' footer
 
-> It may be helpful to print the Name of the Saved Configuration on the first page (of every book) as a reminder for later - as to which settings were used to produce the PDF.
+> It may be helpful to print the Name of the Saved Layout on the first page (of every book) as a reminder for later - as to which settings were used to produce the PDF.
 >
 > This cannot be used together with 'Print Page Number at Bottom of Intro Page(s)'.
 
@@ -8383,12 +8433,12 @@ Use the **Pictures** tab when your publication has pictures (illustrations) or m
 * look for new pictures in a catalogue of Bible illustrations,
 * keep track of copyright, permissions and the checking of each picture.
 
-**The PicList.** PTXprint keeps a list of all the pictures for each saved configuration. This list is called the **PicList** (picture list). Each line of the PicList says which picture file to use, where in the text it belongs (the *anchor*), its caption, its size and its position on the page.
+**The PicList.** PTXprint keeps a list of all the pictures for each saved layout. This list is called the **PicList** (picture list). Each line of the PicList says which picture file to use, where in the text it belongs (the *anchor*), its caption, its size and its position on the page.
 
 When you generate the PicList, PTXprint copies the `\fig ... \fig*` entries from your Paratext books into the PicList. After that, PTXprint uses only the PicList. It ignores the `\fig` entries in the text when it typesets. This means:
 
 * You can place, resize, add and remove pictures in PTXprint **without changing the Paratext text**.
-* Each configuration can have different pictures. For example, a full Bible can have a few pictures, and a children's portion can have many.
+* Each layout can have different pictures. For example, a full Bible can have a few pictures, and a children's portion can have many.
 * Changes you make here are **not** copied back into Paratext. If a caption or picture changes in Paratext, use **Refresh List** or **Generate...** to bring the change into PTXprint.
 
 **View levels.** The Pictures tab is shown from the **Basic** view. In the **Basic** view you only see a few settings on the **Global Options** sub-tab. The picture table, the **Details** and **Checklist** sub-tabs and most buttons are only shown in the **Regular** and **Full** views.
@@ -8456,7 +8506,7 @@ This sub-tab has the settings for all the pictures in the publication.
 
 The PicList only stores the file **name**, not the folder. If several files have the same name (for example `hk00123.jpg` and `hk00123.tif`), **Image Types** decides which one is used. If you leave **Image Types** empty, PTXprint uses JPG first for low resolution and TIF first for high resolution. TIF and PNG pictures are converted to JPG while the PDF is made.
 
-**Permissions.** **Request Access...** (only with **High Resolution**) and **Get Permission...** open online forms that PTXprint fills in with the list of pictures used in this configuration.
+**Permissions.** **Request Access...** (only with **High Resolution**) and **Get Permission...** open online forms that PTXprint fills in with the list of pictures used in this layout.
 
 ## 12.4 Details
 
@@ -8520,8 +8570,8 @@ Some artists require a small credit printed **on** each picture. Click **© ...*
 
 This sub-tab helps the team think about whether each picture is right for the readers. It is only shown in the **Regular** and **Full** views. The answers are stored with the picture's file, not with the anchor. So if the same picture is used twice, both uses share the answers. PTXprint saves the answers, the approval and the notes, and loads them again the next time you open the project.
 
-* **Across Various Publications** – questions about the picture itself: is it clear, is it acceptable in the culture, and may it be mirrored? These answers are shared by all configurations of the project.
-* **In This Publication** – questions about this use: why is it here, is it clear in this context, does it carry a wrong meaning, and does its style suit this publication? These answers belong to the current configuration.
+* **Across Various Publications** – questions about the picture itself: is it clear, is it acceptable in the culture, and may it be mirrored? These answers are shared by all layouts of the project.
+* **In This Publication** – questions about this use: why is it here, is it clear in this context, does it carry a wrong meaning, and does its style suit this publication? These answers belong to the current layout.
 * **Consultant Approval** – tick **Approved to be used in**, choose **any publication** or **this publication**, and type the initials and date.
 * **Notes About This Picture** – a place to write comments, or to discuss the picture with the consultant.
 
@@ -8569,7 +8619,7 @@ Open this dialog with the **© ...** button on the **Details** sub-tab. It sets 
 * **Apply to ALL images in this series** – use the same text for all pictures of the same series (the same two letters at the start of the file name).
 * **Overwrite any existing settings** – also replace the credit on pictures that already have one.
 
-The credit is stored with the picture file, so it applies in all configurations of the project. The font, size and colour come from the `x-credit` style; click the **\x-credit** link to change it on the **Styles** tab.
+The credit is stored with the picture file, so it applies in all layouts of the project. The font, size and colour come from the `x-credit` style; click the **\x-credit** link to change it on the **Styles** tab.
 
 ## 12.10 Add Map dialog
 
@@ -8781,9 +8831,9 @@ The same online form as **Request Access...** on **Global Options**.
 #### Add Images to PicList
 
 Button · Regular+ · `btn_imagePicker_ok`  
-Also: Add Images to Current Configuration's PicList
+Also: Add Images to Current Layout's PicList
 
-> Add the selected images to the current Configuration where an appropriate caption should be added and other image properties selected.
+> Add the selected images to the current Layout where an appropriate caption should be added and other image properties selected.
 
 Each picture is anchored at its Bible reference, with **Column Width** and top-left position. Then type a caption for each one on the **Details** sub-tab.
 
@@ -8812,11 +8862,11 @@ Choices: Default
 
 PTXprint remembers your last choice. To get more image sets, click **Download Image Set...**.
 
-#### Enter a name for the configuration to be saved.
+#### Enter a name for the layout to be saved.
 
 Text box · Regular+
 
-> Enter a name for the configuration to be saved.
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens.
 >
@@ -9113,7 +9163,7 @@ At the time of writing, PTXprint does not use this setting when it adds the map.
 Table · Regular+ · `tv_picListEdit`  
 Shown when: “Include Pictures (illustrations)”
 
-One row for each picture in this configuration. Double-click a row to open **Details**; right-click it for more actions. Red text means the picture is too tall for the page; a grey row means the file cannot be found.
+One row for each picture in this layout. Double-click a row to open **Details**; right-click it for more actions. Red text means the picture is too tall for the page; a grey row means the file cannot be found.
 
 #### Del
 
@@ -9270,7 +9320,7 @@ Shown when: “Include Pictures (illustrations)”
 >
 > Note that it is important to provide proper copyright attribution for the illustrations used in a publication, and this can be done very easily using the \zimagecopyrights magic code within the Colophon (see the Peripherals tab for details).
 
-When ticked, PTXprint loads the PicList for this configuration and prints the pictures. When not ticked, the **Details** and **Checklist** sub-tabs are hidden. Turning it on can make printing slower.
+When ticked, PTXprint loads the PicList for this layout and prints the pictures. When not ticked, the **Details** and **Checklist** sub-tabs are hidden. Turning it on can make printing slower.
 
 ##### Include Pictures (illustrations)
 
@@ -9751,7 +9801,7 @@ Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures
 Radio · Regular+ · `r_picclear_yes`  
 Also: Picture checklist: What is happening is clear · Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ###### No
 
@@ -9760,7 +9810,7 @@ Also: Picture checklist: What is happening is NOT clear · Needs: “Include Pic
 
 > Is there anything confusing or misleading in this image that the reader might misunderstand if they look at this picture apart from the text? Yes and no are both appropriate answers as some images may need to be seen alongside text in order to be understood.
 
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ###### Unknown
 
@@ -9774,7 +9824,7 @@ The starting value. Pictures with this answer appear in the "Unknown / Unchecked
 Label · Regular+  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-> Now consider whether there are any issues with using this picture in this particular publication (config-specific).
+> Now consider whether there are any issues with using this picture in this particular publication (layout-specific).
 
 ###### Is this image acceptable in your culture? – Picture checklist: Cultural acceptability
 
@@ -9785,7 +9835,7 @@ Choices: Unknown | Culturally Appropriate | Alien but Acceptable | Inappropriate
 >
 > Be sure that there is nothing offensive or inappropriate in this image. This could be the way people are clothed, what actions they are doing, how they are depicted, etc. “Culturally Appropriate” means this image is in a style from this culture or a related one, “Acceptable” means this picture might be from a different culture or in a different style, but there are no issues using it. “Inappropriate” means there are issues that should prevent this image from being used. Answering “Inappropriate” will help avoid this image being used in other publications.
 
-This answer is shared by all configurations of the project.
+This answer is shared by all layouts of the project.
 
 ###### OK to mirror
 
@@ -9827,14 +9877,14 @@ Choices: Unknown | Clarification | Story Enhancement | Space Filler · Needs: �
 >
 > Consider how this image is used alongside the text and what function it serves. Maybe it depicts a building or item from a biblical culture, or a scene from a story.
 
-This answer belongs to the current configuration.
+This answer belongs to the current layout.
 
 ###### Yes
 
 Radio · Regular+ · `r_pubclear_yes`  
 Also: Picture checklist: What is happening is clear in this context · Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-Saved for the current configuration.
+Saved for the current layout.
 
 ###### No
 
@@ -9877,7 +9927,7 @@ Choices: Unknown | Culturally Appropriate | Alien but Acceptable | Inappropriate
 >
 > Do the images and their style fit with the type of publication, i.e. Scripture, children’s materials, lectionary, etc.? Are people and actions depicted in acceptable ways?
 
-This answer belongs to the current configuration.
+This answer belongs to the current layout.
 
 ###### Unchecked
 
@@ -9891,7 +9941,7 @@ Not checked yet for this publication. This is the starting value.
 Label · Regular+  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-> Now consider whether there are any issues with using this picture in this particular publication (config-specific).
+> Now consider whether there are any issues with using this picture in this particular publication (layout-specific).
 
 ###### Picture checklist: Approved by date
 
@@ -9921,7 +9971,7 @@ Use it when the picture is fine in every context.
 Radio · Regular+ · `r_pubapprove_scopeThis`  
 Also: Picture checklist: Approved for use in THIS publication · Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-The approval is only for the current configuration.
+The approval is only for the current layout.
 
 ###### Approved to be used in
 
@@ -9935,14 +9985,14 @@ Then choose **any publication** or **this publication**, and type the initials a
 Text area · Regular+ · `textv_picNotes`  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-Free notes about the selected picture, for example questions for the consultant and the answers. They are saved with the current configuration only. Other configurations have their own notes for the same picture.
+Free notes about the selected picture, for example questions for the consultant and the answers. They are saved with the current layout only. Other layouts have their own notes for the same picture.
 
 ###### Notes About This Picture
 
 Label · Regular+  
 Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures (illustrations)”
 
-> Use the notes area below to record anything about this picture, or to dialog with the consultant. The notes entered here are saved with this configuration only (other configurations have their own).
+> Use the notes area below to record anything about this picture, or to dialog with the consultant. The notes entered here are saved with this layout only (other layouts have their own).
 
 
 # 13. Diglot tab (two or more languages)
@@ -9951,11 +10001,11 @@ Needs: “Include Pictures (illustrations)” · Shown when: “Include Pictures
 
 A **diglot** is a publication with two texts side by side on the page. The texts can be two languages, two scripts of the same language, or two translations. A **polyglot** has three or more texts. PTXprint lines the texts up so that the same verses (or paragraphs) start at the same height in each column.
 
-Each text in a diglot comes from its own Paratext project and uses its own PTXprint configuration. The configuration you have open when you tick **Diglot (or Polyglot)** becomes the **primary** text (code **L**). The other texts are **secondary** texts (code **R**, then **A**, **B**, **C** …). The primary configuration controls the page: page size, margins, headers and footers, and most layout settings. Each secondary configuration controls how its own text looks: its fonts, font size, line spacing, footnotes and so on.
+Each text in a diglot comes from its own Paratext project and uses its own PTXprint layout. The layout you have open when you tick **Diglot (or Polyglot)** becomes the **primary** text (code **L**). The other texts are **secondary** texts (code **R**, then **A**, **B**, **C** …). The primary layout controls the page: page size, margins, headers and footers, and most layout settings. Each secondary layout controls how its own text looks: its fonts, font size, line spacing, footnotes and so on.
 
-Come to this tab to turn a configuration into a diglot, choose the other project(s), set the column widths, and choose how the texts are merged (joined together). The **Diglot** tab is shown in the **Regular** and **Full** views only. When **Diglot (or Polyglot)** is ticked, the tab name turns blue.
+Come to this tab to turn a layout into a diglot, choose the other project(s), set the column widths, and choose how the texts are merged (joined together). The **Diglot** tab is shown in the **Regular** and **Full** views only. When **Diglot (or Polyglot)** is ticked, the tab name turns blue.
 
-**Important:** turning a diglot on cannot simply be undone. Before you start, go to the **Basic** tab, **Layout Configuration** area, and use **Save As** to make a new configuration for the diglot, so your normal (single-text) configuration stays as it is.
+**Important:** turning a diglot on cannot simply be undone. Before you start, go to the **Basic** tab, **Layout** area, and use **New Layout...** to make a new layout for the diglot, so your normal (single-text) layout stays as it is.
 
 ## 13.2 Diglot (or Polyglot)
 
@@ -9964,7 +10014,7 @@ The **Diglot (or Polyglot)** checkbox is in the frame title. All other settings 
 When you tick it:
 
 1. PTXprint asks you to confirm. Click **Yes** to continue, or **No** to stop.
-2. A table appears with two rows: **L** (your current project and configuration) and **R** (empty).
+2. A table appears with two rows: **L** (your current project and layout) and **R** (empty).
 3. PTXprint opens the **Project** list for the **R** row so you can choose the secondary project.
 4. On the **Layout** tab, **Two Column Layout** is ticked and greyed out. A diglot always uses two (or more) columns. The gutter (the space between the columns) and **Vertical Rule in Gutter** on the **Layout** tab now control the space and the line between the texts.
 
@@ -9979,20 +10029,20 @@ The columns are:
 * **Code** – the letter that identifies this text (L, R, A, B …). L is always the primary text and cannot be changed. The cell is shaded with the background colour of that text, if one is set.
 * **1|2** – which page of an open book the text goes on: **1** = the left page, **2** = the right page. For a normal side-by-side diglot, leave every text on **1**. Put texts on **2** only if you want them on the facing page (see **Layout** below).
 * **Project** – the Paratext project for this text. You cannot change it for the L row.
-* **Configuration** – which PTXprint configuration of that project to use. The list shows the configurations that exist for the project you chose. A project and configuration pair can only be used once in the table.
+* **Layout** – which layout of that project to use. The list shows the layouts that exist for the project you chose. A project and layout pair can only be used once in the table.
 * **Captions** – tick to print this text's picture captions under shared pictures. The L text always shows its captions.
-* **Font Size** and **Spacing** – the font size and line spacing (in pt; 1 pt is about 0.35 mm) for this text. These are the same values as **Font Size** and **Line Spacing** on the **Layout** tab of that text's configuration. Changing them here changes them there.
+* **Font Size** and **Spacing** – the font size and line spacing (in pt; 1 pt is about 0.35 mm) for this text. These are the same values as **Font Size** and **Line Spacing** on the **Layout** tab when that text's own layout is open. Changing them here changes them there.
 * **% Width** – how much of the page width this text takes. The values for all texts on the same page must add up to 100. If they do not, the numbers turn red and bold.
 * **Weight** – how much this text counts when PTXprint decides where to line the texts up. Leave the values equal unless you have a reason to change them.
 
 The right-click menu has these items:
 
-* **Add a row/text** – adds another text (this makes a polyglot). Choose its **Project** and **Configuration** next.
+* **Add a row/text** – adds another text (this makes a polyglot). Choose its **Project** and **Layout** next.
 * **Move Up** / **Move Down** – change the order of the extra texts. The L and R rows cannot be moved.
 * **Copy Font Size to All** / **Copy Spacing to All** – copy the value of the selected row to every row.
 * **Distribute Widths** – share the width evenly between all texts on the same page as the selected row.
 * **Delete Row** – remove the selected text. The L and R rows cannot be deleted.
-* **Edit Settings…** – switch the whole PTXprint window to the selected secondary text's configuration, so you can change its fonts and other settings (see **Changing the settings of a secondary text** below). Not available for the L row.
+* **Edit Settings…** – switch the whole PTXprint window to the selected secondary text's layout, so you can change its fonts and other settings (see **Changing the settings of a secondary text** below). Not available for the L row.
 * **Set Color…** – choose a light background colour (shading) behind this text's column. This can help readers find the right text.
 * **Remove All Colors** – remove the shading from all texts.
 
@@ -10034,23 +10084,23 @@ The **Auto-calculate optimum widths of diglot columns** button does this for you
 
 ## 13.8 Changing the settings of a secondary text
 
-The look of each secondary text (fonts, font size, line spacing, footnote settings, styles, and so on) comes from its own configuration. To change it:
+The look of each secondary text (fonts, font size, line spacing, footnote settings, styles, and so on) comes from its own layout. To change it:
 
 1. On the **Diglot** tab, right-click the row of that text and choose **Edit Settings…**.
-2. The PTXprint window now shows the secondary project and configuration. The big **Print** button changes to **Return to Primary**. A small **Print** button appears next to it.
+2. The PTXprint window now shows the secondary project and layout. The big **Print** button changes to **Return to Primary**. A small **Print** button appears next to it.
 3. Change the settings you need, for example on the **Fonts+Scripts** tab or the **Styles** tab.
 4. If you want to check this text by itself, click the small **Print** button. It makes a PDF of the secondary text only.
-5. Click **Return to Primary** to go back to the primary configuration. Then click **Print** to make the diglot PDF.
+5. Click **Return to Primary** to go back to the primary layout. Then click **Print** to make the diglot PDF.
 
-Some settings always come from the primary configuration, whatever the secondary configuration says. These include the page size, margins, header and footer positions, the footnote rule, where cross-references go, page breaks before chapter 1, book introductions and the outline, parallel passage references and the chapter range. The page border and the centre footer of the secondary text are also turned off. So change these in the primary configuration.
+Some settings always come from the primary layout, whatever the secondary layout says. These include the page size, margins, header and footer positions, the footnote rule, where cross-references go, page breaks before chapter 1, book introductions and the outline, parallel passage references and the chapter range. The page border and the centre footer of the secondary text are also turned off. So change these in the primary layout.
 
 ## 13.9 What happens to pictures, notes and headers
 
 **Pictures.** Pictures come from each text's own picture list. If both texts have the same picture file at the same verse, PTXprint prints it once. The primary caption is used, and the secondary caption is added if **Captions** is ticked for that text. If a picture is only in one text, or uses a different file, it is printed in that text's column. Pictures are not shared in the books listed in **Use Serial Layout for These Books**, because those books are printed one text after the other. There, each text keeps its own pictures and captions. On the **Pictures** tab, the picture list shows the secondary caption in the **Sec.Caption** column, and pictures that belong only to a secondary text have the text's code after the book code in the anchor (for example **MATR 5.3**).
 
-**Notes.** Whether a text has footnotes and cross-references depends on that text's own configuration (its **Notes+Refs** settings). The layout of the notes area (separate or together, rules) is set on this tab.
+**Notes.** Whether a text has footnotes and cross-references depends on that text's own layout (its **Notes+Refs** settings). How the notes area is arranged (separate or together, rules) is set on this tab.
 
-**Headers and footers.** The headers and footers are set in the primary configuration, on the **Header+Footer** tab. When diglot is on, each header part (and the center footer) has a small drop-down with the code letter of one of the texts in the table above. Choose **L** to use the primary text (its references and its font) for that part, **R** for the secondary text, or, in a polyglot, any of the other letters. The list shows only the texts you have set up, with each letter's project. If **Mirror Pages** is ticked on the **Layout** tab, the texts also swap sides on even pages, so each text stays on the same side relative to the binding.
+**Headers and footers.** The headers and footers are set in the primary layout, on the **Header+Footer** tab. When diglot is on, each header part (and the center footer) has a small drop-down with the code letter of one of the texts in the table above. Choose **L** to use the primary text (its references and its font) for that part, **R** for the secondary text, or, in a polyglot, any of the other letters. The list shows only the texts you have set up, with each letter's project. If **Mirror Pages** is ticked on the **Layout** tab, the texts also swap sides on even pages, so each text stays on the same side relative to the binding.
 
 **Front matter.** The **Generate Front Matter** dialog (Peripherals tab) offers a **DIGLOT** template when diglot is on.
 
@@ -10065,16 +10115,16 @@ On the **Advanced** tab, **Other** sub-tab, in the **Automatic Page Filler** are
 You cannot just switch a diglot off, because that would lose all the diglot settings. When you untick **Diglot (or Polyglot)**, the **Save As Monoglot** dialog opens instead:
 
 * Click **Cancel** to keep the diglot as it is.
-* Or type a name for a new configuration and click **OK**. PTXprint saves a copy of the current settings under that name, with diglot turned off, and opens it. Your diglot configuration is left unchanged.
+* Or type a name for a new layout and click **OK**. PTXprint saves a copy of the current settings under that name, with diglot turned off, and opens it. Your diglot layout is left unchanged.
 
 ## 13.12 Common tasks
 
 ### Set up a diglot
 
-1. Make sure both projects print well on their own. Each one needs a PTXprint configuration you are happy with (fonts, styles, notes).
-2. Open the primary project. On the **Basic** tab, in the **Layout Configuration** area, click **Save As** and give the diglot its own configuration name (for example `Diglot`).
+1. Make sure both projects print well on their own. Each one needs a PTXprint layout you are happy with (fonts, styles, notes).
+2. Open the primary project. On the **Basic** tab, in the **Layout** area, click **New Layout...** and give the diglot its own layout name (for example `Diglot`).
 3. On the **Diglot** tab, tick **Diglot (or Polyglot)**. Click **Yes** in the message.
-4. In the **R** row, choose the secondary **Project**, then its **Configuration**.
+4. In the **R** row, choose the secondary **Project**, then its **Layout**.
 5. Check that **% Width** is 50 and 50 (or another pair that adds up to 100).
 6. Leave **Merging mode** on **Scored**.
 7. On the main window, choose one short book that exists in both projects. Click **Print**.
@@ -10099,7 +10149,7 @@ To change only the font size or line spacing, you do not need to switch: type th
 ### Add a third text (polyglot)
 
 1. Right-click in the table and choose **Add a row/text**. A new row (code **A**) appears.
-2. Choose its **Project** and **Configuration**.
+2. Choose its **Project** and **Layout**.
 3. Right-click a row and choose **Distribute Widths**, so all three texts share the page.
 4. Check that the **Layout** box contains all the codes (for example **LRA**).
 5. Print.
@@ -10122,16 +10172,16 @@ To change only the font size or line spacing, you do not need to switch: type th
 2. Choose a light colour and click **OK**.
 3. Repeat for the other texts if you want. To remove all shading, right-click and choose **Remove All Colors**.
 
-### Turn a diglot back into a normal (single-text) configuration
+### Turn a diglot back into a normal (single-text) layout
 
 1. Untick **Diglot (or Polyglot)**. The **Save As Monoglot** dialog opens.
-2. Type a new configuration name (letters, numbers, `-`, `_` and brackets only, no spaces).
-3. Click **OK**. PTXprint opens the new single-text configuration. The diglot configuration is still there if you need it again.
+2. Type a new layout name (letters, numbers, `-`, `_` and brackets only, no spaces).
+3. Click **OK**. PTXprint opens the new single-text layout. The diglot layout is still there if you need it again.
 
 ## 13.13 Common problems
 
-**The Print button is greyed out, or the status bar says "No Config found for diglot".**
-The secondary row has no valid project or configuration. In the **R** row (and any other rows), choose a **Project** and then a **Configuration**.
+**The Print button is greyed out, or the status bar says "No layout found for diglot".**
+The secondary row has no valid project or layout. In the **R** row (and any other rows), choose a **Project** and then a **Layout**.
 
 **Error: "These books are not available in the secondary diglot project".**
 You selected a book that the secondary project does not have. Select only books that exist in every project. (Books listed in **Use Serial Layout for These Books** are not checked.)
@@ -10149,19 +10199,19 @@ The widths of the texts on one page do not add up to 100. Change them, or right-
 Read the message in the box. Usually a code is missing from the **Layout** box, or the **1|2** column does not match the layout (texts on page 2 must come after the comma). Change the **1|2** values and PTXprint will rebuild the layout.
 
 **I cannot untick Diglot (or Polyglot).**
-This is on purpose. PTXprint opens the **Save As Monoglot** dialog so your diglot settings are not lost. Give a new name and click **OK** to get a single-text configuration.
+This is on purpose. PTXprint opens the **Save As Monoglot** dialog so your diglot settings are not lost. Give a new name and click **OK** to get a single-text layout.
 
 **Two Column Layout on the Layout tab is greyed out.**
 A diglot always uses columns, so PTXprint ticks this box and locks it while diglot is on.
 
 **I changed the secondary text's font (or margins) but nothing changed.**
-Fonts and other text settings must be changed in the secondary configuration: use **Edit Settings…**, then **Return to Primary**. Page size, margins, header positions and similar page settings always come from the primary configuration, so change those there.
+Fonts and other text settings must be changed in the secondary layout: use **Edit Settings…**, then **Return to Primary**. Page size, margins, header positions and similar page settings always come from the primary layout, so change those there.
 
 **The big button says "Return to Primary" instead of "Print".**
-You are looking at a secondary configuration (after **Edit Settings…**). Click **Return to Primary**, then **Print**. The small **Print** button prints only the secondary text.
+You are looking at a secondary layout (after **Edit Settings…**). Click **Return to Primary**, then **Print**. The small **Print** button prints only the secondary text.
 
 **The secondary text has no footnotes.**
-Footnotes and cross-references are switched on or off in each text's own configuration. Use **Edit Settings…** for that text and check its notes settings.
+Footnotes and cross-references are switched on or off in each text's own layout. Use **Edit Settings…** for that text and check its notes settings.
 
 **The secondary caption is missing under a picture.**
 Tick **Captions** in that text's row. Also check that both texts use the same picture file at the same verse; otherwise PTXprint treats them as two different pictures. In books listed in **Use Serial Layout for These Books**, pictures are not shared, so each text shows only its own caption.
@@ -10192,23 +10242,23 @@ The tab is only shown in the **Regular** and **Full** views. Change the view lev
 
 Button · Regular+ · `btn_disableDiglot_ok`
 
-Saves the current settings under the new name with diglot turned off, and opens that new configuration. The diglot configuration is not changed. Greyed out until you type a valid new name.
+Saves the current settings under the new name with diglot turned off, and opens that new layout. The diglot layout is not changed. Greyed out until you type a valid new name.
 
 #### Cancel
 
 Button · Regular+ · `btn_disableDiglot_cancel`
 
-Closes the dialog. The configuration stays a diglot and nothing is changed.
+Closes the dialog. The layout stays a diglot and nothing is changed.
 
-#### Save as a new Configuration (which will be a monoglot) – Enter a name for the configuration to be saved
+#### Save as a new Layout (which will be a monoglot) – Enter a name for the layout to be saved
 
 Text box · Regular+ · `t_newMonoglotConfigName`
 
-> Enter a name for the configuration to be saved.
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens. Spaces are not permitted.
 
-If the name is not allowed, or a configuration with that name already exists, a message appears and **OK** stays greyed out.
+If the name is not allowed, or a layout with that name already exists, a message appears and **OK** stays greyed out.
 
 ### Diglot
 
@@ -10221,9 +10271,9 @@ Also: Enable diglot or discript publication · Shown when: “Diglot (or Polyglo
 >
 > A Polyglot contains more than two. Right-click in the table below to add other texts to the list.
 >
-> Tip: use Save As first. Unticking this later does not simply switch back; it offers to save a single-text copy of the configuration under a new name.
+> Tip: use Save As first. Unticking this later does not simply switch back; it offers to save a single-text copy of the layout under a new name.
 
-The open configuration becomes the primary (L) text. Make a separate configuration with **Save As** (on the **Basic** tab) first. When it is ticked, **Two Column Layout** on the **Layout** tab is ticked and locked.
+The open layout becomes the primary (L) text. Make a separate layout with **New Layout...** (on the **Basic** tab) first. When it is ticked, **Two Column Layout** on the **Layout** tab is ticked and locked.
 
 #### Diglot (or Polyglot)
 
@@ -10234,7 +10284,7 @@ Also: Diglot: Use default header settings · Needs: “Diglot (or Polyglot)” �
 
 > Checking this option will override the header settings and place the Reference Ranges on the outer edges and Page Number in (or near) the middle.
 
-This checkbox is normally hidden. In this version it is saved with the configuration but it does not change the printed headers. Set the headers on the **Header+Footer** tab instead, using the text letter drop-down in front of each part.
+This checkbox is normally hidden. In this version it is saved with the layout but it does not change the printed headers. Set the headers on the **Header+Footer** tab instead, using the text letter drop-down in front of each part.
 
 ##### Adjust Center Header Based on Column Widths
 
@@ -11011,7 +11061,7 @@ Values: -50–50 · Needs: “PDF border (Legacy)”, “Section Headings”, �
 
 Same direction as **Shift** for the verse graphic. Change it in small steps (for example 2 pt) and print to check.
 
-In older versions of PTXprint this worked the other way round. When you open a configuration saved by an older version, PTXprint changes the sign for you, so the graphic stays in place. A configuration saved by this version and opened in an older PTXprint moves the graphic the other way.
+In older versions of PTXprint this worked the other way round. When you open a layout saved by an older version, PTXprint changes the sign for you, so the graphic stays in place. A layout saved by this version and opened in an older PTXprint moves the graphic the other way.
 
 ###### Scale – Decorative section headings: Scale
 
@@ -11221,7 +11271,7 @@ The tab is only shown in the **Regular** and **Full** views (see the chapter abo
 
 Many other tabs have small blue links with a marker name (for example next to the verse number or heading settings). Click one to jump straight to that marker on the **Styles** tab. The tab label moves a little to show you where you are.
 
-Changes show in the PDF only after you click **Print (Make PDF)** again. Style changes are saved with the current configuration.
+Changes show in the PDF only after you click **Print (Make PDF)** again. Style changes are saved with the current layout.
 
 ## 15.2 The marker list
 
@@ -11248,7 +11298,7 @@ PTXprint reads several stylesheets in order. Later ones override earlier ones:
 1. The standard Paratext stylesheet (you cannot change it).
 2. PTXprint's own additions (you cannot change them).
 3. The project's `custom.sty`, if there is one. It can be edited from the **Advanced** tab. It also affects how Paratext shows the text.
-4. Your changes on this **Styles** tab, saved with the configuration.
+4. Your changes on this **Styles** tab, saved with the layout.
 5. `ptxprint-mods.sty`, if there is one. It can be edited from the **Advanced** tab. Because it comes last, it wins over everything else.
 
 A setting name in **bold** (for example **Font Size Factor**) means you changed this value on the **Styles** tab, so it differs from the stylesheets underneath. Click the bold name to go back to the original value of that one setting. Click Reset to remove all your changes to the style.
@@ -11892,7 +11942,7 @@ Greyed out by: “Lock UI Layout Settings”
 >
 > Optional: custom.sty contains style modifications that are project-wide and also affect display of text within Paratext itself (can be edited from the Advanced tab). Typically used to add project-specific markers.
 >
-> ptxprint.sty contains the config's settings as edited by this Styles editor.
+> ptxprint.sty contains the layout's settings as edited by this Styles editor.
 >
 > Optional: ptxprint-mods.sty can be edited from the Advanced tab. Because it comes last, it takes priority.
 
@@ -12272,7 +12322,7 @@ A small change here can move text on many pages. Follow these rules:
    * Drop-down list: choose the first item. The first item is always the default.
 5. **Hover over a setting** to see its tooltip. The first line shows the internal name and the default value in square brackets. For a number box the first number in the brackets is the default; the others are the lowest value, highest value and step sizes.
 
-PTXprint saves a TeXpert setting in the configuration only when it differs from the default.
+PTXprint saves a TeXpert setting in the layout only when it differs from the default.
 
 To find a TeXpert setting quickly, type part of its name in the **Search for settings** box at the bottom of the main window (Ctrl+F).
 
@@ -12282,11 +12332,11 @@ Here you change the text, or how it is styled, with files you edit yourself. Eac
 
 These features are for people who understand USFM, regular expressions (a way to describe text patterns) or TeX. Never change these files if you are not sure what you are doing. To turn a file off, untick its box; you do not need to delete the file.
 
-* **Apply Modifications to USFM Text (changes.txt)** – search-and-replace rules applied to a temporary copy of the text before typesetting. Your Paratext project is never changed. `changes.txt` belongs to the current configuration only; `PrintDraftChanges.txt` (in the project folder) applies to all configurations of the project.
+* **Apply Modifications to USFM Text (changes.txt)** – search-and-replace rules applied to a temporary copy of the text before typesetting. Your Paratext project is never changed. `changes.txt` belongs to the current layout only; `PrintDraftChanges.txt` (in the project folder) applies to all layouts of the project.
 * **Apply Customized Settings (ptxprint-mods.tex)** – TeX settings applied after all PTXprint settings, for things PTXprint has no control for. A support person may give you a line to add here.
 * **Apply Initial Settings (ptxprint-premods.tex)** – TeX settings applied before the stylesheets and other settings. Rarely needed. (**Full** view only.)
 * **Apply Customized Styles (custom.sty)** – the project's own custom stylesheet, the same one Paratext uses. (**Full** view only.)
-* **Apply Stylesheet Overrides (ptxprint-mods.sty)** – an extra stylesheet for this configuration that overrides other styles. Most style changes are easier on the **Styles** tab. (**Full** view only.)
+* **Apply Stylesheet Overrides (ptxprint-mods.sty)** – an extra stylesheet for this layout that overrides other styles. Most style changes are easier on the **Styles** tab. (**Full** view only.)
 * **Process Text With Custom Script at** – runs a program of your own on each book. (**Full** view only.)
 
 PTXprint changes the text in this order:
@@ -12492,7 +12542,7 @@ Toggle, off · Regular+ · `btn_texpertFilter`
 
 > Filter: show only sections with non-default settings. Sections where all values are default will be hidden. Sections with changed values will be expanded. Disable to restore all sections in collapsed state.
 
-Inside the shown groups, only the changed settings are shown. The quickest way to see what has changed in a configuration. Only works while the **Other** sub-tab is shown.
+Inside the shown groups, only the changed settings are shown. The quickest way to see what has changed in a layout. Only works while the **Other** sub-tab is shown.
 
 #### Main
 
@@ -12547,9 +12597,9 @@ Also: Enable changes.txt to be applied
 
 > If there are changes that you wish to apply to the USFM file(s) prior to producing the printout, then these can be specified in these files:
 >
-> changes.txt - is used for changes that only apply to the current configuration;
+> changes.txt - is used for changes that only apply to the current layout;
 >
-> PrintDraftChanges.txt - specifies changes which apply to all configurations, and gets 'included' at the top of changes.txt
+> PrintDraftChanges.txt - specifies changes which apply to all layouts, and gets 'included' at the top of changes.txt
 
 Use it to fix small problems in the text for printing only, such as spacing or punctuation. Your Paratext project is not changed. The rules are regular expressions, so test each new rule carefully.
 
@@ -12734,7 +12784,7 @@ Also: Disable internet use
 
 > PTXprint checks for program updates and also contains links to external sites (mainly from the Styles tab and the Help tab). If this is an issue, then check this option to prevent PTXprint from accessing the internet.
 
-Website links (for example on the **Help** tab) are hidden. Use it where internet use is expensive, slow or not safe. This setting belongs to your computer, not to the configuration.
+Website links (for example on the **Help** tab) are hidden. Use it where internet use is expensive, slow or not safe. This setting belongs to your computer, not to the layout.
 
 ###### Plugins – List of plugins
 
@@ -13972,7 +14022,7 @@ Each small tab (sub-tab) along the top shows one file.
 
 | Sub-tab | What it shows | Can you edit it here? |
 |---|---|---|
-| **Front Matter** | The front matter for this configuration (title page, copyright page, contents, and so on). | **Yes.** This is the main place to edit front matter. |
+| **Front Matter** | The front matter for this layout (title page, copyright page, contents, and so on). | **Yes.** This is the main place to edit front matter. |
 | **Adj List** | A table of paragraph adjustments for the **Book in Focus**. | **Yes.** You can change values in the table. |
 | **Final SFM** | The text of one book after PTXprint has applied all its changes, as it was sent to the typesetter. | **No – look only.** It is created again each time you print. |
 | **.tex file** | The control file that PTXprint wrote for the last print run. | **No – look only.** |
@@ -14016,7 +14066,7 @@ changes. PTXprint saves them:
 
 To throw away your changes, click **Refresh** (or press F5) before you click elsewhere.
 
-If the configuration is locked (see the **Basic** tab), you cannot generate or save front
+If the layout is locked (see the **Basic** tab), you cannot generate or save front
 matter, and **Autosave** is turned off.
 
 ## 17.4 The Generate button
@@ -14055,7 +14105,7 @@ The front matter uses USFM markers, as in Paratext (for example `\mt1` for a mai
 `\pc` for a centred paragraph). PTXprint also understands extra codes that start with `\z`,
 often called **z-codes**. Hold the mouse over the information button for a short list.
 
-Each configuration has its own front matter. If you make a new configuration, check its
+Each layout has its own front matter. If you make a new layout, check its
 front matter too.
 
 ### Sections (periph)
@@ -14087,7 +14137,7 @@ Put these codes after a paragraph marker, for example: `\pc \zcopyright`
 `\zvar|maintitle\*` is a **variable**: a place-holder for a piece of text. When you print,
 PTXprint replaces it with the value from the variables table on the **Peripherals** tab. You
 can make up your own names, for example `\zvar|printedby\*`. The values are saved with the
-configuration, so two configurations can use the same front matter with different titles.
+layout, so two layouts can use the same front matter with different titles.
 
 `\zvar|toctitle\*` is special. It uses the text in the **Table of contents title** box on the
 **Peripherals** tab.
@@ -14244,7 +14294,7 @@ You are using the **Basic** or **Mini** view. Change the view level to **Regular
 
 **The Generate button is greyed out.**
 It does not work on the **.tex file**, **XeTeX Log** and **Settings** sub-tabs. On the
-**Front Matter** sub-tab, it is also greyed out when the configuration is locked.
+**Front Matter** sub-tab, it is also greyed out when the layout is locked.
 
 **"The Book in focus is not within scope".**
 You clicked **Generate** on the **Adj List** sub-tab, but the **Book in Focus** is not in the
@@ -14325,7 +14375,7 @@ Also: Generate front matter: DIGLOT (for Diglot/Polyglot publications)
 > Like the ADVANCED template it uses \zvar|variables\* and  
 > \zglot|L\* / \zglot|R\* markers for column-specific content, so it requires editing before use and is NOT suitable for use inside Paratext without prior modification.
 >
-> If this option is disabled, the Diglot setting is not enabled for this configuration.
+> If this option is disabled, the Diglot setting is not enabled for this layout.
 
 Has sections for both languages (for example two prefaces taken from each side's INT book)
 and also cover sections. Expect to delete several sections.
@@ -14443,7 +14493,7 @@ Button · Regular+ · `btn_infoViewEdit`
 >   sortb – alphabetical (main) list sorted by \toc2  
 >   sortc – alphabetical (main) list sorted by \toc3
 >
-> In addition to the above-mentioned codes, you may specify your own config-specific \zvar|variables\* as place-holders. Click on 'Edit Variables...' to assign values to these variables on the Peripherals tab. For example:  
+> In addition to the above-mentioned codes, you may specify your own layout-specific \zvar|variables\* as place-holders. Click on 'Edit Variables...' to assign values to these variables on the Peripherals tab. For example:  
 >   \mt1 \zvar|maintitle\*  
 >   \mt2 \zvar|subtitle\*
 
@@ -14458,7 +14508,7 @@ Checkbox, on · Regular+ · `c_autoSave` · cfg `config/autosave`
 
 When not ticked, PTXprint asks "Save changes?" when you click outside the text area. Untick it
 if you often experiment and want to be asked. Greyed out on the look-only sub-tabs and when
-the configuration is locked.
+the layout is locked.
 
 #### Book in Focus – Adjust display font size
 
@@ -14576,7 +14626,7 @@ links.
 The wizard window shows the steps on the left and a preview of the whole cover on the right.
 Use **Next** and **Back** to move between the steps.
 
-If the configuration already has cover settings that the wizard did not make, or that were
+If the layout already has cover settings that the wizard did not make, or that were
 changed by hand afterwards, PTXprint first shows **Existing cover settings found**. The wizard
 cannot build on these. **Delete and Continue** deletes the old cover styles and sections and
 starts a new cover. **Cancel (keep my settings)** keeps them; the wizard does not open.
@@ -14619,7 +14669,7 @@ When you click **Finish**, PTXprint:
 * changes the cover styles (background, border, picture, title colours and sizes);
 * puts the title, subtitle, language name and ISBN into the variables **maintitle**,
   **subtitle**, **languagename** and **isbn** in the variables table on this tab;
-* saves your wizard answers with the configuration, so you can open the wizard later and make
+* saves your wizard answers with the layout, so you can open the wizard later and make
   changes.
 
 **Cancel** (or closing the window) changes nothing, and your answers go back to what they
@@ -14667,7 +14717,7 @@ click **Print**. With **Quick Run** ticked it typesets only once; the status lin
 ## 18.5 Local Front Matter
 
 PTXprint does not print your Paratext project's FRT (front matter) book directly. It keeps its
-own copy for each configuration, which you change on the **View+Edit** tab. Tick **Local Front
+own copy for each layout, which you change on the **View+Edit** tab. Tick **Local Front
 Matter** to print it. The first time, PTXprint makes a simple front matter (title page,
 copyright page and table of contents) if there is none yet.
 
@@ -14681,7 +14731,7 @@ copyright page and table of contents) if there is none yet.
 **Note:** Ticking **Local Front Matter** unticks **Colophon at End of Publication**, because
 most front matter already has a copyright page. Unticking it ticks the colophon again (and
 turns off the cover). Only your own click on **Local Front Matter** does this; opening a
-configuration or PTXprint updating the front matter does not change the colophon. Check both
+layout or PTXprint updating the front matter does not change the colophon. Check both
 settings after you click one of them.
 
 ### Use Peripheral Introductory Sections
@@ -14733,8 +14783,8 @@ The picture credits (`\zimagecopyrights`) need the page numbers of the pictures.
 
 This table lists the **variables** used in the front matter (and in the colophon and cover).
 A variable is a place-holder such as `\zvar|maintitle\*`. When you print, PTXprint puts the
-value from this table in its place. The values are saved with the configuration, so two
-configurations can use the same kind of front matter with different titles.
+value from this table in its place. The values are saved with the layout, so two
+layouts can use the same kind of front matter with different titles.
 
 The table has three columns:
 
@@ -14834,7 +14884,7 @@ You must type a title in the front cover step, and be on the last (review) step.
 changes again on the **View+Edit** tab after you use the wizard.
 
 **"Existing cover settings found" when I open the Cover Wizard.**
-The configuration has cover styles or sections that the wizard did not make, or that were
+The layout has cover styles or sections that the wizard did not make, or that were
 changed afterwards. To use the wizard, PTXprint must delete them. Click **Cancel (keep my
 settings)** to keep your cover and change it by hand.
 
@@ -15082,7 +15132,7 @@ Shown when: “Front Matter PDF(s)”, “Back Matter PDF(s)”, “Table of Con
 > Add the map book (usually XXM) to the list of books to print. Use Add Maps... to create the map pages.
 
 Also switches the **Basic** tab to **Multiple Books**. Unticking it removes the map book from
-the list. PTXprint saves the configuration each time you change this.
+the list. PTXprint saves the layout each time you change this.
 
 #### Add Maps...
 
@@ -15162,7 +15212,7 @@ Shown when: “Local Front Matter”, “Front Matter PDF(s)”, “Back Matter 
 >   \zvar|maintitlefr\* or you might want to add a custom variable such as:  
 >    \zvar|printedby\*
 >
-> The values of these variables are saved with the config as they might vary from one publication to another.
+> The values of these variables are saved with the layout as they might vary from one publication to another.
 
 #### Del
 
@@ -15256,17 +15306,17 @@ is room).
 ## 19.1 What this tab is for
 
 Use this tab to make several similar books from one project with the same design, without
-making a new configuration for each. For example: one PDF for each Gospel, or a New Testament
+making a new layout for each. For example: one PDF for each Gospel, or a New Testament
 and a separate book of Psalms, each with its own title.
 
-A **publication** here means this configuration, printed with
+A **publication** here means this layout, printed with
 
 * its own list of books, and
 * its own values for some front matter variables (for example the main title and the
   subtitle).
 
 All other settings (page size, fonts, layout, front matter, cover and so on) come from the
-current configuration. Make a list of publications, tick the ones you want, and click
+current layout. Make a list of publications, tick the ones you want, and click
 **Print Selected**. PTXprint makes one PDF for each ticked publication.
 
 This tab is only shown in the **Full** view. (In the other views the **Pub** column in the
@@ -15340,20 +15390,20 @@ PTXprint cannot understand.
 
 When you click **Print Selected**, PTXprint:
 
-1. saves the configuration (including the list of publications);
+1. saves the layout (including the list of publications);
 2. checks the books of each ticked publication. If some are wrong, it asks whether to print
    the others and skip these;
 3. prints the publications in the background, several at the same time. **Maximum parallel
    processes** on the **Advanced** tab sets how many;
 4. opens the folder with the PDFs when all are finished.
 
-Each PDF is named after the project, the configuration and the publication name. The PDFs are
+Each PDF is named after the project, the layout and the publication name. The PDFs are
 not shown in the PDF preview. Open them from the folder.
 
 **Print Selected** is greyed out while the publications are printing.
 
-Each configuration saves its own list of publications. When you switch configuration, the list
-shows the publications of that configuration (empty if it has none).
+Each layout saves its own list of publications. When you switch layout, the list
+shows the publications of that layout (empty if it has none).
 
 ## 19.5 Common tasks
 
@@ -15417,7 +15467,7 @@ Each publication needs a different name.
 Change the view level to **Full**.
 
 **My publications have gone.**
-Check that you are using the right configuration. Each configuration keeps its own list.
+Check that you are using the right layout. Each layout keeps its own list.
 
 ## 19.7 Settings reference
 
@@ -15427,7 +15477,7 @@ Check that you are using the right configuration. Each configuration keeps its o
 
 Button · Full · `btn_pubAdd`
 
-> Add a new publication, filled in from the current configuration: the books chosen on the Basic tab, and the title, subtitle and other publishable \zvars from the Peripherals tab.
+> Add a new publication, filled in from the current layout: the books chosen on the Basic tab, and the title, subtitle and other publishable \zvars from the Peripherals tab.
 
 The new publication is ticked for printing. Its books are those chosen on the **Basic** tab (or
 the module, or the chapter range). Its name is the main title (or "New publication"); if that
@@ -15477,7 +15527,7 @@ press Enter to keep the change. Books that PTXprint cannot understand are shown 
 
 Button · Full · `btn_pubPrint`
 
-> Save the configuration, then create a PDF for each ticked publication (in the background). The folder with the PDFs opens when they are finished.
+> Save the layout, then create a PDF for each ticked publication (in the background). The folder with the PDFs opens when they are finished.
 
 Prints several publications at the same time. Publications with wrong books are skipped after
 asking you. Greyed out when nothing is ticked or while printing.
@@ -15544,7 +15594,7 @@ With **Print-CMYK**, **Print-Gray** or **Print-Spot**, if thumb tabs are on, PTX
 
 * **Crop Marks** adds cut lines around every page. To make room, each PDF page becomes 0.5 inch (about 12.7 mm) larger on every side. Only turn this on if your printer asks for crop marks. Many print-on-demand printers do *not* want them.
 * **Number of Previous PDFs to be Kept** keeps older copies of your PDF (with **_1**, **_2** … at the end of the name).
-* **Include Config Settings Within PDF** stores your settings inside the PDF, so they can be loaded back with **Import Settings**.
+* **Include Layout Settings Within PDF** stores your settings inside the PDF, so they can be loaded back with **Import Settings**.
 * **Archive (PDF/A-4)** makes a PDF that is better for long-term storage. (Only in the **Full** view.)
 * **Extract Color Inserts** and **Extra XDV Processing** are special tools. (Only in the **Full** view.)
 * **Apply Watermark PDF** puts a PDF (for example "DRAFT") on every page.
@@ -15652,7 +15702,7 @@ Click in the **Physical Paper Size** box and type the width and height, separate
 
 ### Send your settings to someone else inside the PDF
 
-1. Tick **Include Config Settings Within PDF** (ticked by default).
+1. Tick **Include Layout Settings Within PDF** (ticked by default).
 2. Click **Print** and send the PDF.
 3. The other person loads your settings from that PDF with **Import Settings** (see the chapter on importing settings).
 
@@ -15692,7 +15742,7 @@ The status line at the bottom of the window says what happened:
 * **No pages could be compared. Check the Start Page Offset** – the offset skips more pages than one of the PDFs has. Make it smaller.
 * **No differences found, but the old Diff PDF is open and cannot be removed** – close the old diff PDF in your PDF program.
 
-If the chosen comparison PDF is missing, PTXprint goes back to **Previous PDF (_1)** (when the configuration opens, when you tick **Compare PDFs**, or when you print) and says so in the status line.
+If the chosen comparison PDF is missing, PTXprint goes back to **Previous PDF (_1)** (when the layout opens, when you tick **Compare PDFs**, or when you print) and says so in the status line.
 
 **Every page shows as changed in the diff PDF.**
 The pages are probably not lined up. If one PDF has an extra page at the start (for example a cover), set **Start Page Offset**. If you changed only the margins or the gutter, tick **Smart Check**. If only the headers, footers or page numbers changed, tick **Headers + Footers** under **Ignore When Comparing**. (These options are in the **Full** view.)
@@ -15967,11 +16017,11 @@ Number · Regular+ · `s_keepVersions` · cfg `document/keepversions`
 
 Before each new PDF, the old one is copied to **_1.pdf** (older ones to **_2.pdf**, **_3.pdf** …). While **Compare PDFs** is ticked, the **_1** file is kept even if this is 0. Versions beyond the number are deleted, so rename a PDF yourself if you must keep it.
 
-##### Include Config Settings Within PDF
+##### Include Layout Settings Within PDF
 
 Checkbox, on · Regular+ · `c_inclSettingsInPDF` · cfg `document/settingsinpdf`, `finishing/inclsettings`
 
-> All the configuration settings (including the PTXprint styles, AdjLists, changes.txt, and related .tex files) can be included within the PDF in order to maintain a record of what settings were used to create that PDF. Later, these settings can be retrieved from the PDF to set up an identical configuration. This is also a way to share config settings with other users.
+> All the layout settings (including the PTXprint styles, AdjLists, changes.txt, and related .tex files) can be included within the PDF in order to maintain a record of what settings were used to create that PDF. Later, these settings can be retrieved from the PDF to set up an identical layout. This is also a way to share layout settings with other users.
 
 The PDF looks the same. To load the settings back, use **Import Settings** with the PDF as the source. Leave it ticked unless you do not want to share your settings with the PDF.
 
@@ -16287,7 +16337,7 @@ The **PDF Preview** window shows the PDF that PTXprint has just made. It opens b
 * fix small layout problems on the page: right-click a paragraph to make it one line shorter or longer, or right-click a picture to move it or change its size;
 * run the **Auto Page Fill** tool, which tries to make every page full by itself.
 
-It is a separate window that you can keep open beside the main window. Changes made here are saved with the current configuration.
+It is a separate window that you can keep open beside the main window. Changes made here are saved with the current layout.
 
 In this chapter, "pt" means point (about 0.35 mm). "em" is a width equal to the text size; in 10 pt text, 1 em is 10 pt.
 
@@ -16363,7 +16413,7 @@ Underfilled pages are always found, even when **Layout Analysis** is off, becaus
 
 The limits that decide what counts as an issue are on the main window: **Advanced** tab > **Other** > **Preview Pane: Adjustment and Analysis Settings**. The **Settings** link next to **Layout Analysis** goes there. The most useful one is **Bad Space minimum width (em)** (normally 1.3). If too many spaces are marked, make it larger. At 0, PTXprint marks only the worst spaces in the document.
 
-**Layout Analysis** turns itself off when you change book, configuration or project, and in some other cases. Tick it again when you need it.
+**Layout Analysis** turns itself off when you change book, layout or project, and in some other cases. Tick it again when you need it.
 
 ## 22.6 Adjusting paragraphs with the right-click menu
 
@@ -16409,7 +16459,7 @@ Every adjustment is stored in a list for each book, the **Adj List** (adjustment
 * **Expand** – the text width in percent (100 = normal).
 * **Parameters** and **Comment** – extra information. The Auto Page Fill tool writes its measurements here.
 
-The adjustments belong to the current configuration and are used every time you print with it. The Auto Page Fill tool uses the same list.
+The adjustments belong to the current layout and are used every time you print with it. The Auto Page Fill tool uses the same list.
 
 ### How to undo adjustments
 
@@ -16499,7 +16549,7 @@ The text width limits come from **Minimum Text Shrink** and **Maximum Text Expan
 
 ## 22.10 The buttons at the bottom of the window
 
-* **Show Report Information** – makes a report about the current configuration and opens it in your web browser.
+* **Show Report Information** – makes a report about the current layout and opens it in your web browser.
 * **Open the PDF in Default PDF Viewer** – opens the PDF in your normal PDF program.
 * **Open folder containing the PDF** – opens the output folder in your file manager.
 * **Save the PDF with a different name** – saves a copy of the PDF anywhere you like.
@@ -16567,7 +16617,7 @@ The text width limits come from **Minimum Text Shrink** and **Maximum Text Expan
 ## 22.12 Common problems
 
 **The right-click menu does not appear, or it has no shrink/expand items.**
-The menu needs information that PTXprint writes during printing. Print once with the current configuration. The menu only appears on paragraphs that have a verse reference, so it does not work on most front matter, headers or footers. Right-click the body text of a paragraph.
+The menu needs information that PTXprint writes during printing. Print once with the current layout. The menu only appears on paragraphs that have a verse reference, so it does not work on most front matter, headers or footers. Right-click the body text of a paragraph.
 
 **I chose "Try Shrink -1 line" but the paragraph did not change.**
 The paragraph has no room to lose a line. This is common for short paragraphs, or when the last line is already nearly full. Try **Shrink Both**, or shrink a longer paragraph on the same page. Also check that **Auto-update** is ticked, or click **Print (Update PDF)**.
@@ -16582,7 +16632,7 @@ Every change moves the text after it. Work from the front of the book to the bac
 **Locate...** needs **Layout Analysis** (on the **Content** tab, **Regular** or **Full** view). The arrows are greyed out when no issue of a ticked type is found in that direction. Underfilled pages can be found without Layout Analysis.
 
 **Layout Analysis has turned itself off.**
-It turns off when you change book, configuration or project, and after some other changes (for example one/two columns). Tick it again.
+It turns off when you change book, layout or project, and after some other changes (for example one/two columns). Tick it again.
 
 **Too many spaces (or almost none) are marked as bad.**
 Change **Bad Space minimum width (em)** on the **Advanced** tab > **Other** > **Preview Pane: Adjustment and Analysis Settings**. A larger value marks fewer spaces.
@@ -16778,7 +16828,7 @@ Use it to go back and change settings.
 
 Button · Regular+ · `btn_prvReport`
 
-> Display a report on the current configuration.
+> Display a report on the current layout.
 
 The report lists possible problems, for example the number of underfilled pages. The button changes colour when there are warnings or errors, and its tooltip then gives a short summary.
 
@@ -16917,7 +16967,7 @@ Also: Perform Layout Analysis of the text to highlight issues
 > - excessive horizontal space  
 > - vertical rivers of space
 
-Also makes **Locate...** available. It takes some time on large PDFs and runs again after each print while ticked. It turns itself off when you change book or configuration.
+Also makes **Locate...** available. It takes some time on large PDFs and runs again after each print while ticked. It turns itself off when you change book or layout.
 
 ##### Settings
 
@@ -17056,15 +17106,15 @@ A short slice prints faster. Make it long enough for all the pages you want to w
 
 ## 23.1 What this dialog is for
 
-The **Import Settings** dialog copies settings from somewhere else into a configuration. Use it when:
+The **Import Settings** dialog copies settings from somewhere else into a layout. Use it when:
 
 * you have a PDF that PTXprint made earlier, and want the same layout again (for example the settings were lost, or the PDF came from another person),
 * someone sent you a PTXprint ZIP archive,
-* another project or configuration has settings you want to reuse – all of them, or only some groups (for example only the pictures, or only the header and footer).
+* another project or layout has settings you want to reuse – all of them, or only some groups (for example only the pictures, or only the header and footer).
 
 You can also **extract** the settings from a PDF or ZIP into a normal folder, to look at them.
 
-To open it: on the **Basic** tab, in the **Layout Configuration** area, click **Import Settings...**. (Not shown in the **Mini** view.)
+To open it: on the **Basic** tab, in the **Layout** area, click **Import Settings...**. (Not shown in the **Mini** view.)
 
 The dialog has three parts: **Source of Settings** (where the settings come from), **Target** (where they go), and a row of **category tabs** (what to bring in).
 
@@ -17073,18 +17123,18 @@ The dialog has three parts: **Source of Settings** (where the settings come from
 Choose one of two sources:
 
 * **PDF file (with embedded settings) or ZIP archive file** – click **Select...** and choose the file.
-  * A **PDF** only works if PTXprint made it with **Include Config Settings Within PDF** turned on (on the **Finishing** tab). Otherwise PTXprint says it cannot find any settings in the file.
+  * A **PDF** only works if PTXprint made it with **Include Layout Settings Within PDF** turned on (on the **Finishing** tab). Otherwise PTXprint says it cannot find any settings in the file.
   * A **ZIP archive** is the kind of file made with **Create Archive...** on the **Help** tab.
-* **A Previously Saved Configuration** – choose the **Project** and then the **Configuration** to copy from. Settings are read from the saved files, so if the source is the configuration that is open now, click **Save** first.
+* **A Previously Saved Layout** – choose the **Project** and then, in **Layout:**, the layout to copy from. Settings are read from the saved files, so if the source is the layout that is open now, click **Save** first.
 
 ## 23.3 Target
 
 Choose where the settings go:
 
-* **A New/Existing Project and/or Configuration** – the usual choice. The current project and configuration are filled in. You can choose another existing project, and another configuration, or type a **new** configuration name. A new configuration starts with the PTXprint defaults, and then the imported settings are added. So for a new name, PTXprint ticks **Everything** and greys out the category boxes. If you then choose an existing configuration again, **Everything** is unticked again (unless you ticked it yourself).
+* **A New/Existing Project and/or Layout** – the usual choice. The current project and layout are filled in. You can choose another existing project, and another layout, or type a **new** layout name. A new layout starts with the PTXprint defaults, and then the imported settings are added. So for a new name, PTXprint ticks **Everything** and greys out the category boxes. If you then choose an existing layout again, **Everything** is unticked again (unless you ticked it yourself).
 * **An External Folder of Settings** – click **Select...** and choose a folder. PTXprint copies **all** the settings files from the source into that folder. Nothing in your projects is changed. **Everything** is turned on and the category tabs are greyed out.
 
-**OK** stays greyed out until the choices are complete: a file or source configuration, a target folder or target configuration, and at least one category ticked. It is also greyed out when the source and target are the same configuration, and when the target **Project** name you typed is not one of your projects.
+**OK** stays greyed out until the choices are complete: a file or source layout, a target folder or target layout, and at least one category ticked. It is also greyed out when the source and target are the same layout, and when the target **Project** name you typed is not one of your projects.
 
 ## 23.4 What to import: the category tabs
 
@@ -17108,20 +17158,20 @@ When **Everything** is ticked, everything is imported, whatever the other boxes 
 | **Fonts+Script** | The main fonts (regular, bold, italic, bold italic, extra), the font size, the fallback font, text direction, script and line-breaking settings, word and letter spacing, coloured text, and script-specific options. Also the fonts set inside individual styles (for styles that the target already has). Styles whose font you changed in the target keep it, unless **Override ALL Style Settings** is ticked. |
 | **Styles** | The style settings from the source (the **Styles** tab). Normally only styles that you have **not** changed in the target are updated. **Override ALL Style Settings** updates all styles. The fonts inside styles come with **Fonts+Script**, not with **Styles**. |
 | **Other** | Only the groups that you tick on the **Other** tab (see the control notes below). |
-| **Everything** | All settings in the source configuration, including the book list, copyright text, diglot and Strong's settings, the whole picture list, styles, front matter, cover, and the special files from the **Advanced** tab. |
+| **Everything** | All settings in the source layout, including the book list, copyright text, diglot and Strong's settings, the whole picture list, styles, front matter, cover, and the special files from the **Advanced** tab. |
 
 ### What happens when you click OK
 
 1. PTXprint reads the settings from the source.
-2. It changes only the ticked groups in the target configuration.
-3. It **saves** the target configuration at once.
-4. It opens the target project and configuration, and shows a message such as "Imported Settings into: ABC::NT_A5".
+2. It changes only the ticked groups in the target layout.
+3. It **saves** the target layout at once.
+4. It opens the target project and layout, and shows a message such as "Imported Settings into: ABC::NT_A5".
 
-There is no Undo. If you are not sure, import into a **new** configuration name first, and check the result there.
+There is no Undo. If you are not sure, import into a **new** layout name first, and check the result there.
 
 ## 23.5 RESET
 
-**RESET** at the bottom of the dialog sets all settings of the **current** configuration back to the PTXprint defaults, at once and without asking. It does not reset the style settings. The dialog stays open, and nothing is saved until you click **Save** or **Print (Make PDF)** (or until an import saves the configuration). Use it when you want the target to have only the imported settings, for example before you import styles.
+**RESET** at the bottom of the dialog sets all settings of the **current** layout back to the PTXprint defaults, at once and without asking. It does not reset the style settings. The dialog stays open, and nothing is saved until you click **Save** or **Print (Make PDF)** (or until an import saves the layout). Use it when you want the target to have only the imported settings, for example before you import styles.
 
 ## 23.6 Common tasks
 
@@ -17129,22 +17179,22 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 1. On the **Basic** tab, click **Import Settings...**.
 2. Click **PDF file (with embedded settings) or ZIP archive file**, then **Select...**, and choose the PDF.
-3. Under **Target**, click **A New/Existing Project and/or Configuration**. In **Configuration**, type a new name, for example `FromPDF`.
+3. Under **Target**, click **A New/Existing Project and/or Layout**. In the **Layout:** box, type a new name, for example `FromPDF`.
 4. Check that **Everything** is ticked. (For a new name, PTXprint ticks it for you. Change to the **Regular** view if you cannot see it.)
-5. Click **OK**. PTXprint opens the new configuration with the settings from the PDF.
+5. Click **OK**. PTXprint opens the new layout with the settings from the PDF.
 
-### Copy only the pictures from another configuration
+### Copy only the pictures from another layout
 
 1. Click **Import Settings...**.
-2. Click **A Previously Saved Configuration** and choose the source **Project** and **Configuration**.
-3. Check that the **Target** is the configuration you want.
+2. Click **A Previously Saved Layout** and choose the source **Project** and its layout in **Layout:**.
+3. Check that the **Target** is the layout you want.
 4. Untick **Everything**, **Layout**, **Fonts+Script**, **Styles** and **Other**. Tick **Pictures**.
 5. On the **Pictures** tab, choose **Import Entire PicList "as is"**, or **Import Elements of PicList** and tick only what you want (for example **Size, Position, Mirror, Rotation settings**).
 6. Click **OK**.
 
-### Copy the header and footer from another configuration
+### Copy the header and footer from another layout
 
-1. Click **Import Settings...** and choose the source configuration.
+1. Click **Import Settings...** and choose the source layout.
 2. Untick **Everything** and all other categories, and tick **Other**.
 3. On the **Other** tab, untick everything except **Header+Footer settings**.
 4. Click **OK**.
@@ -17155,9 +17205,9 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 2. Under **Target**, click **An External Folder of Settings**, then **Select...**, and choose an empty folder.
 3. Click **OK**. The settings files are copied into that folder.
 
-### Start a configuration again from defaults, then import styles
+### Start a layout again from defaults, then import styles
 
-1. Open the configuration on the **Basic** tab.
+1. Open the layout on the **Basic** tab.
 2. Click **Import Settings...**, then **RESET**.
 3. Choose the source, untick **Everything**, and tick **Styles** (and other groups you need).
 4. Click **OK**.
@@ -17166,15 +17216,15 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 ### "Cannot find any settings to import from the selected file"
 
-**Cause:** The PDF was made without **Include Config Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version (before 2.3). **What to do:** Use another source, for example a ZIP archive made with **Create Archive...** on the **Help** tab.
+**Cause:** The PDF was made without **Include Layout Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version (before 2.3). **What to do:** Use another source, for example a ZIP archive made with **Create Archive...** on the **Help** tab.
 
 ### The OK button is greyed out
 
-**Cause:** Something is missing: no file selected, no target folder, no target configuration, no category ticked – or the source and target are the same configuration. **What to do:** Check each part of the dialog.
+**Cause:** Something is missing: no file selected, no target folder, no target layout, no category ticked – or the source and target are the same layout. **What to do:** Check each part of the dialog.
 
 ### Everything was imported, but I ticked only one category
 
-**Cause:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked (it is ticked by default). Also, when the target is a **new** configuration or an external folder, PTXprint ticks **Everything** itself and you cannot untick it. **What to do:** Import into an existing configuration. Change to the **Regular** view (**≡** › **View Level** › **Regular View**) and untick **Everything**.
+**Cause:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked (it is ticked by default). Also, when the target is a **new** layout or an external folder, PTXprint ticks **Everything** itself and you cannot untick it. **What to do:** Import into an existing layout. Change to the **Regular** view (**≡** › **View Level** › **Regular View**) and untick **Everything**.
 
 ### The styles did not change
 
@@ -17190,7 +17240,7 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 ### Custom Script is greyed out
 
-**Cause:** The source is a PDF, which does not contain the custom script. **What to do:** Import from a ZIP archive or a saved configuration instead.
+**Cause:** The source is a PDF, which does not contain the custom script. **What to do:** Import from a ZIP archive or a saved layout instead.
 
 ### The fonts in some styles did not change
 
@@ -17198,7 +17248,7 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 ### The category boxes are greyed out and Everything is ticked
 
-**Cause:** The target is a configuration that does not exist yet (you typed a new name), or an external folder. A new configuration starts from the PTXprint defaults, so everything is imported. **What to do:** To import only some groups, choose an existing configuration as the target.
+**Cause:** The target is a layout that does not exist yet (you typed a new name), or an external folder. A new layout starts from the PTXprint defaults, so everything is imported. **What to do:** To import only some groups, choose an existing layout as the target.
 
 ## 23.8 Settings reference
 
@@ -17207,9 +17257,9 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 #### RESET
 
 Button · Basic+ · `btn_resetConfig`  
-Also: Reset the current Configuration's UI settings
+Also: Reset the current Layout's UI settings
 
-> Warning! This will reset ALL the UI settings for the CURRENT configuration to their default values.
+> Warning! This will reset ALL the UI settings for the CURRENT layout to their default values.
 >
 > Note that it will NOT reset the Style settings stored in the .sty files.
 >
@@ -17261,7 +17311,7 @@ Imports fonts inside styles (font name and font features) even when **Styles** i
 Checkbox, on · Basic+ · `c_impStyles`  
 Also: Import Styles Settings
 
-> Import the style settings (Styles tab), merged into the target configuration.
+> Import the style settings (Styles tab), merged into the target layout.
 
 Font names and font features inside styles are imported only when **Fonts+Script** (or **Everything**) is also ticked.
 
@@ -17279,9 +17329,9 @@ Groups on the **Other** tab include Body, Notes+Refs, Header+Footer, Advanced, C
 Checkbox, on · Regular+ · `c_impEverything`  
 Also: Import All Settings
 
-> Import all settings and files of the source configuration, whatever the other boxes say.
+> Import all settings and files of the source layout, whatever the other boxes say.
 
-Use it to recreate a configuration from a PDF or ZIP, or to make a full copy. Ticked by default, and ticked again when you open the dialog with no category ticked. Also turned on automatically (with the other boxes greyed out) when the target is an external folder or a new configuration. In the **Basic** view it is hidden but still works.
+Use it to recreate a layout from a PDF or ZIP, or to make a full copy. Ticked by default, and ticked again when you open the dialog with no category ticked. Also turned on automatically (with the other boxes greyed out) when the target is an external folder or a new layout. In the **Basic** view it is hidden but still works.
 
 #### Source of Settings
 
@@ -17296,30 +17346,30 @@ Also: Import: From existing PDF file or ZIP archive
 
 Click **Select...** to choose the file.
 
-##### A Previously Saved Configuration
+##### A Previously Saved Layout
 
 Radio · Basic+ · `r_impSource_config`  
-Also: Import: From Saved Configuration
+Also: Import: From Saved Layout
 
-Choosing a project or configuration in the lists below also selects this option.
+Choosing a project or layout in the lists below also selects this option.
 
 ##### Project – Import: Project name
 
 Drop-down · Basic+ · `fcb_impProject`  
-Choices: unknown · Needs: “A Previously Saved Configuration”
+Choices: unknown · Needs: “A Previously Saved Layout”
 
 > Select the project from which the settings will be imported.
 
-Choosing a project fills the **Configuration** list with its configurations and selects **Default**.
+Choosing a project fills the **Layout:** list with its layouts and selects **Default**.
 
-##### Configuration – Import: Project configuration
+##### Layout – Import: Project layout
 
 Drop-down · Basic+ · `ecb_impConfig`  
-Choices: (None) · Needs: “A Previously Saved Configuration”
+Choices: (None) · Needs: “A Previously Saved Layout”
 
-> Select a configuration from the selected project from which the settings will be imported.
+> Select a layout from the selected project from which the settings will be imported.
 
-Settings are read from the saved files, so save the source configuration first if it is open.
+Settings are read from the saved files, so save the source layout first if it is open.
 
 ##### Select...
 
@@ -17328,9 +17378,9 @@ Also: Select PDF to import settings from · Needs: “PDF file (with embedded se
 
 > Select either a PTXprint PDF or ZIP archive to import the settings from.
 >
-> Importing from a PDF will only work if the PDF contains the PTXprint configuration settings (as enabled on the Finishing tab).
+> Importing from a PDF will only work if the PDF contains the PTXprint layout settings (as enabled on the Finishing tab).
 
-Starts in the output folder of the current project, where PTXprint keeps its PDFs. If the file has no PTXprint settings, PTXprint shows an error and changes back to **A Previously Saved Configuration**. The chosen file name is shown next to the button.
+Starts in the output folder of the current project, where PTXprint keeps its PDFs. If the file has no PTXprint settings, PTXprint shows an error and changes back to **A Previously Saved Layout**. The chosen file name is shown next to the button.
 
 #### Target
 
@@ -17345,55 +17395,55 @@ Also: Extract settings to an external folder
 
 No project is changed. **Everything** is used automatically.
 
-##### A New/Existing Project and/or Configuration
+##### A New/Existing Project and/or Layout
 
 Radio · Basic+ · `r_impTarget_prjcfg`  
-Also: Import: Into Project/Configuration
+Also: Import: Into Project/Layout
 
-The usual choice. The current project and configuration are filled in when the dialog opens.
+The usual choice. The current project and layout are filled in when the dialog opens.
 
 ##### Project – Import: Project name
 
 Drop-down · Basic+ · `ecb_targetProject`  
-Choices: unknown · Needs: “A New/Existing Project and/or Configuration”
+Choices: unknown · Needs: “A New/Existing Project and/or Layout”
 
 > Select an existing project into which the settings will be imported.
 >
 > Select the project into which the settings will be imported.
 
-You cannot import into a new project. If you type a name that is not one of your projects, **OK** stays greyed out. Choosing a project here also selects **A New/Existing Project and/or Configuration** and fills the **Configuration** list.
+You cannot import into a new project. If you type a name that is not one of your projects, **OK** stays greyed out. Choosing a project here also selects **A New/Existing Project and/or Layout** and fills the **Layout:** list.
 
 ##### Select...
 
 Button · Basic+ · `btn_tgtFolder`  
 Also: Select target folder for extracted settings · Needs: “An External Folder of Settings”
 
-> Select a folder to save the settings in. This could be in a temporary location from where just the needed settings can be accessed and copied into the appropriate place of an existing config.
+> Select a folder to save the settings in. This could be in a temporary location from where just the needed settings can be accessed and copied into the appropriate place of an existing layout.
 
 Choose an empty folder, so the extracted files are easy to find. The chosen folder is shown next to the button.
 
-##### Configuration
+##### Layout
 
 Drop-down · Basic+ · `ecb_targetConfig`  
-Choices: Default · Needs: “A New/Existing Project and/or Configuration”
+Choices: Default · Needs: “A New/Existing Project and/or Layout”
 
-> Choose a configuration from the selected project into which the settings will be imported.  
->   OR Enter a NEW config name which causes a new configuration to be created for the current/new project.
+> Choose a layout from the selected project into which the settings will be imported.  
+>   OR Enter a NEW layout name which causes a new layout to be created for the current/new project.
 >
-> Select a configuration in the selected project into which the settings will be imported.
+> Select a layout in the selected project into which the settings will be imported.
 
-Importing into a new configuration is the safest way to try an import, because your existing configurations are not changed.
+Importing into a new layout is the safest way to try an import, because your existing layouts are not changed.
 
-##### Enter a name for the configuration to be saved.
+##### Enter a name for the layout to be saved.
 
 Text box · Basic+ · `t_targetConfig`  
-Needs: “A New/Existing Project and/or Configuration”
+Needs: “A New/Existing Project and/or Layout”
 
-> Enter a name for the configuration to be saved.
+> Enter a name for the layout to be saved.
 >
 > Note that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens.
 
-The text part of the target **Configuration** box. No spaces. When you type a new name, PTXprint ticks **Everything** for you.
+The text part of the target **Layout:** box. No spaces. When you type a new name, PTXprint ticks **Everything** for you.
 
 #### Pictures
 
@@ -17466,7 +17516,7 @@ Use it with a complete, final source list.
 
 Checkbox, off · Basic+ · `c_sty_OverrideAllStyles`
 
-> Normally only styles that have not been changed in the receiving configuration will be imported. But if you require ALL styles to be updated regardless of whether they have already been modified locally, then enable this option. (This also applies to fonts in styles imported with Fonts+Script.)
+> Normally only styles that have not been changed in the receiving layout will be imported. But if you require ALL styles to be updated regardless of whether they have already been modified locally, then enable this option. (This also applies to fonts in styles imported with Fonts+Script.)
 
 Without it, your own style changes in the target are kept.
 
@@ -17506,7 +17556,7 @@ Needs: “Other”
 
 > Import the thumb tab settings (Tabs+Borders tab).
 
-Use it when two configurations or projects should have matching thumb tabs.
+Use it when two layouts or projects should have matching thumb tabs.
 
 ##### Overwrite Front Matter
 
@@ -17553,7 +17603,7 @@ Needs: “Other”
 >
 > Note that it is not possible to extract a custom script from a PDF file, which is why this option is sometimes disabled.
 
-Includes whether the script is used and when it runs. PTXprint finds the script in the source (also inside a ZIP made with **Create Archive...**), copies it into the target configuration folder, and points the **Advanced** tab at the copy. For a Python script, other Python files it uses from the same folder are copied too. Greyed out (and unticked) when the source is a PDF.
+Includes whether the script is used and when it runs. PTXprint finds the script in the source (also inside a ZIP made with **Create Archive...**), copies it into the target layout folder, and points the **Advanced** tab at the copy. For a Python script, other Python files it uses from the same folder are copied too. Greyed out (and unticked) when the source is a PDF.
 
 ##### Borders + Decorations
 
@@ -17569,7 +17619,7 @@ Includes page borders and the book-title border.
 Checkbox, off · Regular+ · `c_oth_Variables`  
 Needs: “Other”
 
-> Import the variables (Peripherals tab) and the publication details: copyright statement, licence, colophon and configuration notes. The book selection and any password are not imported.
+> Import the variables (Peripherals tab) and the publication details: copyright statement, licence, colophon and layout notes. The book selection and any password are not imported.
 
 Variables that the target is missing are also added by **Front +Back Matter**.
 
@@ -17654,7 +17704,7 @@ If PTXprint does not do what you expect, you can get help here:
 ### Before you write
 
 * **Use the latest version.** Check the PTXprint home page. Your problem may already be fixed. The **About** button shows your version.
-* **Make sure you can repeat the problem.** Note the exact steps: which project, which configuration, which book, and what you clicked.
+* **Make sure you can repeat the problem.** Note the exact steps: which project, which layout, which book, and what you clicked.
 * **Make the problem small.** If the problem is in one book, print only that book. If pictures are not involved, untick pictures for now.
 * **Click Create Report...** and look at the warnings and errors. They may already tell you what is wrong.
 
@@ -17669,7 +17719,7 @@ Send one email with:
 
 ### Making a good archive file
 
-1. Select the project and configuration that shows the problem.
+1. Select the project and layout that shows the problem.
 2. Choose only the book(s) needed to show the problem. One book is best.
 3. If the problem has nothing to do with pictures, untick pictures. Pictures make the archive much larger.
 4. On the **Help** tab, click **Create Archive...**.
@@ -17712,7 +17762,7 @@ On the **Help** tab, click the blue link next to **Output PDF Location**. The fo
 
 ### Free up disk space
 
-On the **Help** tab, click **Tidy Up**. PTXprint deletes the temporary working folders for all configurations of the current project. Your PDF files and settings are kept.
+On the **Help** tab, click **Tidy Up**. PTXprint deletes the temporary working folders for all layouts of the current project. Your PDF files and settings are kept.
 
 ### Use projects from another Paratext folder
 
@@ -17846,7 +17896,7 @@ You normally do not need this folder, unless the support team asks for it. Only 
 
 Button · Basic+ · `btn_createZipArchiveXtra`
 
-> Create a ZIPped archive of all the files required to replicate this configuration. Useful for long-term archiving; but also helpful when availing technical support. The job is printed again first, so this may take a while.
+> Create a ZIPped archive of all the files required to replicate this layout. Useful for long-term archiving; but also helpful when availing technical support. The job is printed again first, so this may take a while.
 >
 > Keep the size to a minimum by turning off features (pictures?) that don't affect the issue being reported.
 >
@@ -17884,7 +17934,7 @@ Opens the **About** window (see **About dialog** above). Only shown when interne
 Button · Basic+ · `btn_deleteTempFiles`  
 Also: Delete temporary files and folders
 
-> Delete the TEMPORARY working folders of ALL configurations of this project. This will not delete the resulting PDF files, but will save some space by deleting unneeded files.
+> Delete the TEMPORARY working folders of ALL layouts of this project. This will not delete the resulting PDF files, but will save some space by deleting unneeded files.
 
 Your settings are not deleted either. The next print takes a little longer, because PTXprint must make the working files again. If a file is still open in another program, PTXprint warns that some folders could not be deleted.
 
@@ -18052,8 +18102,6 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Baseline** — The invisible line that the letters sit on.
 
-**Bible Module** — A Paratext file that lists passages to print together, for example for a lectionary. You can print one from the **Basic** tab.
-
 **Binding gutter** — Extra empty space at the inner edge of each page, near the spine, so the text does not disappear into the binding. See the **Layout** tab.
 
 **Bleed** — A picture or colour that goes past the edge of the page, so no white strip shows if the printer does not cut exactly. Usually about 3 mm. See the **Finishing** tab.
@@ -18088,7 +18136,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Column gutter** — The empty space between two columns of text. See **gutter**.
 
-**Configuration (config, layout)** — A named set of PTXprint settings for one project: page size, fonts, pictures, styles, front matter and so on. One project can have many configurations, for example a draft and a final one. Choose and make configurations on the **Basic** tab.
+**Configuration (config)** — The old name for a layout. See **Layout**.
 
 **Copyright statement** — The text that says who owns the rights to the text. PTXprint takes it from Paratext; you can change it on the **Basic** tab. Print it in the front matter with `\zcopyright`.
 
@@ -18108,7 +18156,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **DBL (Digital Bible Library)** — An online library of Scripture texts. You can download a text bundle from it and install it in PTXprint (see the **Basic** tab).
 
-**Default configuration** — The configuration called **Default** that every project has. You cannot delete, lock, replace or copy it to other projects, but you can reset it (**Reset** on the **Basic** tab, with no confirmation).
+**Default layout** — The layout called **Default** that every project has. You cannot delete, lock, replace or copy it to other projects, but you can reset it (**Reset** on the **Basic** tab, with no confirmation).
 
 **Diff PDF** — A PDF that shows in colour what changed between a new PDF and an older one (added text in the **New Text** colour, removed text in the **Old Text** colour). Make it with **Compare PDFs** on the **Finishing** tab. **Start Page Offset** lines up PDFs that start on different pages. **Smart Check** ignores lines that only moved because the margins changed.
 
@@ -18202,6 +18250,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 ## 25.14 L
 
+**Layout** — A named set of PTXprint settings for one project: page size, fonts, pictures, styles, front matter and so on. One project can have many layouts, for example a draft and a final one. Choose and make layouts on the **Basic** tab, in the **Layout** area. Older versions of PTXprint called it a layout. Do not confuse it with the **Layout** tab, which holds the page size, margins and columns.
+
 **Layout Analysis** — A check in the PDF Preview window that looks for layout problems (wide spaces, rivers, collisions and missing characters) and marks them in colour on the page.
 
 **Layout Only** — A check box in the bottom bar. When ticked, PTXprint does not process the text again if only layout settings changed, so printing is faster. It also unticks the colophon.
@@ -18214,7 +18264,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Lock Ratio** — A check box on the **Layout** tab that keeps the font size and line spacing in the same proportion. When you change one, PTXprint changes the other.
 
-**Locked configuration** — A configuration protected with a password, so that nobody changes or deletes it by mistake. See the **Basic** tab.
+**Locked layout** — A layout protected with a password, so that nobody changes or deletes it by mistake. See the **Basic** tab.
 
 ## 25.15 M
 
@@ -18224,6 +18274,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Marginal verses** — Verse numbers printed in a narrow column beside the text instead of inside it. Set them on the **Body** tab.
 
+**Markdown** — A plain-text document format with simple formatting marks, for example `#` before a heading and `*` around a word in italics. PTXprint can typeset a Markdown (.md) file chosen as a **Module** on the **Basic** tab.
+
 **Marker (USFM marker)** — A short code that starts with a backslash and says what a piece of text is. For example, `\p` starts a paragraph, `\s1` is a section heading, `\v` is a verse number and `\f` is a footnote. Each marker has a style on the **Styles** tab.
 
 **Merging mode** — How PTXprint lines up the texts of a diglot or polyglot: by chapters and verses, or by a scoring method. See the **Diglot** tab.
@@ -18231,6 +18283,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 **Mirror (picture)** — To flip a picture from left to right, as in a mirror. See the **Pictures** tab.
 
 **Mirror Pages** — A setting that makes left-hand and right-hand pages mirror each other, so items stay on the outer (or inner) edge. See the **Layout** and **Header+Footer** tabs.
+
+**Module** — A file that you print instead of whole books: a Paratext module (a .sfm file that lists passages to print together, for example for a lectionary), or a Markdown (.md) file. Choose it under **What to Print** on the **Basic** tab.
 
 **Monoglot** — A publication with only one text (not a diglot or polyglot).
 
@@ -18278,13 +18332,13 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Peripheral book** — A book that is not Scripture text, for example front matter (FRT), back matter (BAK), the glossary (GLO) or extra material (XXA, XXB…).
 
-**PicList (picture list)** — The list of all pictures in a configuration. Each line gives the picture file, its anchor, caption, size and position. PTXprint makes it from the `\fig` entries in the text, and then uses only the list. See the **Pictures** tab.
+**PicList (picture list)** — The list of all pictures in a layout. Each line gives the picture file, its anchor, caption, size and position. PTXprint makes it from the `\fig` entries in the text, and then uses only the list. See the **Pictures** tab.
 
 **Placeholder** — An empty box printed where a picture would go. It keeps the layout but makes the PDF very small.
 
 **Polyglot** — A publication with three or more texts side by side. See the **Diglot** tab.
 
-**Primary text** — In a diglot or polyglot, the text of the configuration you started from (code **L**). It controls the page size, margins, headers and footers. Compare **secondary text**.
+**Primary text** — In a diglot or polyglot, the text of the layout you started from (code **L**). It controls the page size, margins, headers and footers. Compare **secondary text**.
 
 **Project** — A Paratext project: the Scripture text that you want to print, with its settings. Choose it on the **Basic** tab.
 
@@ -18316,11 +18370,11 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Script** — A writing system, for example Latin, Arabic, Devanagari, Myanmar or Han (Chinese). Set the **Text Script** on the **Fonts+Script** tab.
 
-**Secondary text** — In a diglot or polyglot, each text other than the primary text (codes **R**, **A**, **B**…). Each has its own configuration for its fonts and other text settings.
+**Secondary text** — In a diglot or polyglot, each text other than the primary text (codes **R**, **A**, **B**…). Each has its own layout for its fonts and other text settings.
 
 **Section heading** — A heading inside a book that names the next part of the text. In USFM it is marked with `\s1`, `\s2` and so on.
 
-**Send/Receive** — The Paratext command that shares changes with the rest of the team. PTXprint configurations are shared this way. The PDFs are not.
+**Send/Receive** — The Paratext command that shares changes with the rest of the team. PTXprint layouts are shared this way. The PDFs are not.
 
 **Sidebar** — A box of extra text, for example a study note about a place or a person, separate from the Scripture text. In USFM it starts with `\esb` and ends with `\esbe`. See the **Styles** tab.
 
@@ -18348,6 +18402,8 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **TeXpert settings** — About 125 fine settings for the typesetting engine, on the **Advanced** tab, **Other** sub-tab. For experienced users. Labels turn bold when a value is changed.
 
+**Template** — A ready-made layout that comes with PTXprint (or from an add-on), for example **Mobile phone** or **Draft, A4, double-spaced**. Choose one in **Start from:** in the **New Layout** dialog. PTXprint fits its font, font size and line spacing to your project's text.
+
 **Text area** — The part of the page where the main text goes. The margins are outside it.
 
 **Thumb tab** — A coloured block at the outer edge of the page, with a short book name in it. When the book is closed, the reader can see the tabs and open the book at the right Bible book. See the **Tabs+Borders** tab.
@@ -18358,7 +18414,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 **Trim size** — The size of the finished book page after the printer cuts it. In PTXprint this is the **Page Size** on the **Layout** tab.
 
-**Tutorial** — A file with a list of steps that PTXprint carries out one at a time on the current configuration, highlighting each control. Start it with **Run Tutorial...** on the **Basic** tab. Use a practice configuration.
+**Tutorial** — A file with a list of steps that PTXprint carries out one at a time on the current layout, highlighting each control. Start it with **Run Tutorial...** on the **Basic** tab. Use a practice layout.
 
 **Typeface (face)** — One style of a font: Regular, Bold, Italic or Bold Italic.
 
@@ -18374,7 +18430,7 @@ This glossary explains the technical words and PTXprint words used in this manua
 
 ## 25.24 V
 
-**Variable** — A place-holder in the front matter, written as `\zvar|name\*`. When you print, PTXprint replaces it with a value from the variables table on the **Peripherals** tab, for example the title of the book. When you copy a configuration to other projects, each project normally keeps its own language-specific variables (titles, language name).
+**Variable** — A place-holder in the front matter, written as `\zvar|name\*`. When you print, PTXprint replaces it with a value from the variables table on the **Peripherals** tab, for example the title of the book. When you copy a layout to other projects, each project normally keeps its own language-specific variables (titles, language name).
 
 **Variable Line Spacing** — A layout choice where PTXprint may stretch the space between lines a little so that every column is filled to the bottom. Compare **Align Text to Baseline**.
 

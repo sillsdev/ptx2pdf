@@ -110,9 +110,13 @@ Never remove a fact to save words.
 * Use the exact on-screen names in **bold**, and give the path:
   "On the **Layout** tab, in the **Page Setup** area, tick **Mirror Pages**."
 * View levels are **Mini**, **Basic**, **Regular** and **Full** (Regular used to be called
-  "Default"; "Default" now only means the Default configuration or a default value). If a setting
+  "Default"; "Default" now only means the Default layout or a default value). If a setting
   is hidden at lower levels, say so: "(This is only shown in the **Full** view.)" Hidden settings
   still work, which is worth saying where it matters.
+* A saved, named set of settings is a **layout** (older versions of PTXprint called it a
+  "configuration" or "config"; only the Basic tab chapter and the glossary mention the old name).
+  Write the noun in lower case ("the Default layout", "save the layout") and the tab as "the
+  **Layout** tab", so the two are never confused.
 * If a setting is greyed out until another one is turned on, say which one.
 * Use mm and pt as PTXprint does. Explain "pt" (point = about 0.35 mm) once per chapter where it
   matters.

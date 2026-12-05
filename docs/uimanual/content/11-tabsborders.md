@@ -251,7 +251,7 @@ Chooses the section heading PDF graphic. The file name appears next to the butto
 ### @s_inclSectionShift
 Same direction as **Shift** for the verse graphic. Change it in small steps (for example 2 pt) and print to check.
 
-In older versions of PTXprint this worked the other way round. When you open a configuration saved by an older version, PTXprint changes the sign for you, so the graphic stays in place. A configuration saved by this version and opened in an older PTXprint moves the graphic the other way.
+In older versions of PTXprint this worked the other way round. When you open a layout saved by an older version, PTXprint changes the sign for you, so the graphic stays in place. A layout saved by this version and opened in an older PTXprint moves the graphic the other way.
 
 ### @s_inclSectionScale
 0.8 = 80%, 1.2 = 120%.

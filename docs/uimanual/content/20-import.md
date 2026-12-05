@@ -1,14 +1,14 @@
 ## What this dialog is for
 
-The **Import Settings** dialog copies settings from somewhere else into a configuration. Use it when:
+The **Import Settings** dialog copies settings from somewhere else into a layout. Use it when:
 
 * you have a PDF that PTXprint made earlier, and want the same layout again (for example the settings were lost, or the PDF came from another person),
 * someone sent you a PTXprint ZIP archive,
-* another project or configuration has settings you want to reuse – all of them, or only some groups (for example only the pictures, or only the header and footer).
+* another project or layout has settings you want to reuse – all of them, or only some groups (for example only the pictures, or only the header and footer).
 
 You can also **extract** the settings from a PDF or ZIP into a normal folder, to look at them.
 
-To open it: on the **Basic** tab, in the **Layout Configuration** area, click **Import Settings...**. (Not shown in the **Mini** view.)
+To open it: on the **Basic** tab, in the **Layout** area, click **Import Settings...**. (Not shown in the **Mini** view.)
 
 The dialog has three parts: **Source of Settings** (where the settings come from), **Target** (where they go), and a row of **category tabs** (what to bring in).
 
@@ -17,18 +17,18 @@ The dialog has three parts: **Source of Settings** (where the settings come from
 Choose one of two sources:
 
 * **PDF file (with embedded settings) or ZIP archive file** – click **Select...** and choose the file.
-  * A **PDF** only works if PTXprint made it with **Include Config Settings Within PDF** turned on (on the **Finishing** tab). Otherwise PTXprint says it cannot find any settings in the file.
+  * A **PDF** only works if PTXprint made it with **Include Layout Settings Within PDF** turned on (on the **Finishing** tab). Otherwise PTXprint says it cannot find any settings in the file.
   * A **ZIP archive** is the kind of file made with **Create Archive...** on the **Help** tab.
-* **A Previously Saved Configuration** – choose the **Project** and then the **Configuration** to copy from. Settings are read from the saved files, so if the source is the configuration that is open now, click **Save** first.
+* **A Previously Saved Layout** – choose the **Project** and then, in **Layout:**, the layout to copy from. Settings are read from the saved files, so if the source is the layout that is open now, click **Save** first.
 
 ## Target
 
 Choose where the settings go:
 
-* **A New/Existing Project and/or Configuration** – the usual choice. The current project and configuration are filled in. You can choose another existing project, and another configuration, or type a **new** configuration name. A new configuration starts with the PTXprint defaults, and then the imported settings are added. So for a new name, PTXprint ticks **Everything** and greys out the category boxes. If you then choose an existing configuration again, **Everything** is unticked again (unless you ticked it yourself).
+* **A New/Existing Project and/or Layout** – the usual choice. The current project and layout are filled in. You can choose another existing project, and another layout, or type a **new** layout name. A new layout starts with the PTXprint defaults, and then the imported settings are added. So for a new name, PTXprint ticks **Everything** and greys out the category boxes. If you then choose an existing layout again, **Everything** is unticked again (unless you ticked it yourself).
 * **An External Folder of Settings** – click **Select...** and choose a folder. PTXprint copies **all** the settings files from the source into that folder. Nothing in your projects is changed. **Everything** is turned on and the category tabs are greyed out.
 
-**OK** stays greyed out until the choices are complete: a file or source configuration, a target folder or target configuration, and at least one category ticked. It is also greyed out when the source and target are the same configuration, and when the target **Project** name you typed is not one of your projects.
+**OK** stays greyed out until the choices are complete: a file or source layout, a target folder or target layout, and at least one category ticked. It is also greyed out when the source and target are the same layout, and when the target **Project** name you typed is not one of your projects.
 
 ## What to import: the category tabs
 
@@ -52,20 +52,20 @@ When **Everything** is ticked, everything is imported, whatever the other boxes 
 | **Fonts+Script** | The main fonts (regular, bold, italic, bold italic, extra), the font size, the fallback font, text direction, script and line-breaking settings, word and letter spacing, coloured text, and script-specific options. Also the fonts set inside individual styles (for styles that the target already has). Styles whose font you changed in the target keep it, unless **Override ALL Style Settings** is ticked. |
 | **Styles** | The style settings from the source (the **Styles** tab). Normally only styles that you have **not** changed in the target are updated. **Override ALL Style Settings** updates all styles. The fonts inside styles come with **Fonts+Script**, not with **Styles**. |
 | **Other** | Only the groups that you tick on the **Other** tab (see the control notes below). |
-| **Everything** | All settings in the source configuration, including the book list, copyright text, diglot and Strong's settings, the whole picture list, styles, front matter, cover, and the special files from the **Advanced** tab. |
+| **Everything** | All settings in the source layout, including the book list, copyright text, diglot and Strong's settings, the whole picture list, styles, front matter, cover, and the special files from the **Advanced** tab. |
 
 ### What happens when you click OK
 
 1. PTXprint reads the settings from the source.
-2. It changes only the ticked groups in the target configuration.
-3. It **saves** the target configuration at once.
-4. It opens the target project and configuration, and shows a message such as "Imported Settings into: ABC::NT_A5".
+2. It changes only the ticked groups in the target layout.
+3. It **saves** the target layout at once.
+4. It opens the target project and layout, and shows a message such as "Imported Settings into: ABC::NT_A5".
 
-There is no Undo. If you are not sure, import into a **new** configuration name first, and check the result there.
+There is no Undo. If you are not sure, import into a **new** layout name first, and check the result there.
 
 ## RESET
 
-**RESET** at the bottom of the dialog sets all settings of the **current** configuration back to the PTXprint defaults, at once and without asking. It does not reset the style settings. The dialog stays open, and nothing is saved until you click **Save** or **Print (Make PDF)** (or until an import saves the configuration). Use it when you want the target to have only the imported settings, for example before you import styles.
+**RESET** at the bottom of the dialog sets all settings of the **current** layout back to the PTXprint defaults, at once and without asking. It does not reset the style settings. The dialog stays open, and nothing is saved until you click **Save** or **Print (Make PDF)** (or until an import saves the layout). Use it when you want the target to have only the imported settings, for example before you import styles.
 
 ## Common tasks
 
@@ -73,22 +73,22 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 1. On the **Basic** tab, click **Import Settings...**.
 2. Click **PDF file (with embedded settings) or ZIP archive file**, then **Select...**, and choose the PDF.
-3. Under **Target**, click **A New/Existing Project and/or Configuration**. In **Configuration**, type a new name, for example `FromPDF`.
+3. Under **Target**, click **A New/Existing Project and/or Layout**. In the **Layout:** box, type a new name, for example `FromPDF`.
 4. Check that **Everything** is ticked. (For a new name, PTXprint ticks it for you. Change to the **Regular** view if you cannot see it.)
-5. Click **OK**. PTXprint opens the new configuration with the settings from the PDF.
+5. Click **OK**. PTXprint opens the new layout with the settings from the PDF.
 
-### Copy only the pictures from another configuration
+### Copy only the pictures from another layout
 
 1. Click **Import Settings...**.
-2. Click **A Previously Saved Configuration** and choose the source **Project** and **Configuration**.
-3. Check that the **Target** is the configuration you want.
+2. Click **A Previously Saved Layout** and choose the source **Project** and its layout in **Layout:**.
+3. Check that the **Target** is the layout you want.
 4. Untick **Everything**, **Layout**, **Fonts+Script**, **Styles** and **Other**. Tick **Pictures**.
 5. On the **Pictures** tab, choose **Import Entire PicList "as is"**, or **Import Elements of PicList** and tick only what you want (for example **Size, Position, Mirror, Rotation settings**).
 6. Click **OK**.
 
-### Copy the header and footer from another configuration
+### Copy the header and footer from another layout
 
-1. Click **Import Settings...** and choose the source configuration.
+1. Click **Import Settings...** and choose the source layout.
 2. Untick **Everything** and all other categories, and tick **Other**.
 3. On the **Other** tab, untick everything except **Header+Footer settings**.
 4. Click **OK**.
@@ -99,9 +99,9 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 2. Under **Target**, click **An External Folder of Settings**, then **Select...**, and choose an empty folder.
 3. Click **OK**. The settings files are copied into that folder.
 
-### Start a configuration again from defaults, then import styles
+### Start a layout again from defaults, then import styles
 
-1. Open the configuration on the **Basic** tab.
+1. Open the layout on the **Basic** tab.
 2. Click **Import Settings...**, then **RESET**.
 3. Choose the source, untick **Everything**, and tick **Styles** (and other groups you need).
 4. Click **OK**.
@@ -110,15 +110,15 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 ### "Cannot find any settings to import from the selected file"
 
-**Cause:** The PDF was made without **Include Config Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version (before 2.3). **What to do:** Use another source, for example a ZIP archive made with **Create Archive...** on the **Help** tab.
+**Cause:** The PDF was made without **Include Layout Settings Within PDF** (on the **Finishing** tab), or with a very old PTXprint version (before 2.3). **What to do:** Use another source, for example a ZIP archive made with **Create Archive...** on the **Help** tab.
 
 ### The OK button is greyed out
 
-**Cause:** Something is missing: no file selected, no target folder, no target configuration, no category ticked – or the source and target are the same configuration. **What to do:** Check each part of the dialog.
+**Cause:** Something is missing: no file selected, no target folder, no target layout, no category ticked – or the source and target are the same layout. **What to do:** Check each part of the dialog.
 
 ### Everything was imported, but I ticked only one category
 
-**Cause:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked (it is ticked by default). Also, when the target is a **new** configuration or an external folder, PTXprint ticks **Everything** itself and you cannot untick it. **What to do:** Import into an existing configuration. Change to the **Regular** view (**≡** › **View Level** › **Regular View**) and untick **Everything**.
+**Cause:** **Everything** was still ticked. In the **Basic** view the **Everything** tab is hidden but still ticked (it is ticked by default). Also, when the target is a **new** layout or an external folder, PTXprint ticks **Everything** itself and you cannot untick it. **What to do:** Import into an existing layout. Change to the **Regular** view (**≡** › **View Level** › **Regular View**) and untick **Everything**.
 
 ### The styles did not change
 
@@ -134,7 +134,7 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 ### Custom Script is greyed out
 
-**Cause:** The source is a PDF, which does not contain the custom script. **What to do:** Import from a ZIP archive or a saved configuration instead.
+**Cause:** The source is a PDF, which does not contain the custom script. **What to do:** Import from a ZIP archive or a saved layout instead.
 
 ### The fonts in some styles did not change
 
@@ -142,7 +142,7 @@ There is no Undo. If you are not sure, import into a **new** configuration name 
 
 ### The category boxes are greyed out and Everything is ticked
 
-**Cause:** The target is a configuration that does not exist yet (you typed a new name), or an external folder. A new configuration starts from the PTXprint defaults, so everything is imported. **What to do:** To import only some groups, choose an existing configuration as the target.
+**Cause:** The target is a layout that does not exist yet (you typed a new name), or an external folder. A new layout starts from the PTXprint defaults, so everything is imported. **What to do:** To import only some groups, choose an existing layout as the target.
 
 ## Control notes
 
@@ -171,40 +171,40 @@ Font names and font features inside styles are imported only when **Fonts+Script
 Groups on the **Other** tab include Body, Notes+Refs, Header+Footer, Advanced, Cover, Front +Back Matter and Finishing.
 
 ### @c_impEverything
-Use it to recreate a configuration from a PDF or ZIP, or to make a full copy. Ticked by default, and ticked again when you open the dialog with no category ticked. Also turned on automatically (with the other boxes greyed out) when the target is an external folder or a new configuration. In the **Basic** view it is hidden but still works.
+Use it to recreate a layout from a PDF or ZIP, or to make a full copy. Ticked by default, and ticked again when you open the dialog with no category ticked. Also turned on automatically (with the other boxes greyed out) when the target is an external folder or a new layout. In the **Basic** view it is hidden but still works.
 
 ### @r_impSource_pdf
 Click **Select...** to choose the file.
 
 ### @r_impSource_config
-Choosing a project or configuration in the lists below also selects this option.
+Choosing a project or layout in the lists below also selects this option.
 
 ### @fcb_impProject
-Choosing a project fills the **Configuration** list with its configurations and selects **Default**.
+Choosing a project fills the **Layout:** list with its layouts and selects **Default**.
 
 ### @ecb_impConfig
-Settings are read from the saved files, so save the source configuration first if it is open.
+Settings are read from the saved files, so save the source layout first if it is open.
 
 ### @btn_impSource_pdf
-Starts in the output folder of the current project, where PTXprint keeps its PDFs. If the file has no PTXprint settings, PTXprint shows an error and changes back to **A Previously Saved Configuration**. The chosen file name is shown next to the button.
+Starts in the output folder of the current project, where PTXprint keeps its PDFs. If the file has no PTXprint settings, PTXprint shows an error and changes back to **A Previously Saved Layout**. The chosen file name is shown next to the button.
 
 ### @r_impTarget_folder
 No project is changed. **Everything** is used automatically.
 
 ### @r_impTarget_prjcfg
-The usual choice. The current project and configuration are filled in when the dialog opens.
+The usual choice. The current project and layout are filled in when the dialog opens.
 
 ### @ecb_targetProject
-You cannot import into a new project. If you type a name that is not one of your projects, **OK** stays greyed out. Choosing a project here also selects **A New/Existing Project and/or Configuration** and fills the **Configuration** list.
+You cannot import into a new project. If you type a name that is not one of your projects, **OK** stays greyed out. Choosing a project here also selects **A New/Existing Project and/or Layout** and fills the **Layout:** list.
 
 ### @btn_tgtFolder
 Choose an empty folder, so the extracted files are easy to find. The chosen folder is shown next to the button.
 
 ### @ecb_targetConfig
-Importing into a new configuration is the safest way to try an import, because your existing configurations are not changed.
+Importing into a new layout is the safest way to try an import, because your existing layouts are not changed.
 
 ### @t_targetConfig
-The text part of the target **Configuration** box. No spaces. When you type a new name, PTXprint ticks **Everything** for you.
+The text part of the target **Layout:** box. No spaces. When you type a new name, PTXprint ticks **Everything** for you.
 
 ### @r_impPics_entire
 Pictures that were only in the target are removed.
@@ -240,7 +240,7 @@ Footnotes, cross-references, note callers, note rules and study notes.
 What is shown in the header and footer, and their positions.
 
 ### @c_oth_ThumbTabs
-Use it when two configurations or projects should have matching thumb tabs.
+Use it when two layouts or projects should have matching thumb tabs.
 
 ### @c_oth_OverwriteFrtMatter
 Leave it unticked if the target has its own front matter (for example in another language) that you want to keep.
@@ -255,7 +255,7 @@ Also turns on decorations, which the cover uses.
 Includes front and back PDFs, table of contents, front matter, colophon and section introductions, plus the source's front matter pages and any variables the target does not have yet. Existing variable values in the target are not changed.
 
 ### @c_oth_customScript
-Includes whether the script is used and when it runs. PTXprint finds the script in the source (also inside a ZIP made with **Create Archive...**), copies it into the target configuration folder, and points the **Advanced** tab at the copy. For a Python script, other Python files it uses from the same folder are copied too. Greyed out (and unticked) when the source is a PDF.
+Includes whether the script is used and when it runs. PTXprint finds the script in the source (also inside a ZIP made with **Create Archive...**), copies it into the target layout folder, and points the **Advanced** tab at the copy. For a Python script, other Python files it uses from the same folder are copied too. Greyed out (and unticked) when the source is a PDF.
 
 ### @c_oth_Decorate
 Includes page borders and the book-title border.

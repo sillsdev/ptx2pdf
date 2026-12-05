@@ -57,7 +57,7 @@ With **Print-CMYK**, **Print-Gray** or **Print-Spot**, if thumb tabs are on, PTX
 
 * **Crop Marks** adds cut lines around every page. To make room, each PDF page becomes 0.5 inch (about 12.7 mm) larger on every side. Only turn this on if your printer asks for crop marks. Many print-on-demand printers do *not* want them.
 * **Number of Previous PDFs to be Kept** keeps older copies of your PDF (with **_1**, **_2** … at the end of the name).
-* **Include Config Settings Within PDF** stores your settings inside the PDF, so they can be loaded back with **Import Settings**.
+* **Include Layout Settings Within PDF** stores your settings inside the PDF, so they can be loaded back with **Import Settings**.
 * **Archive (PDF/A-4)** makes a PDF that is better for long-term storage. (Only in the **Full** view.)
 * **Extract Color Inserts** and **Extra XDV Processing** are special tools. (Only in the **Full** view.)
 * **Apply Watermark PDF** puts a PDF (for example "DRAFT") on every page.
@@ -165,7 +165,7 @@ Click in the **Physical Paper Size** box and type the width and height, separate
 
 ### Send your settings to someone else inside the PDF
 
-1. Tick **Include Config Settings Within PDF** (ticked by default).
+1. Tick **Include Layout Settings Within PDF** (ticked by default).
 2. Click **Print** and send the PDF.
 3. The other person loads your settings from that PDF with **Import Settings** (see the chapter on importing settings).
 
@@ -205,7 +205,7 @@ The status line at the bottom of the window says what happened:
 * **No pages could be compared. Check the Start Page Offset** – the offset skips more pages than one of the PDFs has. Make it smaller.
 * **No differences found, but the old Diff PDF is open and cannot be removed** – close the old diff PDF in your PDF program.
 
-If the chosen comparison PDF is missing, PTXprint goes back to **Previous PDF (_1)** (when the configuration opens, when you tick **Compare PDFs**, or when you print) and says so in the status line.
+If the chosen comparison PDF is missing, PTXprint goes back to **Previous PDF (_1)** (when the layout opens, when you tick **Compare PDFs**, or when you print) and says so in the status line.
 
 **Every page shows as changed in the diff PDF.**
 The pages are probably not lined up. If one PDF has an extra page at the start (for example a cover), set **Start Page Offset**. If you changed only the margins or the gutter, tick **Smart Check**. If only the headers, footers or page numbers changed, tick **Headers + Footers** under **Ignore When Comparing**. (These options are in the **Full** view.)

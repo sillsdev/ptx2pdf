@@ -107,7 +107,7 @@ This area is only shown in the **Regular** and **Full** views.
 
 * **Starting Page Number (for Scripture Books)** – the page number of the first page of the first
   Scripture book.
-* **Print Page Number at Bottom of Intro Page(s)** and **Print Name of Saved Config on Intro Page(s)**
+* **Print Page Number at Bottom of Intro Page(s)** and **Print Name of Saved Layout on Intro Page(s)**
   choose what goes in the footer of the first page of each book. Only one can be ticked; ticking one
   unticks the other.
 
@@ -122,7 +122,7 @@ the date. Its list has fewer items than the header lists: **-empty-**, **Page Nu
 The footer of the first page of each book follows the **Other** area:
 
 * **Print Page Number at Bottom of Intro Page(s)** ticked: the page number.
-* else, **Print Name of Saved Config on Intro Page(s)** ticked: the configuration name.
+* else, **Print Name of Saved Layout on Intro Page(s)** ticked: the layout name.
 * else: the same as **Center Footer**.
 
 In a diglot or polyglot, the letter drop-down in front of **Center Footer** chooses which text's
@@ -165,10 +165,10 @@ Footer** and **Place Footer Text Above the Bottom Margin**).
 2. Set **Space between Rule and Top of Text (pt)** (a pt, or point, is about 0.35 mm).
 3. The rule is not drawn on the first page of each book.
 
-### How do I show the name of my configuration on the printout?
+### How do I show the name of my layout on the printout?
 
 1. Switch to the **Regular** or **Full** view.
-2. On the **Header+Footer** tab, in **Other**, tick **Print Name of Saved Config on Intro Page(s)**.
+2. On the **Header+Footer** tab, in **Other**, tick **Print Name of Saved Layout on Intro Page(s)**.
 3. The name is printed at the bottom of the first page of each book, instead of the page number.
 
 ### How do I set the headers for a diglot or polyglot?
@@ -216,7 +216,7 @@ Pages where that text has no verses also show no reference for it.
 Cause: the text it used was removed from the **Diglot** tab, or its code was changed. Choose the
 letter again.
 
-**"Print Name of Saved Config" unticked itself.**
+**"Print Name of Saved Layout" unticked itself.**
 Cause: you ticked **Print Page Number at Bottom of Intro Page(s)**. Only one of the two can be used.
 
 **My own header text prints wrongly, or the PDF fails.**
@@ -244,7 +244,7 @@ Choices: L | R
 Only shown for a diglot or polyglot. **L** is the primary text and **R** the secondary text; a
 polyglot adds the letters **A** to **G** set up on the **Diglot** tab. References in this place use
 that text's book names, and its header font is used. Open the list to see the project behind each
-letter. Configurations saved with the older **Pri** / **Sec** buttons open as **L** / **R**.
+letter. Layouts saved with the older **Pri** / **Sec** buttons open as **L** / **R**.
 
 ##### Inner (Left) – Inner (left) page header settings
 
@@ -428,17 +428,17 @@ Also: Print page number at each book's Intro page footer
 
 > Print the page number at the bottom of the first page of each book (the title page, where the header is not shown).
 >
-> This cannot be used together with 'Print Name of Saved Config on Intro Page(s)'.
+> This cannot be used together with 'Print Name of Saved Layout on Intro Page(s)'.
 
 That page has no header, so without this it has no page number at all. Ticking this unticks
-**Print Name of Saved Config on Intro Page(s)**.
+**Print Name of Saved Layout on Intro Page(s)**.
 
-##### Print Name of Saved Config on Intro Page(s)
+##### Print Name of Saved Layout on Intro Page(s)
 
 Checkbox, off · Regular+ · `c_printConfigName` · cfg `footer/ifprintconfigname`  
-Also: Print the name of the config on Intro pages' footer
+Also: Print the name of the layout on Intro pages' footer
 
-> It may be helpful to print the Name of the Saved Configuration on the first page (of every book) as a reminder for later - as to which settings were used to produce the PDF.
+> It may be helpful to print the Name of the Saved Layout on the first page (of every book) as a reminder for later - as to which settings were used to produce the PDF.
 >
 > This cannot be used together with 'Print Page Number at Bottom of Intro Page(s)'.
 

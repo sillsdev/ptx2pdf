@@ -6,28 +6,28 @@ The main window is where you do all your work in PTXprint. It has three parts:
 * **The ≡ main menu** button at the top-left corner, before the first tab. It holds settings about PTXprint itself, not about your book: how to show the PDF, the **View Level**, the interface **Language**, and links to **Donate** and **Give Feedback**.
 * **The bar at the bottom of the window**, with the **Search for settings** box, the button to open the output folder, the **Quick Run** and **Layout Only** check boxes, and the **Save**, **Print (Make PDF)** and **Quit** buttons.
 
-This chapter also explains three ideas that you need everywhere in PTXprint: **configurations**, **view levels**, and how PTXprint **saves** your settings.
+This chapter also explains three ideas that you need everywhere in PTXprint: **layouts**, **view levels**, and how PTXprint **saves** your settings.
 
-## Projects and configurations
+## Projects and layouts
 
 A **project** is a Paratext project – the Scripture text that you want to print. You choose it on the **Basic** tab, in the **Project** list.
 
-A **configuration** (also called a "layout" or "config") is a named set of PTXprint settings for one project. One project can have many configurations, for example `Default` for a draft, `NT_A5` for a small New Testament, and `Large_Print`. Each configuration remembers its own page size, fonts, pictures, styles, front matter and so on.
+A **layout** (called a "configuration" or "config" in older versions of PTXprint) is a named set of PTXprint settings for one project. It is not the same as the **Layout** tab, which holds only some of those settings. One project can have many layouts, for example `Default` for a draft, `NT_A5` for a small New Testament, and `Large_Print`. Each layout remembers its own page size, fonts, pictures, styles, front matter and so on.
 
-* Every project has a configuration called **Default**. You cannot delete it, lock it or copy it to other projects, but you can reset it.
-* You choose, create, lock, copy and delete configurations on the **Basic** tab, in the **Layout Configuration** area. See the chapter about the Basic tab.
-* PTXprint keeps the configurations inside the Paratext project folder. So when you use **Send/Receive** in Paratext, other people on the team get the same configurations.
+* Every project has a layout called **Default**. You cannot delete it, lock it or copy it to other projects, but you can reset it.
+* You choose, create, lock, copy and delete layouts on the **Basic** tab, in the **Layout** area. See the chapter about the Basic tab.
+* PTXprint keeps the layouts inside the Paratext project folder. So when you use **Send/Receive** in Paratext, other people on the team get the same layouts.
 
 ## How PTXprint saves your settings
 
-* **Save** (or **Ctrl+S**) saves the settings of the current configuration.
+* **Save** (or **Ctrl+S**) saves the settings of the current layout.
 * **Print (Make PDF)** (or **Ctrl+P**) **always saves** the settings first, then makes the PDF.
-* When you choose a **different project** in the **Project** list, PTXprint saves the current configuration first.
-* When you choose a **different configuration** in the **Layout Configuration** list, PTXprint does **not** save the current one first. Click **Save** before you change, or your recent changes are lost.
+* When you choose a **different project** in the **Project** list, PTXprint saves the current layout first.
+* When you choose a **different layout** in the **Name** list on the **Basic** tab, PTXprint does **not** save the current one first. Click **Save** before you change, or your recent changes are lost.
 * **Quit** closes PTXprint **without saving**. Click **Save** or **Print (Make PDF)** before **Quit** to keep your changes.
-* If a configuration is **locked** with a password, PTXprint does not save changes to it. You can still change settings on the screen and make a PDF, but the changes are not kept.
+* If a layout is **locked** with a password, PTXprint does not save changes to it. You can still change settings on the screen and make a PDF, but the changes are not kept.
 
-Some things are remembered for you (the user), not for the configuration: the view level, the interface language, the **Show PDF** choice and the **Quick Run** setting. These stay the same for all projects and configurations.
+Some things are remembered for you (the user), not for the layout: the view level, the interface language, the **Show PDF** choice and the **Quick Run** setting. These stay the same for all projects and layouts.
 
 ## View levels
 
@@ -35,14 +35,14 @@ PTXprint has hundreds of settings. Most people need only a few. So PTXprint can 
 
 | View level | What you see | Good for |
 |---|---|---|
-| **Mini** | Only the **Basic**, **Layout**, **Fonts+Script** and **Help** tabs, and only the most important settings on them: project, books, configuration name, page size, font size, two columns, the main font. | A first look at PTXprint, or a quick draft. |
+| **Mini** | Only the **Basic**, **Layout**, **Fonts+Script** and **Help** tabs, and only the most important settings on them: project, books, layout name, page size, font size, two columns, the main font. | A first look at PTXprint, or a quick draft. |
 | **Basic** | Adds the **Body**, **Notes+Refs**, **Header+Footer**, **Pictures**, **Peripherals** and **Finishing** tabs, and more settings on each tab (margins, line spacing, bold and italic fonts, the **Import Settings** button…). On **Peripherals** and **Finishing** it shows only the main settings (table of contents and front matter; pages per sheet and comparing PDFs). | Most simple publications. |
 | **Regular** | Adds the **Diglot**, **Tabs+Borders**, **Styles**, **Advanced** and **View+Edit** tabs, and many more settings on all tabs. | Most typesetters. PTXprint uses this level the first time it starts. |
 | **Full** | Shows every setting, including the **Publications** and **Printers** tabs. | Experienced users who need special settings. |
 
 **How to change the view level:** click the **≡** button (top-left), point to **View Level**, and click **Mini View**, **Basic View**, **Regular View** or **Full View**. The current level is shown in blue and bold in that list. The change happens at once, without a restart.
 
-**Hidden settings still work.** A lower view level only *hides* settings. A hidden setting keeps its value, is still saved with the configuration, and still changes the PDF. For example, if you turned on pictures or a diglot in the **Regular** view and then change to the **Mini** view, the pictures or the diglot are still in the PDF, though you cannot see the tab. If the PDF looks different from what you expect, change to the **Full** view and check the settings again.
+**Hidden settings still work.** A lower view level only *hides* settings. A hidden setting keeps its value, is still saved with the layout, and still changes the PDF. For example, if you turned on pictures or a diglot in the **Regular** view and then change to the **Mini** view, the pictures or the diglot are still in the PDF, though you cannot see the tab. If the PDF looks different from what you expect, change to the **Full** view and check the settings again.
 
 **Search finds hidden settings.** If you choose a setting in **Search for settings** that is hidden at your view level, PTXprint changes to a higher view level to show it.
 
@@ -115,15 +115,15 @@ Click **≡** › **View Level** › **Full View** to see every setting, or **Mi
 
 ### Make a PDF
 
-1. On the **Basic** tab, choose the project, the configuration and the books.
+1. On the **Basic** tab, choose the project, the layout and the books.
 2. Click **Print (Make PDF)** (or press **Ctrl+P**).
 3. Wait. A progress bar shows that PTXprint is working. Then the PDF appears (in the preview pane, the system viewer or the output folder, depending on **Show PDF**).
 
-### Make the PDF faster while you work on the layout
+### Make the PDF faster while you adjust the pages
 
 1. Tick **Quick Run** (or press **Ctrl+Q**).
-2. If you only change layout settings (spacing, margins, styles), you can also tick **Layout Only** (Regular and Full views).
-3. When the layout is ready, untick **Quick Run** and click **Print (Make PDF)** one more time, so that the table of contents, page references and other details are correct.
+2. If you only change formatting settings (spacing, margins, styles), you can also tick **Layout Only** (Regular and Full views).
+3. When the pages look right, untick **Quick Run** and click **Print (Make PDF)** one more time, so that the table of contents, page references and other details are correct.
 
 ### Show the PDF in another program
 
@@ -137,7 +137,7 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 
 1. Click **Save** first, so you do not lose changes.
 2. Click **≡** › **Language** and click a language.
-3. PTXprint closes its window and opens it again in the new language, with the same project and configuration.
+3. PTXprint closes its window and opens it again in the new language, with the same project and layout.
 
 ## Common problems
 
@@ -149,9 +149,9 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 
 **Likely cause:** The setting was turned on in a higher view level, and now that tab is hidden. Hidden settings still work. **What to do:** Change to **Full View** and turn the feature off on its tab.
 
-### I lost my changes after I chose another configuration
+### I lost my changes after I chose another layout
 
-**Likely cause:** PTXprint does not save the current configuration when you choose another one in the **Layout Configuration** list. **What to do:** Always click **Save** (or **Print (Make PDF)**) before you change to another configuration.
+**Likely cause:** PTXprint does not save the current layout when you choose another one in the **Name** list on the **Basic** tab. **What to do:** Always click **Save** (or **Print (Make PDF)**) before you change to another layout.
 
 ### I lost my changes after I clicked Quit
 
@@ -183,7 +183,7 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 
 ### The changes I make are not kept
 
-**Likely cause:** The configuration is locked with a password, so it is not saved. **What to do:** On the **Basic** tab, click the lock button and enter the password to unlock it. Or use **Save As** to make a new configuration.
+**Likely cause:** The layout is locked with a password, so it is not saved. **What to do:** On the **Basic** tab, click the lock button and enter the password to unlock it. Or use **New Layout...** to make a new layout.
 
 ## Control notes
 
@@ -191,10 +191,10 @@ Click the **Open folder containing the PDF** button at the bottom of the window 
 The current choice is shown in blue. When you click a choice, PTXprint uses it at once to show the last PDF, and remembers it for all projects. **Preview Pane** is best for most people: PTXprint can then update the preview itself, and no other program keeps the PDF file open.
 
 ### @btn_menu_level
-The current level is shown in blue. PTXprint remembers the view level for you, not for each configuration. The first time PTXprint starts, it uses the **Regular View**.
+The current level is shown in blue. PTXprint remembers the view level for you, not for each layout. The first time PTXprint starts, it uses the **Regular View**.
 
 ### @btn_menu_lang
-The current language is shown in blue. When you choose another language, PTXprint closes and opens its window again in that language, with the same project and configuration. PTXprint saves your settings first (a locked configuration is not saved). This changes only the PTXprint menus and labels, not the language of your book.
+The current language is shown in blue. When you choose another language, PTXprint closes and opens its window again in that language, with the same project and layout. PTXprint saves your settings first (a locked layout is not saved). This changes only the PTXprint menus and labels, not the language of your book.
 
 ### @btn_menu_donate
 Opens the SIL donation web page in your web browser. If **Disable ALL Internet Use** is ticked on the **Advanced** tab, PTXprint shows a message instead.
@@ -203,7 +203,7 @@ Opens the SIL donation web page in your web browser. If **Disable ALL Internet U
 Opens the feedback form in your web browser. It needs Internet access (see **Disable ALL Internet Use** on the **Advanced** tab).
 
 ### @lb_Basic
-Choose the project, the configuration and the books here. Always visible.
+Choose the project, the layout and the books here. Always visible.
 
 ### @lb_Layout
 Some number labels on this tab become bold when you change the value from the default.
@@ -242,7 +242,7 @@ Look at and edit the front matter, adjust lists, log files and the processed tex
 Front matter, table of contents, back matter and variables. The label turns blue when front matter, front or back PDFs, or an automatic table of contents is turned on. In the **Basic** view it shows only the table of contents and front matter settings.
 
 ### @lb_Publications
-Define several publications from one configuration and print them together.
+Define several publications from one layout and print them together.
 
 ### @lb_Cover
 This tab is normally not shown in the main window.
@@ -275,16 +275,16 @@ Press **Enter** (or click the magnifying-glass icon) to search. Click a result: 
 Opens the folder in your file manager. In views where this button is hidden, use **≡** › **Show PDF** › **Output Folder**.
 
 ### @c_quickRun
-Without it, PTXprint runs the typesetting several times (up to 5) so that the table of contents, cross-page details and page layout are correct. With it, it runs only once. Tick it while you try out settings. Untick it for the final PDF. PTXprint remembers this setting for you, not for the configuration.
+Without it, PTXprint runs the typesetting several times (up to 5) so that the table of contents, cross-page details and page layout are correct. With it, it runs only once. Tick it while you try out settings. Untick it for the final PDF. PTXprint remembers this setting for you, not for the layout.
 
 ### @c_noupdate
-Faster when you only change layout, spacing or style settings. Settings that change the text include which books, footnotes, or verse numbers to include. If you tick it while the colophon is turned on, PTXprint turns the colophon off.
+Faster when you only change page, spacing or style settings. Settings that change the text include which books, footnotes, or verse numbers to include. If you tick it while the colophon is turned on, PTXprint turns the colophon off.
 
 ### @b_print2ndDiglotText
 Only appears when the main window shows the secondary project of a diglot (after you switch to it on the **Diglot** tab).
 
 ### @btn_saveConfig
-Saves all settings of the current configuration, including hidden ones. You do not need it before **Print (Make PDF)**, because printing saves too. Greyed out when PTXprint cannot print (for example when no project is selected) and when the configuration is locked. If you typed a new name in the configuration name box on the **Basic** tab, **Save** creates a new configuration with that name.
+Saves all settings of the current layout, including hidden ones. You do not need it before **Print (Make PDF)**, because printing saves too. Greyed out when PTXprint cannot print (for example when no project is selected) and when the layout is locked. If you typed a new name in the layout **Name** box on the **Basic** tab, **Save** creates a new layout with that name.
 
 ### @b_print
 First checks that there are books to print and that the main font is set. If an old PDF with the same name is open in another program, PTXprint asks you to close it. While PTXprint is printing, you cannot start another print. When you are looking at the secondary text of a diglot, this button is called **Return to Primary**.

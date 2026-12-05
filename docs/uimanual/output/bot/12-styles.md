@@ -10,7 +10,7 @@ The tab is only shown in the **Regular** and **Full** views (see the chapter abo
 
 Many other tabs have small blue links with a marker name (for example next to the verse number or heading settings). Click one to jump straight to that marker on the **Styles** tab. The tab label moves a little to show you where you are.
 
-Changes show in the PDF only after you click **Print (Make PDF)** again. Style changes are saved with the current configuration.
+Changes show in the PDF only after you click **Print (Make PDF)** again. Style changes are saved with the current layout.
 
 ## 15.2 The marker list
 
@@ -37,7 +37,7 @@ PTXprint reads several stylesheets in order. Later ones override earlier ones:
 1. The standard Paratext stylesheet (you cannot change it).
 2. PTXprint's own additions (you cannot change them).
 3. The project's `custom.sty`, if there is one. It can be edited from the **Advanced** tab. It also affects how Paratext shows the text.
-4. Your changes on this **Styles** tab, saved with the configuration.
+4. Your changes on this **Styles** tab, saved with the layout.
 5. `ptxprint-mods.sty`, if there is one. It can be edited from the **Advanced** tab. Because it comes last, it wins over everything else.
 
 A setting name in **bold** (for example **Font Size Factor**) means you changed this value on the **Styles** tab, so it differs from the stylesheets underneath. Click the bold name to go back to the original value of that one setting. Click Reset to remove all your changes to the style.
@@ -681,7 +681,7 @@ Greyed out by: “Lock UI Layout Settings”
 >
 > Optional: custom.sty contains style modifications that are project-wide and also affect display of text within Paratext itself (can be edited from the Advanced tab). Typically used to add project-specific markers.
 >
-> ptxprint.sty contains the config's settings as edited by this Styles editor.
+> ptxprint.sty contains the layout's settings as edited by this Styles editor.
 >
 > Optional: ptxprint-mods.sty can be edited from the Advanced tab. Because it comes last, it takes priority.
 

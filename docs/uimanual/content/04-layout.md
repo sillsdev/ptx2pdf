@@ -18,7 +18,7 @@ This area holds **Page Size**, **Base Font Size (pt)**, **Base Line Spacing (pt)
 
 ### Page size
 
-Choose a size from the **Page Size** list, or type your own: width, comma, height, for example `148mm, 210mm`. You can use `mm`, `cm` or `in`. A typed size is saved when you save the configuration (or click **Print**). After that, it is in the list for all your projects. To remove a saved size, select it, right-click in the box and choose **Remove**. Ask your printer for the exact trim size (the size of the finished, cut page) before you start. Changing the page size later moves every line.
+Choose a size from the **Page Size** list, or type your own: width, comma, height, for example `148mm, 210mm`. You can use `mm`, `cm` or `in`. A typed size is saved when you click **Save** (or **Print**). After that, it is in the list for all your projects. To remove a saved size, select it, right-click in the box and choose **Remove**. Ask your printer for the exact trim size (the size of the finished, cut page) before you start. Changing the page size later moves every line.
 
 ### Font size and line spacing (and how they work together)
 
@@ -315,7 +315,7 @@ In mm. A few mm is common for a normal book; 40 mm or more for a journaling layo
 A bigger value gives fewer lines per page. If **Lock Ratio** is ticked, changing this also changes **Base Font Size (pt)**. Line spacing for other paragraph types (for example footnotes) is set relative to this on the **Styles** tab.
 
 ### @ecb_pagesize
-The finished (trimmed) page size. You can use mm, cm or in. A typed size is saved when you save the configuration. Set this before detailed page work, because every page re-flows when it changes.
+The finished (trimmed) page size. You can use mm, cm or in. A typed size is saved when you click **Save**. Set this before detailed page work, because every page re-flows when it changes.
 
 ### @s_fontsize
 Headings, footnotes, verse numbers and other text grow or shrink with it. 9–12 pt is typical for Bibles. If **Lock Ratio** is ticked, changing this also changes **Base Line Spacing (pt)**.

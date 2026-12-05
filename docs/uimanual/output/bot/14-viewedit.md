@@ -22,7 +22,7 @@ Each small tab (sub-tab) along the top shows one file.
 
 | Sub-tab | What it shows | Can you edit it here? |
 |---|---|---|
-| **Front Matter** | The front matter for this configuration (title page, copyright page, contents, and so on). | **Yes.** This is the main place to edit front matter. |
+| **Front Matter** | The front matter for this layout (title page, copyright page, contents, and so on). | **Yes.** This is the main place to edit front matter. |
 | **Adj List** | A table of paragraph adjustments for the **Book in Focus**. | **Yes.** You can change values in the table. |
 | **Final SFM** | The text of one book after PTXprint has applied all its changes, as it was sent to the typesetter. | **No – look only.** It is created again each time you print. |
 | **.tex file** | The control file that PTXprint wrote for the last print run. | **No – look only.** |
@@ -66,7 +66,7 @@ changes. PTXprint saves them:
 
 To throw away your changes, click **Refresh** (or press F5) before you click elsewhere.
 
-If the configuration is locked (see the **Basic** tab), you cannot generate or save front
+If the layout is locked (see the **Basic** tab), you cannot generate or save front
 matter, and **Autosave** is turned off.
 
 ## 17.4 The Generate button
@@ -105,7 +105,7 @@ The front matter uses USFM markers, as in Paratext (for example `\mt1` for a mai
 `\pc` for a centred paragraph). PTXprint also understands extra codes that start with `\z`,
 often called **z-codes**. Hold the mouse over the information button for a short list.
 
-Each configuration has its own front matter. If you make a new configuration, check its
+Each layout has its own front matter. If you make a new layout, check its
 front matter too.
 
 ### Sections (periph)
@@ -137,7 +137,7 @@ Put these codes after a paragraph marker, for example: `\pc \zcopyright`
 `\zvar|maintitle\*` is a **variable**: a place-holder for a piece of text. When you print,
 PTXprint replaces it with the value from the variables table on the **Peripherals** tab. You
 can make up your own names, for example `\zvar|printedby\*`. The values are saved with the
-configuration, so two configurations can use the same front matter with different titles.
+layout, so two layouts can use the same front matter with different titles.
 
 `\zvar|toctitle\*` is special. It uses the text in the **Table of contents title** box on the
 **Peripherals** tab.
@@ -294,7 +294,7 @@ You are using the **Basic** or **Mini** view. Change the view level to **Regular
 
 **The Generate button is greyed out.**
 It does not work on the **.tex file**, **XeTeX Log** and **Settings** sub-tabs. On the
-**Front Matter** sub-tab, it is also greyed out when the configuration is locked.
+**Front Matter** sub-tab, it is also greyed out when the layout is locked.
 
 **"The Book in focus is not within scope".**
 You clicked **Generate** on the **Adj List** sub-tab, but the **Book in Focus** is not in the
@@ -375,7 +375,7 @@ Also: Generate front matter: DIGLOT (for Diglot/Polyglot publications)
 > Like the ADVANCED template it uses \zvar|variables\* and  
 > \zglot|L\* / \zglot|R\* markers for column-specific content, so it requires editing before use and is NOT suitable for use inside Paratext without prior modification.
 >
-> If this option is disabled, the Diglot setting is not enabled for this configuration.
+> If this option is disabled, the Diglot setting is not enabled for this layout.
 
 Has sections for both languages (for example two prefaces taken from each side's INT book)
 and also cover sections. Expect to delete several sections.
@@ -493,7 +493,7 @@ Button · Regular+ · `btn_infoViewEdit`
 >   sortb – alphabetical (main) list sorted by \toc2  
 >   sortc – alphabetical (main) list sorted by \toc3
 >
-> In addition to the above-mentioned codes, you may specify your own config-specific \zvar|variables\* as place-holders. Click on 'Edit Variables...' to assign values to these variables on the Peripherals tab. For example:  
+> In addition to the above-mentioned codes, you may specify your own layout-specific \zvar|variables\* as place-holders. Click on 'Edit Variables...' to assign values to these variables on the Peripherals tab. For example:  
 >   \mt1 \zvar|maintitle\*  
 >   \mt2 \zvar|subtitle\*
 
@@ -508,7 +508,7 @@ Checkbox, on · Regular+ · `c_autoSave` · cfg `config/autosave`
 
 When not ticked, PTXprint asks "Save changes?" when you click outside the text area. Untick it
 if you often experiment and want to be asked. Greyed out on the look-only sub-tabs and when
-the configuration is locked.
+the layout is locked.
 
 #### Book in Focus – Adjust display font size
 
