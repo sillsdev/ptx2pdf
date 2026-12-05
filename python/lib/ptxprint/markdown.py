@@ -18,8 +18,8 @@ The document can start with a front matter block of settings:
   bullet    what starts each item of a bulleted list (default •; "bullet:" on its own for nothing).
 
 A heading that ends in {#id} gets an anchor with that id: links to "#id" jump to it, and (down to the
-outline level) it is a bookmark. Links become \jmp, code \zcode and code blocks \zpre (define these two in
-the job's stylesheet), and strikethrough \zs.
+outline level) it is a bookmark. Links become \jmp, code \zcode, code blocks \zpre and strikethrough \zs
+(ptx2pdf.sty gives these three default styles; a project's stylesheet can override them).
 
 Footnotes ("text[^1]" with "[^1]: the note" anywhere, or inline "text^[the note]") become \f + \ft ...\f*
 at the reference; a note's later paragraphs start with \fp.
