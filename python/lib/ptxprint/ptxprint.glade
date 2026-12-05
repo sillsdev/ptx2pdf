@@ -2395,7 +2395,7 @@ Spaces are not permitted.</property>
                 </child>
                 <child>
                   <object class="GtkEntry" id="t_configName">
-                    <property name="name">Enter a name for the configuration to be saved</property>
+                    <property name="name">Enter a name for the layout to be saved</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="can-default">True</property>
@@ -3836,7 +3836,7 @@ Exists in Target Project(s):</property>
                     <child>
                       <object class="GtkRadioButton" id="r_copyConfig_noReplace">
                         <property name="label" translatable="yes">Do NOT Replace Existing Layout</property>
-                        <property name="name">Copy Config: Do NOT Replace Existing Config</property>
+                        <property name="name">Copy Layout: Do NOT Replace Existing Layout</property>
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
@@ -3862,7 +3862,7 @@ projects for the first time.</property>
                     <child>
                       <object class="GtkRadioButton" id="r_copyConfig_merge">
                         <property name="label" translatable="yes">Merge Layouts From Both</property>
-                        <property name="name">Copy Config: MERGE Configurations From Both</property>
+                        <property name="name">Copy Layout: MERGE Layouts From Both</property>
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
@@ -3888,7 +3888,7 @@ retained if there is a clash of settings).</property>
                     <child>
                       <object class="GtkRadioButton" id="r_copyConfig_overwrite">
                         <property name="label" translatable="yes">Overwrite With Recent Changes</property>
-                        <property name="name">Copy Config: OVERWRITE With Recent Changes</property>
+                        <property name="name">Copy Layout: OVERWRITE With Recent Changes</property>
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
@@ -3928,7 +3928,7 @@ source project's setting will "win").</property>
             <child>
               <object class="GtkCheckButton" id="c_copyConfig_skipVars">
                 <property name="label" translatable="yes">Keep each project's own language-specific variables</property>
-                <property name="name">Copy Config: Keep target project's own variables</property>
+                <property name="name">Copy Layout: Keep target project's own variables</property>
                 <property name="visible">True</property>
                 <property name="can-focus">True</property>
                 <property name="receives-default">False</property>
@@ -4060,7 +4060,7 @@ saved layout.</property>
                 </child>
                 <child>
                   <object class="GtkEntry" id="t_password">
-                    <property name="name">Enter password for config</property>
+                    <property name="name">Enter password for layout</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="has-focus">True</property>
@@ -4236,7 +4236,7 @@ Spaces are not permitted.</property>
                 </child>
                 <child>
                   <object class="GtkEntry" id="t_newMonoglotConfigName">
-                    <property name="name">Enter a name for the configuration to be saved</property>
+                    <property name="name">Enter a name for the layout to be saved</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="can-default">True</property>
@@ -4718,7 +4718,7 @@ you should receive an immediate response by email.</property>
             <child>
               <object class="GtkButton" id="btn_imagePicker_ok">
                 <property name="label">Add Images to PicList</property>
-                <property name="name">Add Images to Current Configuration's PicList</property>
+                <property name="name">Add Images to Current Layout's PicList</property>
                 <property name="visible">True</property>
                 <property name="can-focus">True</property>
                 <property name="receives-default">True</property>
@@ -7132,7 +7132,7 @@ how the border settings affect the final outcome.</property>
             <child>
               <object class="GtkButton" id="btn_resetConfig">
                 <property name="label" translatable="yes">RESET</property>
-                <property name="name">Reset the current Configuration's UI settings</property>
+                <property name="name">Reset the current Layout's UI settings</property>
                 <property name="visible">True</property>
                 <property name="can-focus">True</property>
                 <property name="receives-default">True</property>
@@ -7270,7 +7270,7 @@ Importing from a PTXprint ZIP archive
                             <child>
                               <object class="GtkRadioButton" id="r_impSource_config">
                                 <property name="label" translatable="yes">A Previously Saved Layout:</property>
-                                <property name="name">Import: From Saved Configuration</property>
+                                <property name="name">Import: From Saved Layout</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
@@ -7317,7 +7317,7 @@ settings will be imported.</property>
                             </child>
                             <child>
                               <object class="GtkComboBoxText" id="ecb_impConfig">
-                                <property name="name">Import: Project configuration</property>
+                                <property name="name">Import: Project layout</property>
                                 <property name="width-request">200</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
@@ -7479,7 +7479,7 @@ lost settings from a known good PDF or Zip archive.</property>
                             <child>
                               <object class="GtkRadioButton" id="r_impTarget_prjcfg">
                                 <property name="label" translatable="yes">A New/Existing Project and/or Layout:</property>
-                                <property name="name">Import: Into Project/Configuration</property>
+                                <property name="name">Import: Into Project/Layout</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
@@ -17542,7 +17542,7 @@ saved/shared layout named above.</property>
                                     </child>
                                     <child>
                                       <object class="GtkEntry" id="t_configNotes">
-                                        <property name="name">(Optional) Notes about configuration</property>
+                                        <property name="name">(Optional) Notes about layout</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="tooltip-text" translatable="yes">Optional: Provide a description about the
@@ -17585,7 +17585,7 @@ for this layout.</property>
                                     </child>
                                     <child>
                                       <object class="GtkButton" id="btn_lockunlock">
-                                        <property name="name">Lock configuration</property>
+                                        <property name="name">Lock layout</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
@@ -17615,7 +17615,7 @@ locked.</property>
                                     </child>
                                     <child>
                                       <object class="GtkButton" id="btn_copyToTargetProj">
-                                        <property name="name">Copy configuration to other projects </property>
+                                        <property name="name">Copy layout to other projects </property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
@@ -17641,7 +17641,7 @@ Adjust lists are not copied.</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">False</property>
                                         <property name="tooltip-text" translatable="yes">Select a previously-saved layout
-layout to retrieve those settings.
+to retrieve those settings.
 
 Note: changes to the current layout
 are not saved automatically when you
@@ -17709,7 +17709,7 @@ of the same Paratext project.</property>
                                         <child>
                                           <object class="GtkButton" id="btn_deleteConfig">
                                             <property name="label">gtk-delete</property>
-                                            <property name="name">Delete configuration</property>
+                                            <property name="name">Delete layout</property>
                                             <property name="width-request">80</property>
                                             <property name="visible">True</property>
                                             <property name="can-focus">True</property>
@@ -17764,7 +17764,7 @@ There is no confirmation.</property>
                                     </child>
                                     <child>
                                       <object class="GtkButton" id="btn_importSettings">
-                                        <property name="name">Import settings from PDFs, ZIP files or other Configurations</property>
+                                        <property name="name">Import settings from PDFs, ZIP files or other Layouts</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
@@ -27579,7 +27579,7 @@ of Saved Layout on Intro Page(s)'.</property>
                                     <child>
                                       <object class="GtkCheckButton" id="c_printConfigName">
                                         <property name="label" translatable="yes">Print Name of Saved Layout on Intro Page(s)</property>
-                                        <property name="name">Print the name of the config on Intro pages' footer</property>
+                                        <property name="name">Print the name of the layout on Intro pages' footer</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">False</property>
@@ -39598,7 +39598,7 @@ PDFs to be Kept:</property>
                                 <child>
                                   <object class="GtkCheckButton" id="c_inclSettingsInPDF">
                                     <property name="label" translatable="yes">Include Layout Settings Within PDF</property>
-                                    <property name="name">Include config settings within PDF</property>
+                                    <property name="name">Include layout settings within PDF</property>
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">False</property>
@@ -41581,7 +41581,7 @@ print a diglot with both texts.</property>
                 <child>
                   <object class="GtkButton" id="btn_saveConfig">
                     <property name="label">Save</property>
-                    <property name="name">Save configuration</property>
+                    <property name="name">Save layout</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">True</property>

@@ -46,7 +46,7 @@ class PolyglotSetup(Gtk.Box):
         self.add_column("Code", m.code, editable=True, renderer_type="combo", options=self.codes, align="center", width=40)
         self.add_column("1|2", m.pg, editable=True, renderer_type="combo", options=self.spread_side, align="center", width=40)
         self.add_column("Project", m.prj, editable=True, renderer_type="combo", options=self.project_liststore, width=80)
-        self.add_column("Configuration", m.cfg, editable=True, renderer_type="combo", options=[''], width=110)
+        self.add_column(_("Layout"), m.cfg, editable=True, renderer_type="combo", options=[''], width=110)
         self.add_column("Captions", m.captions, editable=True, renderer_type="toggle", align="center", width=50)
         self.add_column("Font Size", m.fontsize, editable=True, renderer_type="text", align="right", width=60)
         self.add_column("Spacing", m.baseline, editable=True, renderer_type="text", align="right", width=60)
@@ -203,7 +203,7 @@ class PolyglotSetup(Gtk.Box):
                 column = Gtk.TreeViewColumn(title, renderer, text=col_id, background=m.color)
 
             # Special handling for 'Config' column (column 3) a set of liststores - one per row
-            if col_id == m.cfg:  # Special handling for "Configuration" column
+            if col_id == m.cfg:  # Special handling for the "Layout" column
                 self.ls_config = [Gtk.ListStore(str) for _ in range(9)] # len(self.liststore) # Create a ListStore per row
 
                 # Assign the correct ListStore to each row dynamically
