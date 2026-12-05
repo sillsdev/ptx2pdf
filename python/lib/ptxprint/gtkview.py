@@ -2925,7 +2925,7 @@ class GtkViewModel(ViewModel):
             self.updateFonts()
             self.readConfig("Default")
             self.fillCopyrightDetails()
-            self.doStatus(_("The 'Default' config settings have been reset.") + sec, warning=bool(sec))
+            self.doStatus(_("The 'Default' layout settings have been reset.") + sec, warning=bool(sec))
             return
         else:
             dialog = self.builder.get_object("dlg_confirmDelete")
@@ -2937,7 +2937,7 @@ class GtkViewModel(ViewModel):
             dialog.hide()
             if response != Gtk.ResponseType.YES:
                 return # Don't delete anything!
-            msg = _("Deleted config: {}".format(cfg))
+            msg = _("Deleted layout: {}").format(cfg)
             
             if not cfg or not delCfgPath or not os.path.exists(os.path.join(delCfgPath, "ptxprint.cfg")):
                 self.doStatus(_("Internal error occurred, trying to delete a directory tree") + _("Folder: ") + str(delCfgPath), warning=True)
@@ -4443,7 +4443,7 @@ class GtkViewModel(ViewModel):
                     self.doError(_("File not found"), str(e))
             if projlist and self.get("c_diglot"):
                 # the copy can't know which project each target uses for its other text(s)
-                self.doStatus(_("Diglot configuration copied to: {}. Now open each of them and set its own "
+                self.doStatus(_("Diglot layout copied to: {}. Now open each of them and set its own "
                                 "secondary (R) project on the Diglot tab.").format(
                                 " ".join(p.prjid for p in projlist)), warning=True)
             if projlist:
@@ -5369,7 +5369,7 @@ class GtkViewModel(ViewModel):
         cfgname = self.cfgid
         self._editProcFile("ptxprint-mods.tex", "cfg",
             intro=_(_("""% This is the .tex file specific for the {} project used by PTXprint.
-% Saved Configuration name: {}
+% Saved Layout name: {}
 """).format(self.project.prjid, cfgname)))
         self.onRefreshViewerTextClicked(None)
 
@@ -5377,7 +5377,7 @@ class GtkViewModel(ViewModel):
         cfgname = self.cfgid
         self._editProcFile("ptxprint-premods.tex", "cfg",
             intro=_(_("""% This is the preprocessing .tex file specific for the {} project used by PTXprint.
-% Saved Configuration name: {}
+% Saved Layout name: {}
 """).format(self.project.prjid, cfgname)))
         self.onRefreshViewerTextClicked(None)
 
@@ -5722,10 +5722,10 @@ class GtkViewModel(ViewModel):
 
         zipdata = getPDFconfig(pdfORzipFile[0])
         if zipdata is None:
-            self.doError(_("PDF/ZIP Import Config Error"), 
+            self.doError(_("PDF/ZIP Import Layout Error"), 
                     secondary=_("Cannot find any settings to import from the selected file.\n\n") + \
                             _("If importing from a PDF (created with PTXprint version 2.3 or later) check ") + \
-                            _("if it was created with 'Include Config Settings Within PDF' option enabled."))
+                            _("if it was created with 'Include Layout Settings Within PDF' option enabled."))
             return
 
         self.set("r_impSource", "pdf")
@@ -6017,7 +6017,7 @@ class GtkViewModel(ViewModel):
         parts = [t for t in [summary, detail] if t]
         if len(parts) == 2 and parts[0] == parts[1]:
             parts = parts[:1]
-        tooltip = "\n".join(parts) or _("Display a report on the current configuration.")
+        tooltip = "\n".join(parts) or _("Display a report on the current layout.")
         prv.set_tooltip_text(tooltip)
         img = self.builder.get_object("icon_prvReport")
         if img is not None:
@@ -6838,10 +6838,10 @@ class GtkViewModel(ViewModel):
                                    buttons=Gtk.ButtonsType.NONE,
                                    message_format=_("Existing cover settings found"))
         if why == "changed":
-            what = _("The cover settings in this configuration (in the styles and/or the local Front Matter) "
+            what = _("The cover settings in this layout (in the styles and/or the local Front Matter) "
                      "have been changed since the Cover Wizard made them, so it no longer knows what they are.")
         else:
-            what = _("This configuration already has cover settings (in the styles and/or the local Front Matter) "
+            what = _("This layout already has cover settings (in the styles and/or the local Front Matter) "
                      "that were not made by the Cover Wizard.")
         if why == "changed":
             # The wizard still has its own settings for this cover, so it can carry on from those
@@ -7466,7 +7466,7 @@ class GtkViewModel(ViewModel):
     def getPicsInConfig(self, booklist):
         pics = [newBase(x["src"]) for x in self.picinfos.get_pics() if x["anchor"][:3] in booklist]
         if len(pics) == 0:
-            _errText = _("No illustrations were detected for this configuration.")
+            _errText = _("No illustrations were detected for this layout.")
             self.doError("Request Error", secondary=_errText, \
                       title="PTXprint", copy2clip=False, show=True)
         return pics

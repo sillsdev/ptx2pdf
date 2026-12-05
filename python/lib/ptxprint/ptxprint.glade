@@ -2560,8 +2560,8 @@ PDF files which will remain in that folder.</property>
     <property name="type-hint">dialog</property>
     <property name="message-type">warning</property>
     <property name="buttons">yes-no</property>
-    <property name="text" translatable="yes">You are about to CREATE a diglot (or polyglot) configuration. This setting cannot be undone.</property>
-    <property name="secondary-text" translatable="yes">Consider using the &lt;b&gt;Save As...&lt;/b&gt; button to create a NEW Configuration Layout before proceeding to enable the Diglot. &lt;b&gt;Are you sure you want to CONTINUE?&lt;/b&gt;</property>
+    <property name="text" translatable="yes">You are about to CREATE a diglot (or polyglot) layout. This setting cannot be undone.</property>
+    <property name="secondary-text" translatable="yes">Consider using the &lt;b&gt;New Layout...&lt;/b&gt; button to create a NEW Layout before proceeding to enable the Diglot. &lt;b&gt;Are you sure you want to CONTINUE?&lt;/b&gt;</property>
     <property name="secondary-use-markup">True</property>
     <child internal-child="vbox">
       <object class="GtkBox">
@@ -2573,7 +2573,7 @@ to disable later. So only continue if you are sure that this
 is what you need to do.
 
 It is highly recommended to first save the existing
-configuration with a new name (like "Diglot") and
+layout with a new name (like "Diglot") and
 then proceed with the step of enabling this option.
 </property>
         <property name="orientation">vertical</property>
@@ -2849,7 +2849,7 @@ so it requires editing before use and is NOT suitable for
 use inside Paratext without prior modification.
 
 If this option is disabled, the Diglot setting is not
-enabled for this configuration.</property>
+enabled for this layout.</property>
                         <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="draw-indicator">True</property>
@@ -3585,7 +3585,7 @@ set up front matter for this publication.</property>
   </object>
   <object class="GtkDialog" id="dlg_multiProjSelector">
     <property name="can-focus">False</property>
-    <property name="title" translatable="yes">PTXprint: Copy Configuration To...</property>
+    <property name="title" translatable="yes">PTXprint: Copy Layout To...</property>
     <property name="modal">True</property>
     <property name="window-position">center-on-parent</property>
     <property name="default-width">400</property>
@@ -3657,7 +3657,7 @@ set up front matter for this publication.</property>
                 <property name="margin-end">6</property>
                 <property name="margin-top">6</property>
                 <property name="label" translatable="yes">Select one or more (target) Paratext projects that the 
-current configuration (source) should be copied to:</property>
+current layout (source) should be copied to:</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -3814,7 +3814,7 @@ or select projects in the grid above.</property>
                     <property name="halign">end</property>
                     <property name="valign">center</property>
                     <property name="margin-end">6</property>
-                    <property name="label" translatable="yes">IF Configuration Already 
+                    <property name="label" translatable="yes">IF Layout Already 
 Exists in Target Project(s):</property>
                     <attributes>
                       <attribute name="foreground" value="#a4a400000000"/>
@@ -3835,18 +3835,18 @@ Exists in Target Project(s):</property>
                     <property name="spacing">3</property>
                     <child>
                       <object class="GtkRadioButton" id="r_copyConfig_noReplace">
-                        <property name="label" translatable="yes">Do NOT Replace Existing Config</property>
+                        <property name="label" translatable="yes">Do NOT Replace Existing Layout</property>
                         <property name="name">Copy Config: Do NOT Replace Existing Config</property>
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
                         <property name="tooltip-text" translatable="yes">Selecting this option will prevent
 any changes overwriting an
-existing configuration of the
+existing layout of the
 same name in the target project(s).
 
 This option is usually used when
-copying a configuration to other
+copying a layout to other
 projects for the first time.</property>
                         <property name="active">True</property>
                         <property name="draw-indicator">True</property>
@@ -3861,17 +3861,17 @@ projects for the first time.</property>
                     </child>
                     <child>
                       <object class="GtkRadioButton" id="r_copyConfig_merge">
-                        <property name="label" translatable="yes">Merge Configurations From Both</property>
+                        <property name="label" translatable="yes">Merge Layouts From Both</property>
                         <property name="name">Copy Config: MERGE Configurations From Both</property>
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
                         <property name="tooltip-text" translatable="yes">Selecting this option will MERGE
 the settings from the source
-configuration with the identically
-named configuration in the target
+layout with the identically
+named layout in the target
 project. Any changes that were made
-to the target project's configuration
+to the target project's layout
 since it was first shared will be kept
 (i.e. modified target settings are 
 retained if there is a clash of settings).</property>
@@ -3894,10 +3894,10 @@ retained if there is a clash of settings).</property>
                         <property name="receives-default">False</property>
                         <property name="tooltip-text" translatable="yes">Selecting this option will REPLACE
 (or overwrite) any settings in the 
-identically named configuration in 
+identically named layout in 
 the target project IF those settings
 were changed in the source project
-since the configuration was first
+since the layout was first
 shared. (i.e. if both source and target
 projects modified a setting, then the
 source project's setting will "win").</property>
@@ -3935,7 +3935,7 @@ source project's setting will "win").</property>
                 <property name="tooltip-text" translatable="yes">When checked, the variable values (such as the
 main title, subtitle and language name, and the
 Strong's index titles) are NOT copied, so each
-target project keeps its own. A configuration
+target project keeps its own. A layout
 that is new to a target project starts without
 them, rather than with the source project's values.
 
@@ -4188,12 +4188,12 @@ saved layout.</property>
                 <property name="label" translatable="yes">&lt;span foreground="red"&gt;&lt;b&gt;WARNING:&lt;/b&gt; You cannot simply disable a Diglot as
 this would discard all your carefully crafted settings.&lt;/span&gt;
 
-Either click &lt;b&gt;Cancel to return&lt;/b&gt; to the current Diglot configuration
+Either click &lt;b&gt;Cancel to return&lt;/b&gt; to the current Diglot layout
    OR
-&lt;b&gt;Enter a name&lt;/b&gt; for the new configuration, and &lt;b&gt;click OK&lt;/b&gt;. 
-(Your current diglot configuration will remain unchanged, 
-while the new monoglot configuration will be saved and 
-become the active configuration.)</property>
+&lt;b&gt;Enter a name&lt;/b&gt; for the new layout, and &lt;b&gt;click OK&lt;/b&gt;. 
+(Your current diglot layout will remain unchanged, 
+while the new monoglot layout will be saved and 
+become the active layout.)</property>
                 <property name="use-markup">True</property>
                 <property name="yalign">0</property>
               </object>
@@ -4219,13 +4219,13 @@ become the active configuration.)</property>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="tooltip-text" translatable="yes">Enter a name for the configuration to be saved.
+                    <property name="tooltip-text" translatable="yes">Enter a name for the layout to be saved.
 
 Note that only Roman/Latin names
 are supported using: a-z A-Z, 0-9,
 parentheses, underscores and hyphens.
 Spaces are not permitted.</property>
-                    <property name="label" translatable="yes">Save as a new Configuration
+                    <property name="label" translatable="yes">Save as a new Layout
 (which will be a monoglot):</property>
                   </object>
                   <packing>
@@ -4242,7 +4242,7 @@ Spaces are not permitted.</property>
                     <property name="can-default">True</property>
                     <property name="has-default">True</property>
                     <property name="receives-default">True</property>
-                    <property name="tooltip-text" translatable="yes">Enter a name for the configuration to be saved.
+                    <property name="tooltip-text" translatable="yes">Enter a name for the layout to be saved.
 
 Note that only Roman/Latin names
 are supported using: a-z A-Z, 0-9,
@@ -4275,7 +4275,7 @@ Spaces are not permitted.</property>
                 <property name="margin-right">10</property>
                 <property name="margin-end">10</property>
                 <property name="label" translatable="yes">Do not use spaces or special characters
-or an existing Configuration Name.</property>
+or an existing Layout Name.</property>
                 <property name="yalign">0</property>
                 <attributes>
                   <attribute name="foreground" value="#bfbf1c1c2828"/>
@@ -4416,7 +4416,7 @@ to this device.</property>
     <property name="visible">True</property>
     <property name="can-focus">False</property>
     <property name="tooltip-text" translatable="yes">Display a report on the
-current configuration.</property>
+current layout.</property>
     <property name="icon-name">help-about-symbolic</property>
     <property name="icon_size">3</property>
   </object>
@@ -4466,7 +4466,7 @@ Shortcut: Alt+S</property>
     <property name="visible">True</property>
     <property name="sensitive">False</property>
     <property name="can-focus">False</property>
-    <property name="tooltip-text" translatable="yes">A saved configuration can be copied to
+    <property name="tooltip-text" translatable="yes">A saved layout can be copied to
 other Paratext projects in order to avoid
 having to manually re-create all the same
 settings for a similar project.</property>
@@ -4723,7 +4723,7 @@ you should receive an immediate response by email.</property>
                 <property name="can-focus">True</property>
                 <property name="receives-default">True</property>
                 <property name="tooltip-text" translatable="yes">Add the selected images to
-the current Configuration
+the current Layout
 where an appropriate caption
 should be added and other
 image properties selected.</property>
@@ -4920,7 +4920,7 @@ of References:</property>
                           <object class="GtkEntry">
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
-                            <property name="tooltip-text" translatable="yes">Enter a name for the configuration to be saved.
+                            <property name="tooltip-text" translatable="yes">Enter a name for the layout to be saved.
 
 Note that only Roman/Latin names
 are supported using: a-z A-Z, 0-9,
@@ -7138,7 +7138,7 @@ how the border settings affect the final outcome.</property>
                 <property name="receives-default">True</property>
                 <property name="tooltip-text" translatable="yes">Warning!
 This will reset ALL the UI settings 
-for the CURRENT configuration to
+for the CURRENT layout to
 their default values.
 
 Note that it will NOT reset the Style 
@@ -7269,7 +7269,7 @@ Importing from a PTXprint ZIP archive
                             </child>
                             <child>
                               <object class="GtkRadioButton" id="r_impSource_config">
-                                <property name="label" translatable="yes">A Previously Saved Configuration:</property>
+                                <property name="label" translatable="yes">A Previously Saved Layout:</property>
                                 <property name="name">Import: From Saved Configuration</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
@@ -7321,7 +7321,7 @@ settings will be imported.</property>
                                 <property name="width-request">200</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="tooltip-text" translatable="yes">Select a configuration from the
+                                <property name="tooltip-text" translatable="yes">Select a layout from the
 selected project from which the
 settings will be imported.</property>
                                 <property name="halign">start</property>
@@ -7357,12 +7357,12 @@ settings will be imported.</property>
                               <object class="GtkLabel" id="l_impConfig">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="tooltip-text" translatable="yes">Select a configuration from the
+                                <property name="tooltip-text" translatable="yes">Select a layout from the
 selected project from which the
 settings will be imported.</property>
                                 <property name="halign">end</property>
                                 <property name="valign">center</property>
-                                <property name="label" translatable="yes">Configuration:</property>
+                                <property name="label" translatable="yes">Layout:</property>
                                 <property name="xalign">1</property>
                               </object>
                               <packing>
@@ -7398,7 +7398,7 @@ settings will be imported.</property>
 to import the settings from.
 
 Importing from a PDF will only work if the
-PDF contains the PTXprint configuration
+PDF contains the PTXprint layout
 settings (as enabled on the Finishing tab).</property>
                                 <property name="halign">end</property>
                                 <property name="valign">center</property>
@@ -7478,7 +7478,7 @@ lost settings from a known good PDF or Zip archive.</property>
                             </child>
                             <child>
                               <object class="GtkRadioButton" id="r_impTarget_prjcfg">
-                                <property name="label" translatable="yes">A New/Existing Project and/or Configuration:</property>
+                                <property name="label" translatable="yes">A New/Existing Project and/or Layout:</property>
                                 <property name="name">Import: Into Project/Configuration</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
@@ -7545,12 +7545,12 @@ settings will be imported.</property>
                               <object class="GtkLabel" id="l_tgtConfig">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="tooltip-text" translatable="yes">Select a configuration in the
+                                <property name="tooltip-text" translatable="yes">Select a layout in the
 selected project into which the
 settings will be imported.</property>
                                 <property name="halign">end</property>
                                 <property name="valign">center</property>
-                                <property name="label" translatable="yes">Configuration:</property>
+                                <property name="label" translatable="yes">Layout:</property>
                                 <property name="xalign">1</property>
                               </object>
                               <packing>
@@ -7587,7 +7587,7 @@ settings will be imported.</property>
 This could be in a temporary location
 from where just the needed settings
 can be accessed and copied into the
-appropriate place of an existing config.</property>
+appropriate place of an existing layout.</property>
                                 <property name="halign">end</property>
                                 <property name="valign">center</property>
                                 <property name="margin-left">20</property>
@@ -7603,12 +7603,12 @@ appropriate place of an existing config.</property>
                               <object class="GtkComboBoxText" id="ecb_targetConfig">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="tooltip-text" translatable="yes">Choose a configuration from the
+                                <property name="tooltip-text" translatable="yes">Choose a layout from the
 selected project into which the
 settings will be imported.
   OR
-Enter a NEW config name which
-causes a new configuration to be
+Enter a NEW layout name which
+causes a new layout to be
 created for the current/new project.</property>
                                 <property name="active">0</property>
                                 <property name="has-entry">True</property>
@@ -7621,7 +7621,7 @@ created for the current/new project.</property>
                                   <object class="GtkEntry" id="t_targetConfig">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="tooltip-text" translatable="yes">Enter a name for the configuration to be saved.
+                                    <property name="tooltip-text" translatable="yes">Enter a name for the layout to be saved.
 
 Note that only Roman/Latin names
 are supported using: a-z A-Z, 0-9,
@@ -8050,7 +8050,7 @@ including fonts set within individual styles.</property>
                         <property name="label" translatable="yes">This will selectively import any Styles which are different from the Default settings.
 Styles from ptxprint-mods.sty are imported with Other &gt; Advanced settings (custom.sty is never imported).
 Fonts set within styles are only imported if Fonts+Script is also ticked.
-You may also want to RESET the current configuration (see below) before importing styles.</property>
+You may also want to RESET the current layout (see below) before importing styles.</property>
                         <property name="wrap">True</property>
                       </object>
                       <packing>
@@ -8066,7 +8066,7 @@ You may also want to RESET the current configuration (see below) before importin
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
                         <property name="tooltip-text" translatable="yes">Normally only styles that have not been changed
-in the receiving configuration will be imported.
+in the receiving layout will be imported.
 But if you require ALL styles to be updated
 regardless of whether they have already been
 modified locally, then enable this option.
@@ -8097,7 +8097,7 @@ with Fonts+Script.)</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="tooltip-text" translatable="yes">Import the style settings (Styles tab),
-merged into the target configuration.</property>
+merged into the target layout.</property>
                     <property name="margin-start">6</property>
                     <property name="margin-end">6</property>
                     <property name="active">True</property>
@@ -8374,7 +8374,7 @@ and verse number decorators.</property>
                             <property name="receives-default">False</property>
                             <property name="tooltip-text" translatable="yes">Import the variables (Peripherals tab) and the
 publication details: copyright statement,
-licence, colophon and configuration notes.
+licence, colophon and layout notes.
 The book selection and any password are not imported.</property>
                             <property name="halign">start</property>
                             <property name="valign">center</property>
@@ -8500,7 +8500,7 @@ boxes on the Other tab are used.</property>
                         <property name="margin-top">15</property>
                         <property name="margin-bottom">15</property>
                         <property name="label" translatable="yes">This option is automatically enabled when the target
-Configuration does not already exist; or
+Layout does not already exist; or
 when exporting to an external folder of settings.</property>
                         <property name="wrap">True</property>
                       </object>
@@ -8523,7 +8523,7 @@ when exporting to an external folder of settings.</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="tooltip-text" translatable="yes">Import all settings and files of the
-source configuration, whatever the
+source layout, whatever the
 other boxes say.</property>
                     <property name="margin-left">6</property>
                     <property name="margin-right">6</property>
@@ -16250,7 +16250,7 @@ highlighted as an issue.</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
                         <property name="tooltip-text" translatable="yes">Display a report on the
-current configuration.</property>
+current layout.</property>
                         <property name="halign">center</property>
                         <property name="valign">center</property>
                         <property name="image">icon_prvReport</property>
@@ -18275,7 +18275,7 @@ show the selected Bible module.</property>
 to be used to create the PDF file.
 
 You can also Save/Share
-Configuration settings.</property>
+Layout settings.</property>
                         <property name="halign">start</property>
                         <property name="label" translatable="yes">Basic</property>
                       </object>
@@ -27565,7 +27565,7 @@ first page of each book (the title page,
 where the header is not shown).
 
 This cannot be used together with 'Print Name
-of Saved Config on Intro Page(s)'.</property>
+of Saved Layout on Intro Page(s)'.</property>
                                         <property name="halign">start</property>
                                         <property name="active">True</property>
                                         <property name="draw-indicator">True</property>
@@ -27578,13 +27578,13 @@ of Saved Config on Intro Page(s)'.</property>
                                     </child>
                                     <child>
                                       <object class="GtkCheckButton" id="c_printConfigName">
-                                        <property name="label" translatable="yes">Print Name of Saved Config on Intro Page(s)</property>
+                                        <property name="label" translatable="yes">Print Name of Saved Layout on Intro Page(s)</property>
                                         <property name="name">Print the name of the config on Intro pages' footer</property>
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">False</property>
                                         <property name="tooltip-text" translatable="yes">It may be helpful to print the Name of
-the Saved Configuration on the first
+the Saved Layout on the first
 page (of every book) as a reminder for
 later - as to which settings were used
 to produce the PDF.
@@ -30107,7 +30107,7 @@ the image was mirrored (left becomes right)?</property>
                                                             <object class="GtkLabel">
                                                             <property name="visible">True</property>
                                                             <property name="can-focus">False</property>
-                                                            <property name="tooltip-text" translatable="yes">Now consider whether there are any issues with using this picture in this particular publication (config-specific).</property>
+                                                            <property name="tooltip-text" translatable="yes">Now consider whether there are any issues with using this picture in this particular publication (layout-specific).</property>
                                                             <property name="halign">start</property>
                                                             <property name="label" translatable="yes">In This Publication:</property>
                                                             <attributes>
@@ -30429,7 +30429,7 @@ illustration within this publication.</property>
                                                             <property name="visible">True</property>
                                                             <property name="sensitive">False</property>
                                                             <property name="can-focus">False</property>
-                                                            <property name="tooltip-text" translatable="yes">Now consider whether there are any issues with using this picture in this particular publication (config-specific).</property>
+                                                            <property name="tooltip-text" translatable="yes">Now consider whether there are any issues with using this picture in this particular publication (layout-specific).</property>
                                                             <property name="halign">start</property>
                                                             <property name="label" translatable="yes">Consultant Approval:</property>
                                                             <attributes>
@@ -30618,7 +30618,7 @@ be used in:</property>
                                                             <property name="tooltip-text" translatable="yes">Use the notes area below to record anything 
 about this picture, or to dialog with the consultant.
 The notes entered here are saved with this
-configuration only (other configurations have their own).</property>
+layout only (other layouts have their own).</property>
                                                             <property name="halign">start</property>
                                                             <property name="label" translatable="yes">Notes About This Picture:</property>
                                                             <attributes>
@@ -31340,7 +31340,7 @@ add other texts to the list.
 Tip: use Save As first. Unticking this
 later does not simply switch back; it
 offers to save a single-text copy of
-the configuration under a new name.</property>
+the layout under a new name.</property>
                                 <property name="valign">center</property>
                                 <property name="draw-indicator">True</property>
                                 <signal name="clicked" handler="onDiglotClicked" swapped="no"/>
@@ -31364,7 +31364,7 @@ the configuration under a new name.</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="tooltip-text" translatable="yes">Create a diglot publication by selecting 
-a secondary project and configuration.</property>
+a secondary project and layout.</property>
                         <property name="halign">start</property>
                         <property name="label" translatable="yes">Diglot</property>
                       </object>
@@ -35024,7 +35024,7 @@ ptx2pdf.sty contains PTXprint application modifications to make things work bett
 
 Optional: custom.sty contains style modifications that are project-wide and also affect display of text within Paratext itself (can be edited from the Advanced tab). Typically used to add project-specific markers.
 
-ptxprint.sty contains the config's settings as edited by this Styles editor.
+ptxprint.sty contains the layout's settings as edited by this Styles editor.
 
 Optional: ptxprint-mods.sty can be edited from the Advanced tab. Because it comes last, it takes priority.
 </property>
@@ -35317,10 +35317,10 @@ producing the printout, then these
 can be specified in these files:
 
 changes.txt - is used for changes that
-only apply to the current configuration;
+only apply to the current layout;
 
 PrintDraftChanges.txt - specifies changes
-which apply to all configurations, and gets
+which apply to all layouts, and gets
 'included' at the top of changes.txt</property>
                                                             <property name="halign">start</property>
                                                             <property name="valign">center</property>
@@ -36582,7 +36582,7 @@ Where &lt;keyword&gt; can be replaced with:
   sortc – alphabetical (main) list sorted by \toc3
 
 In addition to the above-mentioned codes, you may specify
-your own config-specific \zvar|variables\* as place-holders.
+your own layout-specific \zvar|variables\* as place-holders.
 Click on 'Edit Variables...' to assign values to these variables
 on the Peripherals tab. For example:
   \mt1 \zvar|maintitle\*
@@ -38195,7 +38195,7 @@ so you can add 'fr' or 'es' to create a new one:
 or you might want to add a custom variable such as:
    \zvar|printedby\*
 
-The values of these variables are saved with the config 
+The values of these variables are saved with the layout 
 as they might vary from one publication to another.</property>
                                 <property name="margin-start">6</property>
                                 <property name="margin-top">2</property>
@@ -38336,7 +38336,7 @@ main scripture pages.</property>
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
-                            <property name="label" translatable="yes">Each publication prints this configuration with its own set of books and its own values for the \zvars marked 'Pub' on the Peripherals tab (such as the main title and subtitle). Tick the publications you want, then click 'Print Selected'. Click a publication name, its books, or a field value to change it. Books shown in red cannot be understood – hold the mouse over them to see why.</property>
+                            <property name="label" translatable="yes">Each publication prints this layout with its own set of books and its own values for the \zvars marked 'Pub' on the Peripherals tab (such as the main title and subtitle). Tick the publications you want, then click 'Print Selected'. Click a publication name, its books, or a field value to change it. Books shown in red cannot be understood – hold the mouse over them to see why.</property>
                             <property name="wrap">True</property>
                             <property name="max-width-chars">90</property>
                             <property name="xalign">0</property>
@@ -38363,7 +38363,7 @@ main scripture pages.</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
                                 <property name="tooltip-text" translatable="yes">Add a new publication, filled in from
-the current configuration: the books
+the current layout: the books
 chosen on the Basic tab, and the title,
 subtitle and other publishable \zvars
 from the Peripherals tab.</property>
@@ -38569,7 +38569,7 @@ named 'Copy of ...'
                                 <property name="sensitive">False</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
-                                <property name="tooltip-text" translatable="yes">Save the configuration, then create a PDF
+                                <property name="tooltip-text" translatable="yes">Save the layout, then create a PDF
 for each ticked publication (in the background).
 The folder with the PDFs opens when they
 are finished.</property>
@@ -38600,7 +38600,7 @@ are finished.</property>
                         <property name="no-show-all">True</property>
                         <property name="tooltip-text" translatable="yes">Define several publications (each with
 its own books, titles and other variables)
-from this one configuration, and print
+from this one layout, and print
 them all in one go.</property>
                         <property name="halign">start</property>
                         <property name="label" translatable="yes">Publications</property>
@@ -39597,12 +39597,12 @@ PDFs to be Kept:</property>
                                 </child>
                                 <child>
                                   <object class="GtkCheckButton" id="c_inclSettingsInPDF">
-                                    <property name="label" translatable="yes">Include Config Settings Within PDF</property>
+                                    <property name="label" translatable="yes">Include Layout Settings Within PDF</property>
                                     <property name="name">Include config settings within PDF</property>
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">False</property>
-                                    <property name="tooltip-text" translatable="yes">All the configuration settings (including
+                                    <property name="tooltip-text" translatable="yes">All the layout settings (including
 the PTXprint styles, AdjLists, changes.txt,
 and related .tex files) can be included
 within the PDF in order to maintain a
@@ -39610,8 +39610,8 @@ record of what settings were used to
 create that PDF.
 Later, these settings can be retrieved
 from the PDF to set up an identical
-configuration. This is also a way to
-share config settings with other users.</property>
+layout. This is also a way to
+share layout settings with other users.</property>
                                     <property name="halign">start</property>
                                     <property name="valign">center</property>
                                     <property name="margin-start">12</property>
@@ -40362,7 +40362,7 @@ also give live quotations and take orders.</property>
                                         <property name="halign">end</property>
                                         <property name="margin-top">6</property>
                                         <property name="margin-bottom">6</property>
-                                        <property name="label" translatable="yes">Configuration Settings:</property>
+                                        <property name="label" translatable="yes">Layout Settings:</property>
                                         <property name="justify">right</property>
                                       </object>
                                       <packing>
@@ -40602,7 +40602,7 @@ users) and, when online, the Advanced Tech Docs.</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
                                         <property name="tooltip-markup" translatable="yes">Create a ZIPped archive of all the files
-required to replicate this configuration.
+required to replicate this layout.
 Useful for long-term archiving; but also
 helpful when availing technical support.
 The job is printed again first, so this
@@ -40693,7 +40693,7 @@ interact with other PTXprint users and the developers.</property>
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">True</property>
                                         <property name="tooltip-text" translatable="yes">Delete the TEMPORARY working
-folders of ALL configurations
+folders of ALL layouts
 of this project. This will
 not delete the resulting PDF
 files, but will save some space
@@ -41525,7 +41525,7 @@ affects the text (the box then shows
 a dash until the next successful print).
 
 This setting is not saved with
-the configuration.</property>
+the layout.</property>
                         <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="margin-start">3</property>
@@ -41553,7 +41553,7 @@ the configuration.</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">True</property>
                     <property name="no-show-all">True</property>
-                    <property name="tooltip-text" translatable="yes">The configuration displayed now is for the 
+                    <property name="tooltip-text" translatable="yes">The layout displayed now is for the 
 secondary project of the Diglot. You can 
 use this button to create a PDF with just 
 the secondary text to check the settings
@@ -41586,7 +41586,7 @@ print a diglot with both texts.</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">True</property>
                     <property name="tooltip-text" translatable="yes">Save current settings in 
-named Configuration
+named Layout
 (set on the Basic tab).
 
 Shortcut: Ctrl-S</property>

@@ -114,7 +114,7 @@
               <object class="GtkButton" id="btn_apply_footer">
                 <property name="label" translatable="yes">Apply to current</property>
                 <property name="sensitive">False</property>
-                <property name="tooltip_text" translatable="yes">Apply settings to the current configuration</property>
+                <property name="tooltip_text" translatable="yes">Apply settings to the current layout</property>
                 <style><class name="suggested-action"/></style>
               </object>
               <packing><property name="expand">False</property></packing>
@@ -123,9 +123,9 @@
             <!-- Create new (visible always, enabled only on Summary) -->
             <child>
               <object class="GtkButton" id="btn_createNew">
-                <property name="label" translatable="yes">Create new configuration</property>
+                <property name="label" translatable="yes">Create new layout</property>
                 <property name="sensitive">False</property>
-                <property name="tooltip_text" translatable="yes">Create a new configuration with these settings</property>
+                <property name="tooltip_text" translatable="yes">Create a new layout with these settings</property>
               </object>
               <packing><property name="expand">False</property></packing>
             </child>

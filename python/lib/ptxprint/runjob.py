@@ -248,12 +248,12 @@ class RunJob:
                     except ValueError:
                         dv = None
                 if dv is None:
-                    missing.append(_("{} is project {} (configuration {})").format(k, pg.prj, pg.cfg))
+                    missing.append(_("{} is project {} (layout {})").format(k, pg.prj, pg.cfg))
             if len(missing):
-                self.printer.doError(_("This diglot can't be printed: a project or configuration it uses was not found"),
-                        secondary="\n".join(missing) + "\n\n" + _("Choose the right project and configuration on the Diglot tab."),
+                self.printer.doError(_("This diglot can't be printed: a project or layout it uses was not found"),
+                        secondary="\n".join(missing) + "\n\n" + _("Choose the right project and layout on the Diglot tab."),
                         show=not self.printer.get("c_quickRun"))
-                self.fail(_("Diglot project or configuration not found: ") + "; ".join(missing))
+                self.fail(_("Diglot project or layout not found: ") + "; ".join(missing))
                 return
         if len(self.printer.diglotViews):
             for k, dv in self.printer.diglotViews.items():

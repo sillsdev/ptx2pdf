@@ -757,9 +757,9 @@ class ViewModel:
         self.project.findConfigs(self.project.path)
         # the folder, not the project's list: a config just deleted (to replace it) is still listed
         if os.path.exists(os.path.join(self.project.srcPath(cfgname), "ptxprint.cfg")):
-            raise ValueError(_("Config {} already exists in project {}").format(cfgname, self.project.prjid))
+            raise ValueError(_("Layout {} already exists in project {}").format(cfgname, self.project.prjid))
         if self.readOnly:
-            raise ValueError(_("Can't make config {} from a template in read-only mode").format(cfgname))
+            raise ValueError(_("Can't make layout {} from a template in read-only mode").format(cfgname))
         cfgfile = tpl.copyTo(self.project.createConfigDir(cfgname))
         self._adaptCopiedConfig(cfgfile, cfgname, self.project, cfgname)
         self.setConfigId(cfgname)
@@ -1155,7 +1155,7 @@ class ViewModel:
             try:
                 config.read_file(inf)
             except configparser.Error as e:
-                self.doError(_("Can't read config {}").format(os.path.join(path, "ptxprint.cfg")), secondary=str(e))
+                self.doError(_("Can't read layout {}").format(os.path.join(path, "ptxprint.cfg")), secondary=str(e))
                 config = configparser.ConfigParser(interpolation=None)
         cp = self.project.srcPath(cfgname)
         (oldversion, forcerewrite) = self.versionFwdConfig(config, cp)
@@ -2418,7 +2418,7 @@ class ViewModel:
         cfg = self.polyglots[suffix].cfg
         if prj is None or cfg is None:
             raise ValueError(f"No Config found for Diglot [{suffix}]")
-            self.setPrintBtnStatus(2, _("No Config found for Diglot [{suffix}]").format(suffix=suffix))
+            self.setPrintBtnStatus(2, _("No layout found for Diglot [{suffix}]").format(suffix=suffix))
             digview = None
         else:
             digview = ViewModel(self.prjTree, self.userconfig, self.scriptsdir)
@@ -2428,7 +2428,7 @@ class ViewModel:
             if cfg is None or cfg == "" or not digview.setConfigId(cfg):
                 digview = None
         if digview is None:
-            self.setPrintBtnStatus(2, _("No Config found for diglot: {cfg}").format(cfg=cfg))
+            self.setPrintBtnStatus(2, _("No layout found for diglot: {cfg}").format(cfg=cfg))
         else:
             digview.isDiglot = True
             digview.digSuffix = suffix

@@ -299,7 +299,7 @@ class PolyglotSetup(Gtk.Box):
                 m.code:     _("Unique identifier for the text/glot (L, R, A, B, C, ... G)\nRight-click and choose Set Color... to change its background color."),
                 m.pg:       _("Specify whether this text should be on the left (1) or right (2) page."),
                 m.prj:      _("The (Paratext) project code."),
-                m.cfg:      _("The configuration settings to be applied for the selected project."),
+                m.cfg:      _("The layout settings to be applied for the selected project."),
                 m.captions: _("Whether to show captions for this text."),
                 m.fontsize: _("The font size for this text."),
                 m.baseline: _("The line spacing (baseline) for this text."),
@@ -431,7 +431,7 @@ class PolyglotSetup(Gtk.Box):
             # Check for duplicated Project and Configuration names
             for i, row in enumerate(self.ls_treeview):
                 if i != row_index and row[m.prj] == prj and row[m.cfg] == cfg:
-                    self.view.doStatus(_("Duplicate Project+Configuration not allowed)"), warning=True)
+                    self.view.doStatus(_("Duplicate project and layout not allowed"), warning=True)
                     return
 
             if polyglot is not None:
@@ -1140,7 +1140,7 @@ class PolyglotSetup(Gtk.Box):
         elif not len(cfg):
             msg = ""
         elif cpath is not None and os.path.exists(cpath):
-            msg = _("That Configuration already exists.\nUse another name.")
+            msg = _("That layout already exists.\nUse another name.")
         else:
             ok_btn.set_sensitive(True)
             msg_lbl.set_text("")

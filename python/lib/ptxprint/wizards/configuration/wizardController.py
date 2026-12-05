@@ -220,7 +220,7 @@ class WizardController:
             lnk.connect("activate-link", self._onSkipToSummary)
             main_box.pack_start(lnk, False, False, 8)
 
-        side_lbl.set_markup(_("<b>Starting point</b>\n\nThis wizard sets up a starting configuration. You can fine-tune everything in the main PTXprint window afterwards.\n\nNothing is saved until you click Apply."))
+        side_lbl.set_markup(_("<b>Starting point</b>\n\nThis wizard sets up a starting layout. You can fine-tune everything in the main PTXprint window afterwards.\n\nNothing is saved until you click Apply."))
 
         sw.add(hbox)
         sw._sideLabel = side_lbl
@@ -335,7 +335,7 @@ class WizardController:
         h1 = self._makeHeading(_("Here's what you've chosen."))
         main_box.pack_start(h1, False, False, 0)
 
-        side_lbl.set_markup(_("<b>Almost done</b>\n\nCheck your answers. Click Edit to change anything.\n\nWhen ready, click <b>Apply to current</b> or <b>Create new configuration</b>."))
+        side_lbl.set_markup(_("<b>Almost done</b>\n\nCheck your answers. Click Edit to change anything.\n\nWhen ready, click <b>Apply to current</b> or <b>Create new layout</b>."))
 
         # Warning banner (hidden by default)
         self._warningBanner = Gtk.InfoBar()
@@ -797,7 +797,7 @@ class WizardController:
                 logger.exception("onApply callback raised")
 
         if createNew and newConfigName:
-            self._showToast(_('Created configuration "{}" and applied your settings. You can fine-tune anything in the main window.').format(newConfigName))
+            self._showToast(_('Created layout "{}" and applied your settings. You can fine-tune anything in the main window.').format(newConfigName))
         else:
             self._showToast(_("Settings applied. You can fine-tune anything in the main window."))
 
@@ -809,7 +809,7 @@ class WizardController:
         return os.path.isdir(config_dir)
 
     def _promptConfigName(self):
-        dlg = Gtk.Dialog(title=_("New configuration name"),
+        dlg = Gtk.Dialog(title=_("New layout name"),
                          transient_for=self._dialog, modal=True)
         dlg.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
         btn_create = dlg.add_button(_("Create"), Gtk.ResponseType.OK)
@@ -823,7 +823,7 @@ class WizardController:
         content.set_margin_bottom(12)
 
         content.pack_start(
-            Gtk.Label(label=_("Enter a name for the new configuration:")),
+            Gtk.Label(label=_("Enter a name for the new layout:")),
             False, False, 0)
 
         entry = Gtk.Entry()
@@ -833,13 +833,13 @@ class WizardController:
         warn_lbl = Gtk.Label()
         warn_lbl.set_markup(
             '<span foreground="#c62828">⚠ ' +
-            _("A configuration with this name already exists.") + '</span>')
+            _("A layout with this name already exists.") + '</span>')
         warn_lbl.set_xalign(0)
         warn_lbl.set_no_show_all(True)
         content.pack_start(warn_lbl, False, False, 0)
 
         overwrite_cb = Gtk.CheckButton(
-            label=_("Overwrite existing configuration"))
+            label=_("Overwrite existing layout"))
         overwrite_cb.set_no_show_all(True)
         content.pack_start(overwrite_cb, False, False, 0)
 
