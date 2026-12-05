@@ -5453,6 +5453,7 @@ class GtkViewModel(ViewModel):
             tgtfldr = os.path.join(prjdir, "_Modules")
         moduleFile = self.fileChooser("Select a Paratext Module", 
                 filters = {"Modules": {"patterns": ["*.sfm"] , "mime": "text/plain", "default": True},
+                           "Markdown": {"patterns": ["*.md"]},
                            "All Files": {"pattern": "*"}},
                 multiple = False, basedir=tgtfldr)
         if moduleFile is not None:
