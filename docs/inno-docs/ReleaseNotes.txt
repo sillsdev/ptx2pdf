@@ -1,7 +1,47 @@
-PTXprint 3.1.11 Release Notes
-27 Nov 2026
+PTXprint 3.1.12 Release Notes
+8 Dec 2026
 
 "Bible Layout For Everyone" - Easily create scripture PDFs for trial publications
+_____________________________________________________________
+
+Bug fixes and Improvements in 3.1.12 - (8 Dec 2026)
+
+  New features
+  * "Configurations" are now called "layouts" throughout PTXprint and
+    the User Manual
+  * New Layout can start from a template, such as the new A4 Double
+    Spaced draft (wide margins and room for handwritten corrections)
+  * Markdown modules: the module file chooser lists *.md files, and
+    code and preformatted text have default styles
+  * Study notes can now be as wide as the margin notes
+
+  Cover Wizard
+  * The front cover is laid out as the preview shows it, so pictures
+    and the language name no longer run off the page (#1281)
+  * The preview is drawn to scale, in the cover's own font and script
+  * Each heading can use its own variable, so changing the cover title
+    no longer changes the title page
+  * The back-cover logo stays on the back cover, at the size shown in
+    the preview (#1281)
+
+  Bug fixes
+  * Diglot: the saved column layout (e.g. RL) is kept on reload, and
+    "Return to Primary" goes back to the Diglot tab
+  * Deleting a layout removes its whole folder, so the name can be used
+    again
+  * Strong's Index: Create Index failed when the index book didn't
+    exist yet
+  * Dialogs no longer come back empty after an error or closing them
+    with X (e.g. Strong's Index)
+  * Adding a picture from the Catalogue crashed (KeyError 'anchor')
+  * Pretore: the order zip is written to the project's print folder,
+    not the program folder ("Permission denied")
+  * Run Tutorial can be used again after closing a tutorial, and your
+    own file choosers open while one is running
+  * Printers: the broken Print Gallery website link is removed
+  * The diglot front matter template (FRTtemplateDiglot.txt) is now
+    included in the installer
+
 _____________________________________________________________
 
 Bug fixes and Improvements in 3.1.11 - (27 Nov 2026)
