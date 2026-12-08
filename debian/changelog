@@ -1,3 +1,9 @@
+ptxprint (3.1.12-1ubuntu1) jammy; urgency=medium
+
+  * Bumped release to 3.1.12
+
+ -- Martin Hosken <martin_hosken@sil.org>  Tue, 08 Dec 2026 22:36:42 +1300
+
 ptxprint (3.1.11-1ubuntu1) jammy; urgency=medium
 
   * Bumped release to 3.1.11
