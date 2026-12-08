@@ -6853,21 +6853,27 @@ class GtkViewModel(ViewModel):
 
     def onGenerateStrongsClicked(self, btn):
         dialog = self.builder.get_object("dlg_strongsGenerate")
+        if not getattr(dialog, "_hideOnDelete", False):
+            # its X must hide it, not destroy it: a destroyed dialog comes back as an empty box
+            dialog.connect("delete-event", lambda d, *a: d.hide_on_delete())
+            dialog._hideOnDelete = True
         response = dialog.run()
-        if response == Gtk.ResponseType.OK: # Create Index... clicked
-            cols = 2 if self.get("c_strongs2cols") else 1
-            bkid = self.get("fcb_strongsNdxBookId") or "XXS"
-            self.generateStrongs(bkid=bkid, cols=cols)
-            bl = self.getBooks()
-            self.set("r_book", "multiple")
-            if bkid not in bl:
-                bls = " ".join(bl)+ " " + bkid
-                self.set('ecb_booklist', bls)
-            self.doStatus(_("Strong's Index generated in: {}").format(bkid))
-            if self.get("c_strongsOpenIndex"):
-                fpath = self.getBookSrcPath(bkid)
-                startfile(fpath)
-        dialog.hide()
+        try:
+            if response == Gtk.ResponseType.OK: # Create Index... clicked
+                cols = 2 if self.get("c_strongs2cols") else 1
+                bkid = self.get("fcb_strongsNdxBookId") or "XXS"
+                self.generateStrongs(bkid=bkid, cols=cols)
+                bl = self.getBooks()
+                self.set("r_book", "multiple")
+                if bkid not in bl:
+                    bls = " ".join(bl)+ " " + bkid
+                    self.set('ecb_booklist', bls)
+                self.doStatus(_("Strong's Index generated in: {}").format(bkid))
+                if self.get("c_strongsOpenIndex"):
+                    fpath = self.getBookSrcPath(bkid)
+                    startfile(fpath)
+        finally:
+            dialog.hide()       # even if creating the index failed
         
     def hasLegacyCover(self):
         ''' Cover settings in this config that the Cover Wizard did not make '''
