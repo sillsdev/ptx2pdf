@@ -65,7 +65,7 @@ class PrintGallery(PrinterBase):
     country = "IN"
     countryName = "India"
     homeCurrency = "INR"
-    url = "https://www.printgallery.in/"
+    url = None      # printgallery.in doesn't resolve; keep the estimate, but give no link
 
     options = [
         Choice("fcb_pg_paper", "Paper type:",
