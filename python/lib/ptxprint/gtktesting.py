@@ -246,6 +246,7 @@ class GtkTester:
             self.lastevent = None
             return res
         self.view.fileChooser = chooser
+        self.wrappedChooser = chooser
 
     def _choose(self, w, *paths):
         if not len(paths):
@@ -851,9 +852,21 @@ class GtkTester:
         """ Watch dialogs answering, so the replay knows when it is waiting on a person (see ready) """
         self.inflight = []
         self.responded = set()
-        GObject.add_emission_hook(Gtk.Dialog, "response", self._dialogResponded)
+        self.responseHook = GObject.add_emission_hook(Gtk.Dialog, "response", self._dialogResponded)
         _replays.append(self)
         self._wrapFileChooser()
+
+    def stopReplayHooks(self):
+        """ Undo startReplayHooks: a closed tutorial left in _replays would make every later file
+            chooser (e.g. Run Tutorial's own) expect a queued answer and fail. """
+        hook = getattr(self, 'responseHook', None)
+        if hook is not None:
+            GObject.remove_emission_hook(Gtk.Dialog, "response", hook)
+            self.responseHook = None
+        if self in _replays:
+            _replays.remove(self)
+        if self.view.__dict__.get('fileChooser') is getattr(self, 'wrappedChooser', None):
+            self.view.__dict__.pop('fileChooser', None)     # not a recording's, started since
 
     def _dialogResponded(self, dlg, *a):
         self.responded.add(dlg)
@@ -1455,6 +1468,7 @@ class ReplayControl:
             self.highlighted.get_style_context().remove_class("ptxtest-highlight")
             self.highlighted = None
         self.tester.restoreLevel()
+        self.tester.stopReplayHooks()
         self.view.replayer = None
         self.win.destroy()
         return True
