@@ -554,7 +554,12 @@ class Pretore(PrinterBase):
         except ValueError as e:
             message(_("Cannot create the order yet"), error=True, secondary=str(e))
             return
-        zipname = self.view.getPDFname(noext=True) + "_pretore.zip"
+        pdfname = self.view.getPDFname(noext=True)
+        if pdfname.lower().endswith(".pdf"):
+            pdfname = pdfname[:-4]
+        # getPDFname() gives a bare filename; without the print folder the zip would land
+        # in the working directory (e.g. Program Files), which is often not writable.
+        zipname = os.path.join(self.view.project.printPath(None), pdfname + "_pretore.zip")
         tmpname = zipname + ".tmp"
         try:        # build to a temp file so a failure never leaves a half-written zip behind
             with ZipFile(tmpname, "w", compression=ZIP_DEFLATED) as z:
