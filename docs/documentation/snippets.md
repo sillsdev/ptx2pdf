@@ -201,10 +201,30 @@ in "\A.*?(?=\\polyglotcolumn L\n\\c 1\b)": "(?s)\\polyglotcolumn R\n.*?(?=\\poly
 in "\A.*?(?=\\polyglotcolumn L\n\\c 1\b)": "\\polyglotendcols\n|\\polyglotcolumn L\n" > ""
 # 3. Set the left text on its own, with the left side's styles
 "\A(\\id [^\n]*\n)" > "\1\\zglot|L\\*\n"
-# 4. Leave a gap between the end of the intro and the start of the diglot text
-"(?=\\polyglotcolumn L\n\\c 1\b)" > "\\zgap|12pt\\*\n"
+# 4. Gap after the intro, then file the intro under the column that comes first on the page
+#    (L for an LR diglot, R for an RL diglot - see the table below)
+"(?=\\polyglotcolumn L\n\\c 1\b)" > "\\zgap|12pt\\*\n\\zglot|L\\*\n"
 ```
 
+- **Choose the letter at the end of rule 4** (`\zglot|L\*` or `\zglot|R\*`)
+  to match the column that is on the left of the page where the introduction
+  ends. If you get it wrong, the introduction is pushed across by one column
+  width and runs off the right edge of the page. With *Mirror layout* on, the
+  columns swap sides on even pages, so the page the introduction ends on
+  matters:
+
+  | Diglot order | Intro ends on an odd page | Intro ends on an even page |
+  |---|---|---|
+  | LR, not mirrored | `L` | `L` |
+  | RL, not mirrored | `R` | `R` |
+  | LR, mirrored | `L` | `R` |
+  | RL, mirrored | `R` | `L` |
+
+  Most introductions start on an odd page and fit on it. If one book's
+  introduction ends on an even page, add an extra rule with `at` for that
+  book, using the other letter.
+- Only change the letter in rule 4. Rule 3 must stay `\zglot|L\*`, because
+  that is what gives the introduction the left text's fonts and styles.
 - This applies to every book. To limit it to some books, put `at JHN,ACT `
   (or whichever books) at the start of each rule.
 - Anything in the right-hand text before chapter 1 is thrown away. That
@@ -248,6 +268,18 @@ not, so rule 1 starts with `(?s)` to let `.*?` run across lines.
 
 At chapter 1, the untouched `\polyglotcolumn L` switches TeX back into
 side-by-side diglot mode for the rest of the book.
+
+Why rule 4 needs a second `\zglot`: when `\polyglotcolumn L` starts the
+diglot, the finished introduction is still waiting on the page. TeX files
+it as the column for whichever side is current. A row of the page is built
+by putting the columns next to each other in page order, each at its own
+column width. So the full-width introduction only starts at the left margin
+if it is filed under the column that comes first. By the time of the second
+`\zglot`, the introduction's paragraphs are already set with the left
+text's fonts, so switching the side then changes only which column it is
+filed under. Mirror layout (`\diglotInnerOutertrue`) reverses the column
+order on even pages, hence the table above. A proper fix would be in the TeX
+macros: text set this way should not be placed in a column at all.
 
 ## Add a toc2 for each chapter
 
