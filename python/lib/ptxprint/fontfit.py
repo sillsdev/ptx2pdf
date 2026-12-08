@@ -761,9 +761,14 @@ def fitFont(info, stats, fontdir, finder, textsize=8., spacing="normal", gap=Non
                     hbfeats[k.strip()] = int(v)
                 except ValueError:
                     pass
-        m = measureText(fpath, stats.wordcounts, stats.clusters, script=script.lower() if script else None,
-                        lang=info.langtag.split("-")[0] if info.langtag else None,
-                        direction=direction, features=hbfeats)
+        try:
+            m = measureText(fpath, stats.wordcounts, stats.clusters, script=script.lower() if script else None,
+                            lang=info.langtag.split("-")[0] if info.langtag else None,
+                            direction=direction, features=hbfeats)
+        except ImportError as e:
+            logger.warning(f"Can't measure the text: {e}")
+            info.note("note", "text can't be measured (no uharfbuzz); template size kept", str(e))
+            return settings, family
         gap, row = (gap, "--gap") if gap is not None else spacingGap(spacing, script, family, m)
         sizeFromMeasurement(m, textsize, gap, mingap)
         info.note("font size", m.fontsize, f"tallest base height {m.basetop/m.upem:.3f}em")
