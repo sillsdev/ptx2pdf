@@ -572,6 +572,15 @@ class GtkTester:
 
     @classmethod
     def tutorialFromUser(cls, view):
+        prev = getattr(view, 'replayer', None)
+        if prev is not None:
+            control = getattr(prev, 'control', None)
+            if getattr(prev, 'tutorial', False) and control is not None \
+                    and prev.runeventidx >= len(prev.runevents):
+                control.onClose()       # finished, its window still open: close it for the new one
+            else:
+                view.doStatus(_("A tutorial or test is already running."), warning=True)
+                return
         fname = view.fileChooser(_("Choose a tutorial to step through"),
                 filters={"Tutorials and tests": {"patterns": ["*.json", "*.zip"]}},
                 multiple=False, folder=False)
