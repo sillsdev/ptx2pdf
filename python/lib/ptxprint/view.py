@@ -3386,6 +3386,10 @@ set stack_size=32768""".format(self.cfgid)
         self.getStrongs()
         onlylocal = self.get("fcb_xRefExtListSource") == "strongs_proj"
         outfile = self.getBookSrcPath(bkid)
+        if outfile is None:     # a new index book: make it in the layout's folder, as maps do
+            outdir = self.project.srcPath(self.cfgid, makepath=True)
+            os.makedirs(outdir, exist_ok=True)
+            outfile = os.path.join(outdir, self.getBookFilename(bkid))
         self.strongs.generateStrongsIndex(bkid, cols, outfile, onlylocal, self)
 
     def getStrongs(self):
