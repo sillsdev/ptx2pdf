@@ -182,6 +182,73 @@ file and replace BAK,XXA,XXE with whichever books you want the intro material st
 at BAK,XXA,XXE '\\i[so]\d?\s.+\r?\n' > ''
 ```
 
+## Diglot: single-column introduction from one text only
+
+In a diglot, the second text (often a published English Bible) may have no book
+introductions. So instead of two columns where one is empty, we want each book's
+titles and introduction from the primary (left) text only, set across the full
+page width. The two texts then run side by side from chapter 1 onwards.
+
+Add these lines to the layout's changes.txt file. They must go under
+`sections(merged)` because they work on the diglot text *after* PTXprint has
+merged the two texts.
+
+```perl
+sections(merged)
+# 1. Before chapter 1, drop the right-hand column(s)
+in "\A.*?(?=\\polyglotcolumn L\n\\c 1\b)": "(?s)\\polyglotcolumn R\n.*?(?=\\polyglotcolumn L|\\polyglotendcols|\Z)" > ""
+# 2. ...and the column switches that are left
+in "\A.*?(?=\\polyglotcolumn L\n\\c 1\b)": "\\polyglotendcols\n|\\polyglotcolumn L\n" > ""
+# 3. Set the left text on its own, with the left side's styles
+"\A(\\id [^\n]*\n)" > "\1\\zglot|L\\*\n"
+# 4. Leave a gap between the end of the intro and the start of the diglot text
+"(?=\\polyglotcolumn L\n\\c 1\b)" > "\\zgap|12pt\\*\n"
+```
+
+- This applies to every book. To limit it to some books, put `at JHN,ACT `
+  (or whichever books) at the start of each rule.
+- Anything in the right-hand text before chapter 1 is thrown away. That
+  includes its \\mt titles and \\toc lines, as well as any introduction it does
+  have.
+- Change `12pt` in rule 4 to the space you want after the introduction, for
+  example `0.25in`. Delete rule 4 if you want no gap.
+
+### Implementation
+
+The merged diglot text has each pair of matching chunks written like this:
+
+```
+\polyglotcolumn L
+\id JHN ... \h ... \mt ... \ip ...      (left titles and intro)
+\polyglotcolumn R
+\id JHN ... \h ... \mt ...              (right titles, no intro)
+\polyglotendcols
+\polyglotcolumn L
+\c 1
+...
+```
+
+Everything before the first `\polyglotcolumn L` + `\c 1` is the "front" of the
+book. Rules 1 and 2 use an `in "...":` context to work only on that front part.
+`\A` means the start of the book, and the look-ahead stops just before chapter 1.
+An `in` context is matched with `.` matching newlines too. The main search is
+not, so rule 1 starts with `(?s)` to let `.*?` run across lines.
+
+- Rule 1 removes each `\polyglotcolumn R` and everything after it, up to the
+  next `\polyglotcolumn L` or `\polyglotendcols`.
+- Rule 2 removes the remaining column switches, leaving just the left text.
+- Rule 3 puts `\zglot|L\*` after the `\id` line. This is the same milestone
+  PTXprint uses for diglot front matter. It sets what follows as a single text
+  using the left side's styles. In this mode the introduction is set in
+  `\IntroColumns` columns (PTXprint always sets this to 1) instead of the
+  diglot columns.
+- Rule 4 adds a `\zgap` at the end of the introduction. The `\b` stops it
+  matching `\c 10` and so on, and only the left `\c 1` has
+  `\polyglotcolumn L` in front of it.
+
+At chapter 1, the untouched `\polyglotcolumn L` switches TeX back into
+side-by-side diglot mode for the rest of the book.
+
 ## Add a toc2 for each chapter
 
 We want a TOC entry for each chapter rather than just the book. To make it even
