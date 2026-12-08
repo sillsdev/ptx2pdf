@@ -940,50 +940,52 @@ class StyleEditorView(StyleEditor):
             wid = self.builder.get_object(dialogKeys[a])
             if wid is not None:
                 wid.set_sensitive(newkey or (False if a == "Marker" else Grammar.marker_categories.get(self.marker, None) is None))
-        tryme = True    # keep trying until necessary fields filled in
-        while tryme:
-            response = dialog.run()
-            if response != Gtk.ResponseType.OK:
-                break
-            key = re.sub(r"\\", "|", re.sub(r"^\\", "", self.model.get(dialogKeys['Marker']).strip()))
-            if key == "":
-                break
-            name = self.model.get(dialogKeys['Name'], '')
-            if newkey and key in self.allStyles():
-                # Adding a style that already exists would overwrite what identifies it
-                self.model.doStatus(_("There is already a style for \\{}. Choose another marker, or Cancel.").format(key),
-                                    warning=True)
-                continue
-            tryme = False
-            if newkey or key not in self.sheet:
-                self.addMarker(key, name)
-                self.copyMarkerValues(self.marker, key)
-            else:
-                # the tree holds the marker's row in the underlying store, not the (filtered) view's
-                it = self._searchMarker(self.treestore, self.treestore.get_iter_first(), key)
-                if it is not None:
-                    self.treestore.set_value(it, 1, name)
-            for k, v in dialogKeys.items():
-                if k == 'Marker':
+        try:
+            tryme = True    # keep trying until necessary fields filled in
+            while tryme:
+                response = dialog.run()
+                if response != Gtk.ResponseType.OK:
+                    break
+                key = re.sub(r"\\", "|", re.sub(r"^\\", "", self.model.get(dialogKeys['Marker']).strip()))
+                if key == "":
+                    break
+                name = self.model.get(dialogKeys['Name'], '')
+                if newkey and key in self.allStyles():
+                    # Adding a style that already exists would overwrite what identifies it
+                    self.model.doStatus(_("There is already a style for \\{}. Choose another marker, or Cancel.").format(key),
+                                        warning=True)
                     continue
-                val = self.model.get(v)
-                if val is not None:
-                    val = val.replace("\\","")
-                if k == 'EndMarker' and not val:
-                    continue    # don't write an empty \Endmarker
-                if not val:
-                    val = None  # an empty field isn't written (\Description with nothing after it)
-                # print(f"{k=} {v=} -> {val=}")
-                if k != "mrktype" or Grammar.marker_categories.get(key, '') == '':
-                    self.setval(key, k, val)
-            st = self.getStyleType(key)
-            if st == 'Character' or st == 'Note':
-                self.setval(key, 'EndMarker', key + "*")
-            # a milestone keeps the end marker the user gave, as usfm.sty does for \qt-s ... \qt-e
-            self.set_legacy_types(key)
-            self.marker = key
-            self.selectMarker(key)
-        dialog.hide()
+                tryme = False
+                if newkey or key not in self.sheet:
+                    self.addMarker(key, name)
+                    self.copyMarkerValues(self.marker, key)
+                else:
+                    # the tree holds the marker's row in the underlying store, not the (filtered) view's
+                    it = self._searchMarker(self.treestore, self.treestore.get_iter_first(), key)
+                    if it is not None:
+                        self.treestore.set_value(it, 1, name)
+                for k, v in dialogKeys.items():
+                    if k == 'Marker':
+                        continue
+                    val = self.model.get(v)
+                    if val is not None:
+                        val = val.replace("\\","")
+                    if k == 'EndMarker' and not val:
+                        continue    # don't write an empty \Endmarker
+                    if not val:
+                        val = None  # an empty field isn't written (\Description with nothing after it)
+                    # print(f"{k=} {v=} -> {val=}")
+                    if k != "mrktype" or Grammar.marker_categories.get(key, '') == '':
+                        self.setval(key, k, val)
+                st = self.getStyleType(key)
+                if st == 'Character' or st == 'Note':
+                    self.setval(key, 'EndMarker', key + "*")
+                # a milestone keeps the end marker the user gave, as usfm.sty does for \qt-s ... \qt-e
+                self.set_legacy_types(key)
+                self.marker = key
+                self.selectMarker(key)
+        finally:
+            dialog.hide()       # even if what OK does failed
 
     # From ptx-char-style.tex: \\Superscript shrinks the font by \\SuperscriptFactor and raises it by
     # \\SuperscriptRaise, in ex of that shrunk font. \\Superscript - only puts the size back.

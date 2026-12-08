@@ -152,29 +152,31 @@ class GtkFonts:
             self.builder.get_object("s_font"+a).set_sensitive(hasfake)
         # dialog.set_default_response(Gtk.ResponseType.OK)
 
-        if highlightWid is not None:
-            w = self.builder.get_object(highlightWid)
-            w.get_style_context().add_class("highlighted")
+        try:
+            if highlightWid is not None:
+                w = self.builder.get_object(highlightWid)
+                w.get_style_context().add_class("highlighted")
             
-        response = dialog.run()
-        if highlightWid is not None:
-            w = self.builder.get_object(highlightWid)
-            w.get_style_context().remove_class("highlighted")
-        if response == Gtk.ResponseType.OK:
-            (name, style) = self._getSelectedFont(name)
-            if self.get("c_fontFake"):
-                bi = (self.get("s_fontBold"), self.get("s_fontItalic"))
+            response = dialog.run()
+            if highlightWid is not None:
+                w = self.builder.get_object(highlightWid)
+                w.get_style_context().remove_class("highlighted")
+            if response == Gtk.ResponseType.OK:
+                (name, style) = self._getSelectedFont(name)
+                if self.get("c_fontFake"):
+                    bi = (self.get("s_fontBold"), self.get("s_fontItalic"))
+                else:
+                    bi = None
+                f = FontRef.fromDialog(name, style, self.get("c_fontGraphite"), 
+                                       self.get("c_fontCtxtSpaces"), self.get("t_fontFeatures"),
+                                       bi, self.get("s_fontExtend"), self.get("fcb_fontdigits"))
+                if btnid is not None:
+                    self.set(btnid, f)
+                res = True
             else:
-                bi = None
-            f = FontRef.fromDialog(name, style, self.get("c_fontGraphite"), 
-                                   self.get("c_fontCtxtSpaces"), self.get("t_fontFeatures"),
-                                   bi, self.get("s_fontExtend"), self.get("fcb_fontdigits"))
-            if btnid is not None:
-                self.set(btnid, f)
-            res = True
-        else:
-            res = False
-        dialog.hide()
+                res = False
+        finally:
+            dialog.hide()       # even if what OK does failed
         return res
 
     def onFontFeaturesClicked(self, btn):
@@ -263,28 +265,30 @@ class GtkFonts:
 
         langChangedId = self.builder.get_object("fcb_featsLangs").connect("changed", onLangChanged)
         response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            results = []
-            lang = self.get("fcb_featsLangs")
-            if lang is not None:
-                results.append("language="+lang)
-                self.currdefaults = langfeats.get(lang, self.currdefaults)
-            for i, (k, v) in enumerate(sorted(feats.items())):
-                obj = featbox.get_child_at(1, i)
-                if isinstance(obj, Gtk.CheckButton):
-                    val = 1 if obj.get_active() else None
-                elif isinstance(obj, Gtk.SpinButton):
-                    val = int(obj.get_value()) or None
-                elif isinstance(obj, Gtk.ComboBoxText):
-                    val = int(obj.get_active_id())
-                    val = val - 1 if val else None
-                if val is not None and str(self.currdefaults.get(k, None)) != str(val):
-                    results.append("{}={}".format(k, val))
-            self.set("t_fontFeatures", ", ".join(results), mod=False)
-        for i in range(numrows-1, -1, -1):
-            featbox.remove_row(i)
-        self.builder.get_object("fcb_featsLangs").disconnect(langChangedId)
-        dialog.hide()
+        try:
+            if response == Gtk.ResponseType.OK:
+                results = []
+                lang = self.get("fcb_featsLangs")
+                if lang is not None:
+                    results.append("language="+lang)
+                    self.currdefaults = langfeats.get(lang, self.currdefaults)
+                for i, (k, v) in enumerate(sorted(feats.items())):
+                    obj = featbox.get_child_at(1, i)
+                    if isinstance(obj, Gtk.CheckButton):
+                        val = 1 if obj.get_active() else None
+                    elif isinstance(obj, Gtk.SpinButton):
+                        val = int(obj.get_value()) or None
+                    elif isinstance(obj, Gtk.ComboBoxText):
+                        val = int(obj.get_active_id())
+                        val = val - 1 if val else None
+                    if val is not None and str(self.currdefaults.get(k, None)) != str(val):
+                        results.append("{}={}".format(k, val))
+                self.set("t_fontFeatures", ", ".join(results), mod=False)
+        finally:
+            for i in range(numrows-1, -1, -1):
+                featbox.remove_row(i)
+            self.builder.get_object("fcb_featsLangs").disconnect(langChangedId)
+            dialog.hide()       # even if reading the choices failed: always clear the rows, or the next font shows them too
 
     def onFontIsGraphiteClicked(self, btn):
         self.view.onSimpleClicked(btn)

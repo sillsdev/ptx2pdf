@@ -2692,14 +2692,16 @@ class PDFContentViewer(PDFFileViewer):
         self.model.set("t_newAnchor", a, mod=False)
         dialog = self.model.builder.get_object("dlg_newAnchor")
         response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            v = self.model.get("t_newAnchor")
-            if piciter is not None:
-                pic['anchor'] = v
-                self.model.picListView.set_val(piciter, anchor=v)
-                parref.ref = v.replace(" ","")+'-preverse'
-                self.hitPrint()
-        dialog.hide()
+        try:
+            if response == Gtk.ResponseType.OK:
+                v = self.model.get("t_newAnchor")
+                if piciter is not None:
+                    pic['anchor'] = v
+                    self.model.picListView.set_val(piciter, anchor=v)
+                    parref.ref = v.replace(" ","")+'-preverse'
+                    self.hitPrint()
+        finally:
+            dialog.hide()       # even if what OK does failed
 
     def on_set_image_frame(self, widget, data):
         pic, frame_opt = data

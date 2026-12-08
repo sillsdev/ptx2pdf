@@ -1286,7 +1286,8 @@ class GtkViewModel(ViewModel):
         setupGtkFonts(self)
 
         self.builder.connect_signals_full(self.connect_signal, self)
-        self.manualHelp = ManualHelp(self)      # F1, and Ctrl+click on a tab, open the User Manual there
+        self._hideDialogsOnDelete()
+        self.manualHelp = ManualHelp(self)     # F1, and Ctrl+click on a tab, open the User Manual there
         self.mw = self.builder.get_object("ptxprint")
         logger.debug("Glade loaded in gtkview")
 
@@ -3497,16 +3498,18 @@ class GtkViewModel(ViewModel):
             self.set("r_generate", "all")
         else:
             response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            self.savePics()
-            # Unless protected, the books' entries are replaced (read_books clears them first)
-            procbks = ab.keys() if self.get("r_generate") == "all" else bks
-            self.generatePicList(procbks=procbks)
-            self.savePics()
-            if self.get('r_generate') == 'all':
-                self.set("c_filterPicList", False)
-            self.changed()
-        dialog.hide()
+        try:
+            if response == Gtk.ResponseType.OK:
+                self.savePics()
+                # Unless protected, the books' entries are replaced (read_books clears them first)
+                procbks = ab.keys() if self.get("r_generate") == "all" else bks
+                self.generatePicList(procbks=procbks)
+                self.savePics()
+                if self.get('r_generate') == 'all':
+                    self.set("c_filterPicList", False)
+                self.changed()
+        finally:
+            dialog.hide()       # even if what OK does failed
 
     def onFilterPicListClicked(self, btn):
         self.updatePicList()
@@ -4426,17 +4429,19 @@ class GtkViewModel(ViewModel):
         if response != Gtk.ResponseType.OK:     # cancel changes nothing
             dialog.hide()
             return
-        booklist = sorted((b.get_label() for b in self.alltoggles if b.get_active()), \
-                                key=lambda x:_allbkmap.get(x, len(_allbkmap)))
-        self.set("ecb_booklist", " ".join(b for b in booklist), mod=False)
-        if not self.loadingConfig and self.get("r_book") in ("single", "multiple"):
-            self.set("r_book", "multiple" if len(booklist) else "single", mod=False)
-        self.doBookListChange()
-        self.updateDialogTitle()
-        self.disableLayoutAnalysis()
-        self.updateExamineBook()
-        self.updatePicList()
-        dialog.hide()
+        try:
+            booklist = sorted((b.get_label() for b in self.alltoggles if b.get_active()), \
+                                    key=lambda x:_allbkmap.get(x, len(_allbkmap)))
+            self.set("ecb_booklist", " ".join(b for b in booklist), mod=False)
+            if not self.loadingConfig and self.get("r_book") in ("single", "multiple"):
+                self.set("r_book", "multiple" if len(booklist) else "single", mod=False)
+            self.doBookListChange()
+            self.updateDialogTitle()
+            self.disableLayoutAnalysis()
+            self.updateExamineBook()
+            self.updatePicList()
+        finally:
+            dialog.hide()       # even if what OK does failed
         
     def onChooseTargetProjectsClicked(self, btn):
         if (self.cfgid or "Default") == "Default":      # the button is disabled for Default; don't allow it by any other route
@@ -4464,39 +4469,41 @@ class GtkViewModel(ViewModel):
             self.alltoggles.append((tbox, b[1]))
             mps_grid.attach(tbox, i % cols, i // cols, 1, 1)
         response = dialog.run()
-        projlist = []
-        if response == Gtk.ResponseType.OK:
-            cfg = self.cfgid
-            for b, g in self.alltoggles:
-                try:
-                    if b.get_active():
-                        projlist.append(self.prjTree.getProject(g))
-                except AttributeError:
-                    pass
-            for p in projlist:
-                try:
-                    skipvars = self.get("c_copyConfig_skipVars")
-                    if self.get("r_copyConfig") == "noReplace":
-                        self.applyConfig(cfg, cfg, newprj=p, skipvars=skipvars)
-                    elif self.get("r_copyConfig") == "merge":
-                        self.applyConfig(cfg, cfg, action=1, newprj=p, skipvars=skipvars)
-                    elif self.get("r_copyConfig") == "overwrite":
-                        self.applyConfig(cfg, cfg, action=0, newprj=p, skipvars=skipvars)
-                    with open(os.path.join(p.path, "unique.id"), "w") as outf:
-                        outf.write("ptxprint-{}".format(datetime.datetime.now().isoformat(" ")))
-                except FileNotFoundError as e:
-                    self.doError(_("File not found"), str(e))
-            if projlist and self.get("c_diglot"):
-                # the copy can't know which project each target uses for its other text(s)
-                self.doStatus(_("Diglot layout copied to: {}. Now open each of them and set its own "
-                                "secondary (R) project on the Diglot tab.").format(
-                                " ".join(p.prjid for p in projlist)), warning=True)
-            if projlist:
-                ecb = self.builder.get_object("ecb_mpsTargets")
-                sel_text = ecb.get_child().get_text().strip() if ecb is not None else ""
-                if sel_text:
-                    self._mpsSaveToMRU(sel_text)
-        dialog.hide()
+        try:
+            projlist = []
+            if response == Gtk.ResponseType.OK:
+                cfg = self.cfgid
+                for b, g in self.alltoggles:
+                    try:
+                        if b.get_active():
+                            projlist.append(self.prjTree.getProject(g))
+                    except AttributeError:
+                        pass
+                for p in projlist:
+                    try:
+                        skipvars = self.get("c_copyConfig_skipVars")
+                        if self.get("r_copyConfig") == "noReplace":
+                            self.applyConfig(cfg, cfg, newprj=p, skipvars=skipvars)
+                        elif self.get("r_copyConfig") == "merge":
+                            self.applyConfig(cfg, cfg, action=1, newprj=p, skipvars=skipvars)
+                        elif self.get("r_copyConfig") == "overwrite":
+                            self.applyConfig(cfg, cfg, action=0, newprj=p, skipvars=skipvars)
+                        with open(os.path.join(p.path, "unique.id"), "w") as outf:
+                            outf.write("ptxprint-{}".format(datetime.datetime.now().isoformat(" ")))
+                    except FileNotFoundError as e:
+                        self.doError(_("File not found"), str(e))
+                if projlist and self.get("c_diglot"):
+                    # the copy can't know which project each target uses for its other text(s)
+                    self.doStatus(_("Diglot layout copied to: {}. Now open each of them and set its own "
+                                    "secondary (R) project on the Diglot tab.").format(
+                                    " ".join(p.prjid for p in projlist)), warning=True)
+                if projlist:
+                    ecb = self.builder.get_object("ecb_mpsTargets")
+                    sel_text = ecb.get_child().get_text().strip() if ecb is not None else ""
+                    if sel_text:
+                        self._mpsSaveToMRU(sel_text)
+        finally:
+            dialog.hide()       # even if what OK does failed
 
     def _mpsUpdateEcbFromToggles(self):
         if self._mpsUpdating:
@@ -5687,68 +5694,70 @@ class GtkViewModel(ViewModel):
         self.set("ecb_targetProject", self.project.prjid)
         self.set("ecb_targetConfig", self.cfgid)
         response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            zipinf = None
-            prefix = None
-            if self.get("r_impSource") == "pdf":
-                fname = str(getattr(self, "impSourcePDF", None))
-                try:
-                    if fname.lower().endswith(".pdf") and os.path.exists(fname):
-                        confstream = getPDFconfig(fname)
-                        zipinf = BytesIO(confstream)
-                        zipdata = ZipFile(zipinf, compression=ZIP_DEFLATED)
-                    elif os.path.exists(fname):
-                        zipdata = ZipFile(fname)
-                        prefix = self._findProjectInArchive(zipdata)
-                    else:
+        try:
+            if response == Gtk.ResponseType.OK:
+                zipinf = None
+                prefix = None
+                if self.get("r_impSource") == "pdf":
+                    fname = str(getattr(self, "impSourcePDF", None))
+                    try:
+                        if fname.lower().endswith(".pdf") and os.path.exists(fname):
+                            confstream = getPDFconfig(fname)
+                            zipinf = BytesIO(confstream)
+                            zipdata = ZipFile(zipinf, compression=ZIP_DEFLATED)
+                        elif os.path.exists(fname):
+                            zipdata = ZipFile(fname)
+                            prefix = self._findProjectInArchive(zipdata)
+                        else:
+                            zipdata = None
+                    except (BadZipFile, TypeError, ValueError) as e:     # e.g. a PDF without PTXprint settings in it
+                        self.doError(_("No PTXprint settings could be read from {}").format(fname), secondary=str(e))
                         zipdata = None
-                except (BadZipFile, TypeError, ValueError) as e:     # e.g. a PDF without PTXprint settings in it
-                    self.doError(_("No PTXprint settings could be read from {}").format(fname), secondary=str(e))
-                    zipdata = None
-            elif self.get("fcb_impProject"):
-                impprj = self._getProject("fcb_impProject")
-                dpath = os.path.join(impprj.srcPath(self.get("ecb_impConfig", "Default")))
-                zipdata = UnzipDir(dpath)
-            else:
-                zipdata = None
-            statMsg = None
-            if zipdata is not None:
-                if self.get("r_impTarget") == "folder":
-                    outdir = str(getattr(self, "impTargetFolder", None))
-                    if outdir is not None:
-                        os.makedirs(outdir, exist_ok=True)
-                        zipdata.extractall(outdir)
-                        statMsg = _("Exported Settings to: {}").format(outdir)
-                    else:
-                        statMsg = _("Undefined target folder. Could not export settings!")
-                elif self._getProject('ecb_targetProject') is None:
-                    # A typed name that matches no project used to crash in importConfig (tgtPrj.guid)
-                    statMsg = None
-                    self.doStatus(_("There is no project called '{}', so nothing was imported.").format(
-                                    self.get('ecb_targetProject')), warning=True)
+                elif self.get("fcb_impProject"):
+                    impprj = self._getProject("fcb_impProject")
+                    dpath = os.path.join(impprj.srcPath(self.get("ecb_impConfig", "Default")))
+                    zipdata = UnzipDir(dpath)
                 else:
-                    tp = self._getProject('ecb_targetProject')
-                    tc = self.get('ecb_targetConfig',  None)
-                    self.importConfig(zipdata, prefix=prefix, tgtPrj=tp, tgtCfg=tc)
-                    if tp.prjid == self.project.prjid:
-                        self.updateAllConfigLists()
-                    self.setPrjConfig(tp.prjid, tp.guid, tc)
-                    # Importing into the current config doesn't reload it, and the import's own changes
-                    # (e.g. ticking Ornamental Decorations) skip their handlers, so refresh what they'd do
-                    for f, g, key, d in _collapsibleSections:
-                        self.sensiVisible(key)
-                        self._updateSectionVisibility(key)
-                    self.colorTabs()
-                    statMsg = _("Imported Settings into: {}::{}").format(tp.prjid, tc)
-                zipdata.close()
-            if zipinf is not None:
-                zipinf.close()
-            if self.get("c_impPictures") or self.get("c_impEverything"):  # MH - FIX ME!
-                self.updatePicList()
-            self.onRefreshViewerTextClicked(None)
-            if statMsg is not None:
-                self.doStatus(statMsg)
-        dialog.hide()
+                    zipdata = None
+                statMsg = None
+                if zipdata is not None:
+                    if self.get("r_impTarget") == "folder":
+                        outdir = str(getattr(self, "impTargetFolder", None))
+                        if outdir is not None:
+                            os.makedirs(outdir, exist_ok=True)
+                            zipdata.extractall(outdir)
+                            statMsg = _("Exported Settings to: {}").format(outdir)
+                        else:
+                            statMsg = _("Undefined target folder. Could not export settings!")
+                    elif self._getProject('ecb_targetProject') is None:
+                        # A typed name that matches no project used to crash in importConfig (tgtPrj.guid)
+                        statMsg = None
+                        self.doStatus(_("There is no project called '{}', so nothing was imported.").format(
+                                        self.get('ecb_targetProject')), warning=True)
+                    else:
+                        tp = self._getProject('ecb_targetProject')
+                        tc = self.get('ecb_targetConfig',  None)
+                        self.importConfig(zipdata, prefix=prefix, tgtPrj=tp, tgtCfg=tc)
+                        if tp.prjid == self.project.prjid:
+                            self.updateAllConfigLists()
+                        self.setPrjConfig(tp.prjid, tp.guid, tc)
+                        # Importing into the current config doesn't reload it, and the import's own changes
+                        # (e.g. ticking Ornamental Decorations) skip their handlers, so refresh what they'd do
+                        for f, g, key, d in _collapsibleSections:
+                            self.sensiVisible(key)
+                            self._updateSectionVisibility(key)
+                        self.colorTabs()
+                        statMsg = _("Imported Settings into: {}::{}").format(tp.prjid, tc)
+                    zipdata.close()
+                if zipinf is not None:
+                    zipinf.close()
+                if self.get("c_impPictures") or self.get("c_impEverything"):  # MH - FIX ME!
+                    self.updatePicList()
+                self.onRefreshViewerTextClicked(None)
+                if statMsg is not None:
+                    self.doStatus(statMsg)
+        finally:
+            dialog.hide()       # even if what OK does failed
 
     def onResetCurrentConfigClicked(self, btn):
         self.resetToInitValues(updatebklist=False)
@@ -5968,18 +5977,20 @@ class GtkViewModel(ViewModel):
             self.set("c_addSyllableBasedHyphens", False)
         self.builder.get_object("c_addSyllableBasedHyphens").set_sensitive(sylbrk)
         response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            prjdir = self.project.path
-            self.hyphenation = Hyphenation.fromPTXFile(self, self.project.prjid, prjdir,
-                                            inbooks=self.get("c_hyphenLimitBooks"),
-                                            addsyls=self.get("c_addSyllableBasedHyphens"),
-                                            strict=self.get("c_hyphenApprovedWords"),
-                                            hyphen="\u2011" if self.get('c_nonBreakingHyphens') else "\u2010",
-                                            minaffix=int(self.get('s_hyphMinprefix')),
-                                            minword=int(self.get("s_hyphMinWord")),
-                                            minblock=int(self.get("s_hyphMinBlock")))
-            self.doError(self.hyphenation.m1, secondary=self.hyphenation.m2)
-        dialog.hide()
+        try:
+            if response == Gtk.ResponseType.OK:
+                prjdir = self.project.path
+                self.hyphenation = Hyphenation.fromPTXFile(self, self.project.prjid, prjdir,
+                                                inbooks=self.get("c_hyphenLimitBooks"),
+                                                addsyls=self.get("c_addSyllableBasedHyphens"),
+                                                strict=self.get("c_hyphenApprovedWords"),
+                                                hyphen="\u2011" if self.get('c_nonBreakingHyphens') else "\u2010",
+                                                minaffix=int(self.get('s_hyphMinprefix')),
+                                                minword=int(self.get("s_hyphMinWord")),
+                                                minblock=int(self.get("s_hyphMinBlock")))
+                self.doError(self.hyphenation.m1, secondary=self.hyphenation.m2)
+        finally:
+            dialog.hide()       # even if what OK does failed
 
     def onHyphenateClicked(self, w1):
         if self.loadingConfig:
@@ -6853,10 +6864,6 @@ class GtkViewModel(ViewModel):
 
     def onGenerateStrongsClicked(self, btn):
         dialog = self.builder.get_object("dlg_strongsGenerate")
-        if not getattr(dialog, "_hideOnDelete", False):
-            # its X must hide it, not destroy it: a destroyed dialog comes back as an empty box
-            dialog.connect("delete-event", lambda d, *a: d.hide_on_delete())
-            dialog._hideOnDelete = True
         response = dialog.run()
         try:
             if response == Gtk.ResponseType.OK: # Create Index... clicked
@@ -7932,6 +7939,20 @@ Thank you,
     def onAnalysisSettingsClicked(self, btn, foo):
         self.highlightwidget('s_spaceEms')
         self.mainapp.win.present()
+
+    # Glade dialogs that handle their own close button (an earlier handler would stop theirs running)
+    _ownDeleteHandlers = {"dlg_preview", "dlg_makeTatweelRule"}
+
+    def _hideDialogsOnDelete(self):
+        """ The builder's dialogs are made once and reused, so their X must hide them, never destroy
+            them: a destroyed one comes back as an empty box until PTXprint is restarted. run()
+            protects a dialog only while it waits, not if the work after it fails before hide(). """
+        for obj in self.builder.get_objects():
+            if not isinstance(obj, Gtk.Dialog) or obj.get_parent() is not None:
+                continue
+            if Gtk.Buildable.get_name(obj) in self._ownDeleteHandlers:
+                continue
+            obj.connect("delete-event", lambda d, *a: d.hide_on_delete())
 
     def onPreviewDeleteEvent(self, widget, event): # PDF Preview dialog (X button)
         widget.hide()  # Hide the dialog instead of destroying it
