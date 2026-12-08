@@ -1,5 +1,5 @@
 
-VersionStr = "3.1.12"
-GitVersionStr = "3.1.12"
+VersionStr = "3.1.13"
+GitVersionStr = "3.1.13"
 ConfigVersion = "3.03"
 
