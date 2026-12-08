@@ -228,7 +228,13 @@ class GtkTester:
                         res = r.choices.pop(0)
                         break
                 else:
-                    raise ValueError("A file chooser opened with no choose event before it")
+                    # a tutorial is stepped through by a person, who may open a chooser of their own
+                    # (Run Tutorial, Start Test Recording…): show it. A test has no one to answer.
+                    if not all(getattr(r, 'tutorial', False) for r in replaying):
+                        raise ValueError("A file chooser opened with no choose event before it")
+                    res = orig(*a, **kw)
+                    if not record:
+                        return res
                 if not record:
                     return res
             else:
