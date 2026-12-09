@@ -1016,9 +1016,9 @@
   % create box to contain picture
 %+cfig_dofigure_3
   \setf@gval{\sp@cebeside}{spacebeside}{pt}{\DefaultSpaceBeside}% absolute value
-  \setf@gval{\sp@cebefore}{spacebefore}{}{0}%  in \onel@neunit
-  \setf@gval{\sp@ceafter}{spaceafter}{}{0}% in \onel@neunit
-  \setf@gNval{\sp@cebetween}{spacebetween}{}{0}%  in \onel@neunit
+  \setf@gval{\sp@cebefore}{spacebefore}{}{0}%  in \onel@neunit - Above the fig+caption
+  \setf@gval{\sp@ceafter}{spaceafter}{}{0}% in \onel@neunit - Below the fig+caption
+  \setf@gNval{\sp@cebetween}{spacebetween}{}{0}%  in \onel@neunit - Between fig and caption
   \setf@gval{\tmp}{edgeadjust}{}{0}% in same units as margins - \IndentUnit
   \p@chshift=\tmp\IndentUnit
   \trace{g}{Figure \the\im@gecount\space size=\size@ption, scale=\sizem@ltiple, loc=\loc@ption \ifpicUsesIns, picins=\the\p@cins\fi, hsz=\the\hsize}%
@@ -1096,7 +1096,7 @@
     \ifdim\ht\newpicb@x>\p@cheight
       \xdef\p@climit{\string\@parpicsize\string{\picaltdim@n\string}\string{heightlimit\string}}%
       %It doesn't fit. Scale to other dimension:
-      \trace{g}{Picture too big set with \picdim@n=\r@qdim, switching to \picaltdim@n=\p@cheight}%\sizem@ltiple\space\the\p@cwidth}%
+      \trace{g}{Picture too big set with \picdim@n=\r@qdim, switching to \picaltdim@n=\p@cheight}%\sizem@ltiple\space\the\p@cwidth%
       \setbox\newpicb@x=\hbox{%
         \ins@rtpic{"\f@lename"}%
          {\picaltdim@n}{\p@cheight}{\sizem@ltiple}{\xtra}{\xtraremains}{\picp@ge}}%
@@ -1167,16 +1167,18 @@
       \ifx\pic@lign\@lignLeft \hbox to \p@cinswid{\box\newpicb@x\hss}%
       \else\hbox to \p@cinswid{\hss\box\newpicb@x\hss}\fi
     \fi
-    \ifCaptionFirst\vskip 0.5\onel@neunit\else
-      % The adjustment goes between the picture and the caption box, not inside the caption box:
-      % \pl@cefigure re-wraps the caption box with interline glue, which would cancel it out.
-      \ifdim\dimexpr \FigCaptionAdjust+ \sp@cebetween\onel@neunit\relax =0pt\else
-        \nobreak\vskip \dimexpr \FigCaptionAdjust+\sp@cebetween\onel@neunit\relax
-      \fi
-      \setbox0\vbox{\d@caption}\trace{g}{caption box is \the\ht0 high}%
-      \dimen0=0pt\ifdim\ht0<0pt \dimen0=-\ht0\fi
-      \ifvmode\nointerlineskip\else\trace{g}{Unexpected hmode after caption.}\fi\box0%FIXME: Why are we ever in hmode?? (It is sometimes!)
-      \ifdim\dimen0=0pt\else \kern\dimen0 \fi
+    \ifCaptionFirst\kern 0.5\onel@neunit\else
+      % The adjustment goes between the picture and the caption box
+      \setbox0\vbox{%
+        \dimen1=\dimexpr \FigCaptionAdjust+ \sp@cebetween\onel@neunit\relax 
+        \ifdim\dimen1=0pt \else
+          \kern \dimen1
+        \fi
+      \d@caption}\trace{g}{caption box is \the\ht0 high}% The caption box can have a nagative height, as the skip can put the caption well within the figure. E.g. for captions on full-page maps
+      \dimen0=0pt\ifdim\ht0<0pt \dimen0=-\ht0\fi%But if the caption *does* move things up, that needs compensating for
+      \ifvmode\nointerlineskip\else\trace{g}{Unexpected hmode after caption.}\fi%FIXME: Why are we ever in hmode?? (It is sometimes!)
+      \box0 %Place the caption-box
+      \ifdim\dimen0=0pt\else \kern\dimen0 \fi%Apply correction for negative caption adjustments if needed.
     \fi
     \ifdim\sp@ceafter pt =0pt \else\vskip \sp@ceafter\onel@neunit\fi
     \trace{g}{Spacing: \sp@cebefore,  \sp@ceafter (\sp@cebeside)}%
