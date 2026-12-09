@@ -211,7 +211,9 @@ def main(doitfn=None, argsline=None, retview=False, viewClass=None, argsfn=None)
 
     # Positional Argument
     parser.add_argument('pid', nargs="?", help="Project ID or full path to a ptxprint.cfg file")
-    parser.add_argument('cmd', nargs="?", choices=list(commands.keys()), help="Non interactive command to execute. "
+    # Checked by hand, not with choices: older Pythons reject an empty list against choices
+    parser.add_argument('cmd', nargs="*", metavar="{" + ",".join(commands.keys()) + "}",
+                        help="Non interactive commands to run, in order, e.g. fill print. "
                         "Exit codes are in docs/documentation/exitcodes.md")
 
     # Commonly Used Arguments
@@ -220,7 +222,7 @@ def main(doitfn=None, argsline=None, retview=False, viewClass=None, argsfn=None)
     parser.add_argument('--addon', action='append', default=[], metavar='FILE.zip',
                         help="Install the templates in an add-on zip (repeatable)")
     parser.add_argument('-R', '--runs', type=int, default=0, help="Limit XeTeX runs")
-    parser.add_argument('-P', '--print', action='store_true', help="Run print operation")
+    parser.add_argument('-P', '--print', action='store_true', help="Run print operation (the same as adding the print command)")
     parser.add_argument('-B', '--pub', action='append', default=[], help="Publication id to print (repeatable), requires -P")
 
     # Core Configuration
@@ -231,7 +233,7 @@ def main(doitfn=None, argsline=None, retview=False, viewClass=None, argsfn=None)
 
     # Execution & Processing
     parser.add_argument('-A', '--action', help="Perform a specific action instead of printing")
-    parser.add_argument("-o", '--output', help="Output file for actions like archive")
+    parser.add_argument("-o", '--output', help="Output file: the PDF from print, else the zip from archive")
     parser.add_argument('-m', '--macros', help="Directory containing TeX macros (paratext2.tex)")
     parser.add_argument('-M', '--module', help="Specify module to print")
     parser.add_argument('-S', '--enablescripts',action='store_true',help="Enable process scripts in CLI use")
@@ -316,24 +318,26 @@ def main(doitfn=None, argsline=None, retview=False, viewClass=None, argsfn=None)
     if argsline is not None:
         opts = shlex.split(argsline)
         args = parser.parse_args(opts, args)
-    linepos = (args.pid, args.cmd) if argsline is not None else (None, None)
+    linepos = (args.pid, args.cmd) if argsline is not None else (None, [])
     args = parser.parse_args(None, args)
-    # A positional missing from the command line is set to None, even if argsline gave it
-    if args.pid is None and args.cmd is None:
+    # Positionals missing from the command line are reset, even if argsline gave them
+    if args.pid is None and not args.cmd:
         args.pid, args.cmd = linepos
     if args.fontpath:
         # from where ptxprint was started: a print job runs in another directory
         args.fontpath = [os.path.abspath(f) for f in args.fontpath if f]
-    if args.pid in commands and args.cmd is None:
-        args.cmd = args.pid
+    if args.pid in commands:        # no project given: the first word is a command
+        args.cmd = [args.pid] + args.cmd
         args.pid = None
-    if args.cmd is None:
-        if args.print:
-            args.cmd = "print"
-        elif args.action == "createArchive":
-            args.cmd = "archive"
-        elif args.action:
-            args.cmd = "action"     # run headless: the action, then exit (not the GUI)
+    unknown = [c for c in args.cmd if c not in commands]
+    if unknown:
+        parser.error("unknown command {} (choose from {})".format(", ".join(unknown), ", ".join(commands.keys())))
+    if args.print and "print" not in args.cmd:
+        args.cmd.append("print")
+    if not args.cmd and args.action:
+        args.cmd = ["action"]     # run headless: the action, then exit (not the GUI)
+    if args.output and "fill" in args.cmd and "print" not in args.cmd and "archive" not in args.cmd:
+        print("-o is ignored: fill makes a PDF for each book. Add print to make one PDF of them all")
 
     testserver = None
     if args.test is not None and os.path.isfile(args.test) and not is_zipfile(args.test):
@@ -582,12 +586,13 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
         macrosdir = os.path.join(scriptsdir, "..", "..", "..", "src")
 
     if doitfn is None:
-        def doit(printer, maxruns=0, noview=False, noaction=False, nothreads=False, forcedlooseness=None):
+        def doit(printer, maxruns=0, noview=False, noaction=False, nothreads=False, forcedlooseness=None, pdffile=None):
             if not isLocked():
                 if maxruns > 0:
                     oldruns = args.runs
                     args.runs = maxruns
                 runjob = RunJob(printer, scriptsdir, macrosdir, args)
+                runjob.pdffile = pdffile     # None: named from the project, config and books
                 runjob.nothreads = nothreads
                 runjob.forcedlooseness = forcedlooseness
                 runjob.doit(noview=noview, noaction=noaction)
@@ -680,7 +685,8 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
             print(_("Created config {} from template {}").format(mainw.cfgid, fromtemplate))
         if not retview and mainw.project is None and not isGui(args):
             giveUp(_("No project to work on. Give a project id"))
-        if args.print or retview or args.cmd in ("print", "fill"):
+        res = 0
+        if args.print or retview or "print" in args.cmd or "fill" in args.cmd:
             if args.pub:
                 from ptxprint.publications import printSetup
                 from ptxprint.utils import BuildParams
@@ -753,7 +759,20 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
             mainw.saveAdjlists()
             if not args.enablescripts:
                 mainw.set("c_processScript", False)
-            if args.cmd == "fill":
+            def printPDF(view):
+                """ Prints the books chosen to one PDF, named by -o if given. Returns the exit code. """
+                # -o is relative to where ptxprint was started
+                pdffile = os.path.abspath(args.output) if args.output else None
+                if pdffile is not None:
+                    os.makedirs(os.path.dirname(pdffile), exist_ok=True)
+                job = doit(view, noview=True, nothreads=True, pdffile=pdffile)
+                pres = 0 if job is None else job.res
+                print(f"res={pres}")
+                # see docs/documentation/exitcodes.md: XeTeX's own codes, or being killed, are just failures
+                return pres if pres in (0, 3, 4, 5) else 1
+
+            def fillBooks():
+                """ Fills each book chosen, in parallel. Returns the exit code. """
                 from ptxprint.utils import BuildParams
                 from ptxprint.multiprint import MultiPrint
                 tout = float(mainw.get("s_pbtimeout") or 0) * 60
@@ -797,21 +816,30 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
                     else:
                         res = 1
                         break
+                return res
+
+        # the commands in the order given; one that fails stops the rest. 6 (typeset but not
+        # filled) is only a warning, so a print after a fill still happens.
+        for c in args.cmd:
+            if res not in (0, 6):
+                break
+            if c == "fill":
+                cres = fillBooks()
+            elif c == "print":
+                cres = printPDF(mainw)
+            elif c == "archive":
+                # -o names the print's PDF if there is one
+                mainw.createArchive(None if "print" in args.cmd else args.output, nobuild=True)
+                cres = 0
             else:
-                job = doit(mainw, noview=True, nothreads=True)
-                res = 0 if job is None else job.res
-                print(f"{res=}")
-                # see docs/documentation/exitcodes.md: XeTeX's own codes, or being killed, are just failures
-                if res not in (0, 3, 4, 5):
-                    res = 1
+                continue
+            res = cres if cres != 0 else res
         if args.action:
             actionfn = getattr(mainw, args.action, None)
             if not callable(actionfn):
                 print(f"Unknown action {args.action}")
                 sys.exit(1)
             print(actionfn())
-        elif args.cmd == "archive":
-            mainw.createArchive(args.output, nobuild=True)
         sys.exit(res)
     else:
         from ptxprint.gtkview import GtkViewModel, reset_gtk_direction
