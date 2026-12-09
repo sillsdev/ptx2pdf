@@ -224,6 +224,7 @@ class ViewModel:
 
         # private to this implementation
         self.dict = dict(gladeDefaults())
+        self.dict.update(TeXpert.defaults())    # not in the glade file: built in code
 
 
     def __eq__(self, other):
