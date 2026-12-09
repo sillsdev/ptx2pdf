@@ -386,6 +386,22 @@ class TeXpert:
     section = "texpert"
 
     @classmethod
+    def defaults(self):
+        """ The value each TeXpert control starts with, keyed by control name.
+            Headless there are no controls, so the view starts from these;
+            otherwise unset settings would be None and get saved as such. """
+        res = {}
+        for opt in texpertOptions.values():
+            n = widgetName(opt)
+            if n.startswith("c_"):
+                res[n] = opt.val
+            elif n.startswith("s_"):
+                res[n] = f2s(float(opt.val[0]))
+            elif n.startswith("fcb_"):
+                res[n] = list(opt.val.keys())[0]
+        return res
+
+    @classmethod
     def saveConfig(self, config, view, diff=None):
         for opt in texpertOptions.values():
             n = widgetName(opt)
@@ -395,7 +411,7 @@ class TeXpert:
             if n.startswith("c_"):
                 incl = v != opt.val
             elif n.startswith("s_"):
-                incl = v != str(opt.val[0])
+                incl = asfloat(v, None) != float(opt.val[0])
             elif n.startswith("fcb_"):
                 incl = v != list(opt.val.keys())[0]
             else:
