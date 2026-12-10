@@ -793,7 +793,30 @@ def regex_localiser(r, script=None):
     specials = "|".join(special_regexes.keys())
     return re.sub(r"\\({})".format(specials), lambda m:special_regexes.get(m.group(1), "\\"+m.group(1)), r)
 
+def datafile(filepath):
+    """ Gives the path of a data file that may be stored gzipped to save space: the file itself if it is
+        there, else its .gz form if that is there, else None. """
+    if os.path.exists(filepath):
+        return filepath
+    if os.path.exists(filepath + ".gz"):
+        return filepath + ".gz"
+    return None
+
+def opendata(filepath, binary=False):
+    """ Opens a data file for reading, gzipped or not. A missing file is looked for as its .gz form.
+        Returns a UTF-8 text file handle, or a bytes one if binary (best for XML, which says its own
+        encoding). Raises FileNotFoundError if neither form is there. """
+    path = datafile(filepath)
+    if path is None:
+        raise FileNotFoundError(filepath)
+    mode = "rb" if binary else "rt"
+    encoding = None if binary else "utf-8"
+    if path.endswith(".gz"):
+        return gzip.open(path, mode, encoding=encoding)
+    return open(path, mode, encoding=encoding)
+
 def cachedData(filepath, fn):
+    filepath = datafile(filepath) or filepath    # so the cache follows the file actually read
     cfgdir = appdirs.user_cache_dir("ptxprint", "SIL")
     os.makedirs(cfgdir, exist_ok=True)
     # keyed on the whole path (same named files in two projects) and when it was changed (edits)
@@ -812,7 +835,7 @@ def cachedData(filepath, fn):
         if l.startswith((testbase, oldbase)):
             os.unlink(os.path.join(cfgdir, l))
     logger.debug(f"Writing cache file {filepath}")
-    with open(filepath, "r", encoding="utf8") as inf:
+    with opendata(filepath) as inf:
         res = fn(inf)
     with contextlib.closing(gzip.open(cfgfilepath, "wb")) as outf:
         pickle.dump(res, outf)

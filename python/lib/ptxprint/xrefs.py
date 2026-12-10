@@ -1,5 +1,5 @@
 
-from ptxprint.utils import cachedData, pycodedir, regex_localiser, nonSpacingScripts
+from ptxprint.utils import cachedData, opendata, datafile, pycodedir, regex_localiser, nonSpacingScripts
 from usfmtc.reference import RefList, RefRange, Ref
 from ptxprint.unicode.ducet import get_sortkey, SHIFTTRIM, tailored, get_ces
 from usfmtc.versification import cached_versification
@@ -394,7 +394,8 @@ class StrongsXrefs(XMLXrefs):
             lang = 'und'
         if self.btmap is not None and len(self.btmap) and lang == self.lang:
             return
-        strongsdoc = et.parse(os.path.join(pycodedir(), "xrefs", "strongs_info.xml"))
+        with opendata(os.path.join(pycodedir(), "xrefs", "strongs_info.xml"), binary=True) as inf:
+            strongsdoc = et.parse(inf)
         self.lang = lang
         if self.strongs is None:
             self.strongs = {}
@@ -616,13 +617,14 @@ class Xrefs:
                         shownums=showstrongsnums, rtl=rtl, shortrefs=shortrefs)
         else:
             testf = os.path.join(pycodedir(), 'xrefs', source) if xrfile is None else xrfile
-            if os.path.exists(testf):
-                t = xreftypes.get(os.path.splitext(testf)[1], None)
-                fp = testf
+            fp = datafile(testf)
+            if fp is not None:
+                base = testf[:-3] if testf.endswith(".gz") else testf     # the type is by name.xml etc.
+                t = xreftypes.get(os.path.splitext(base)[1], None)
             else:
                 for a, at in xreftypes.items():
-                    fp = testf + a
-                    if os.path.exists(fp):
+                    fp = datafile(testf + a)
+                    if fp is not None:
                         t = at
                         break
                 else:
