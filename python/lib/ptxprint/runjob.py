@@ -29,7 +29,6 @@ from ptxprint.transcel import transcel, outtriggers
 from ptxprint.xdv.colouring import procxdv
 from ptxprint.report import Report
 from usfmtc.versification import Versification
-import numpy as np
 import psutil
 from datetime import datetime
 import logging
@@ -1541,6 +1540,7 @@ class RunJob:
         #        im.putpixel((x, y), self._cmytocmyk(*im.getpixel((x, y))))
         #return im
         # as _cmytocmyk for each pixel: move the grey common to c, m, y into k, in int16 so nothing wraps
+        import numpy as np        # only needed for CMYK, so builds without numpy can do the rest
         img = np.asarray(im).astype(np.int16)
         if img.shape[-1] == 3:
             img = np.concatenate((img, np.zeros(img.shape[:2] + (1,), dtype=np.int16)), axis=2)

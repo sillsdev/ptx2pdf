@@ -3,7 +3,7 @@ import re, os
 from struct import pack, unpack
 import pickle, bz2, copy
 from ptxprint.unicode.ucd import normal_ucd
-from ptxprint.utils import pycodedir
+from ptxprint.utils import pycodedir, opendata
 
 NONIGNORE = 0
 BLANK = 1
@@ -49,7 +49,7 @@ class DUCET(dict):
                           }
         if basedict is not None:
             return
-        with open(localfile) as inf:
+        with opendata(localfile) as inf:      # may be stored as allkeys.txt.gz
             for l in inf.readlines():
                 line = l.split("#", 1)[0].rstrip()
                 if not line or line.startswith("@version"):

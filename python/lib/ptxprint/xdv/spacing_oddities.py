@@ -1,5 +1,4 @@
 from ptxprint.xdv.xdv import XDViPositionedReader
-from ptxprint.xdv.collision import glyph_collision
 from ptxprint.font import TTFont
 from math import isclose
 import re
@@ -33,6 +32,7 @@ def glyph_overlap(curr, prev, t):
     pfont = prev[5].ttfont.ttfont
     if pfont is None:
         pfont = prev[5].ttfont.loadttfont()
+    from ptxprint.xdv.collision import glyph_collision     # needs numpy: only the GUI checks collisions
     return glyph_collision(cfont, pfont, curr[4], prev[4], curr[6], prev[6],
                 curr[5].points / curr[5].ttfont.upem, prev[5].points / prev[5].ttfont.upem, t)
 

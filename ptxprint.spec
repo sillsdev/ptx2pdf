@@ -406,7 +406,7 @@ datas = (   [('python/lib/ptxprint/'+x, 'ptxprint') for x in
                  extin=['.json', '.cfg', '.sty', '.tex', '.sfm', '.txt', '.png'])
               + [(f'src{d}/*.*', f'ptxprint/ptx2pdf{d}') for d in ('/', '/contrib', '/contrib/ornaments')]
               + [(f'src/mappings/*.map', f'ptxprint/ptx2pdf/mappings')]
-      + [('python/lib/ptxprint/unicode/*.txt', 'ptxprint/unicode')]
+      + [('python/lib/ptxprint/unicode/*.txt*', 'ptxprint/unicode')]       # allkeys.txt may be gzipped
       + [('python/lib/ptxprint/xrefs/*.*', 'ptxprint/xrefs')]
       + [('docs/inno-docs/*.txt', 'ptxprint')]
       + [(os.path.dirname(usfmtc.__file__)+"/"+x, "usfmtc") for x in ("*.vrs", "*.rng")]

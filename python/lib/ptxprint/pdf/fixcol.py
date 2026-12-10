@@ -4,7 +4,6 @@ from ptxprint.pdfrw.objects.pdfindirect import PdfIndirect
 from ptxprint.pdfrw.objects.pdfname import BasePdfName
 from ptxprint.pdfrw.uncompress import uncompress, streamobjects
 from ptxprint.pdfrw.py23_diffs import zlib, convert_load, convert_store
-from ptxprint.pdf.pdfimage import PDFImage
 from PIL.ImageCms import applyTransform, buildTransform
 from PIL import Image
 from ptxprint.utils import pycodedir
@@ -79,6 +78,7 @@ class PdfStreamParser:
                             if vi is not None and vi in self.imgcache:
                                 img = self.imgcache[vi]
                             else:
+                                from ptxprint.pdf.pdfimage import PDFImage  # needs numpy: only colour conversions use it
                                 img = PDFImage(v, compressor=compress)
                             if vi is not None:
                                 self.imgcache[vi] = img
