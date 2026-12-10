@@ -1144,6 +1144,9 @@ class WindowRestorer:
             GObject.idle_add(self.onDone)
 
 
+# View level numbers for the -u/--ui command line names, as in ls_uiLevel
+_uilevels = {"mini": 2, "basic": 4, "regular": 5, "full": 6}
+
 class GtkViewModel(ViewModel):
 
     def __init__(self, prjtree, userconfig, scriptsdir, args=None):
@@ -1323,7 +1326,11 @@ class GtkViewModel(ViewModel):
         self.lastUpdatetime = time.time() - 3600
         self.isDisplay = True
         self.searchWidget = []
-        self.uilevel = int(self.userconfig.get('init', 'userinterface', fallback='5'))
+        uiarg = getattr(self.args, 'ui', None)
+        if uiarg is not None:
+            self.uilevel = _uilevels[uiarg]
+        else:
+            self.uilevel = int(self.userconfig.get('init', 'userinterface', fallback='5'))
         self.set("c_quickRun", self.userconfig.getboolean('init', 'quickrun', fallback=False))
         self.set("c_updatePDF", self.userconfig.getboolean('init', 'updatepdf', fallback=True))
         self.set("c_bkView", self.userconfig.getboolean('init', 'bkview', fallback=True))

@@ -1,0 +1,14 @@
+{
+    "title": "New Configuration from a template, at the Minimal view level",
+    "project": "WSGlatin",
+    "config": "Default",
+    "uilevel": 2,
+    "events": [
+        ["", "note", "Open the New Configuration dialog (shown at every view level)"],
+        ["b_saveAsNewConfig", "signal", "clicked"],
+        ["", "note", "Start from the Mobile phone template: the name follows it"],
+        ["tv_cfgTemplates", "select", "mobile"],
+        ["", "note", "OK makes the config 'mobile' from the template, fitted to this project"],
+        ["btn_cfg_ok", "signal", "clicked"]
+    ]
+}

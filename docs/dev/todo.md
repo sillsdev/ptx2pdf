@@ -938,3 +938,10 @@ done: patches/unknown-markers-warning.patch.
   model entry by that name, so `GtkViewModel.set` reports it and skips it. The test still passes. To
   check: should the fraction be stored on the views at all (the treeview row already holds it), and
   if it should, under which name?
+
+## Command line (Dec 2026)
+
+* **[FIXED patches/cli-ui-level.patch]** **CLI setting for the view level: mini, basic, regular, full.** The GUI's view level is stored in the
+  user config as `init/userinterface` (read at `python/lib/ptxprint/gtkview.py:1326`), with the
+  names and numbers in `ls_uiLevel` in `ptxprint.glade`: Mini 2, Basic 4, Regular 5, Full 6. There
+  is no command-line option to set it. Add one that takes the name and opens the GUI at that level.

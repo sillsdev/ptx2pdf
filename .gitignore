@@ -49,6 +49,7 @@ tmpPicLists/
 /wine*/
 docs/**/*.pdf
 ptxprint.sty
+!tests/projects/**/ptxprint.sty
 ptxprint_crowdin.po
 AdwaitaIcons.txt
 Build4WindowsLOCAL.bat

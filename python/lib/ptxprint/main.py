@@ -229,6 +229,7 @@ def main(doitfn=None, argsline=None, retview=False, viewClass=None, argsfn=None)
     parser.add_argument('-p', '--projects', action='append', default=[], help="Path(s) to project directories (repeatable)")
     parser.add_argument('-d', '--directory', help="Directory to store temporary files")
     parser.add_argument('-L', '--lang', help="Set UI language code")
+    parser.add_argument('-u', '--ui', type=str.lower, choices=['mini', 'basic', 'regular', 'full'], help="Open the GUI at this view level")
     parser.add_argument('-Z', '--zip', help="Unzip into project directory and delete at end")
 
     # Execution & Processing
