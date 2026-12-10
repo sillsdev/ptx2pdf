@@ -3,13 +3,7 @@ import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, GLib, Pango
 from ptxprint.utils import BuildParams, parseBookList, startfile, chaps, asfloat, _
-from ptxprint.multiprint import MultiPrint
-
-def printSetup(view, args):
-    for k, v in args.items():
-        if k.startswith("__"):
-            continue
-        view.setvar(k, v)
+from ptxprint.multiprint import MultiPrint, printSetup
 
 # TreeStore layout:
 # 0: label (str)       -> "Field" column text (the pid on parent rows)

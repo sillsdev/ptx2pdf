@@ -5,9 +5,7 @@ from dataclasses import dataclass, InitVar, field
 from ptxprint.utils import refSort, _
 from ptxprint.xdv.spacing_oddities import Line, Rivers
 from typing import Tuple, Optional
-from ptxprint.gtkutils import background_msg, pump_gtk
 from usfmtc.reference import Ref
-from gi.repository import Gtk
 
 logger = logging.getLogger(__name__)
 
@@ -304,6 +302,8 @@ class Paragraphs(list):
         par_ref_map = {}                # (polycol, ref) -> ParInfo (saves searching)
         endcounts = {}                  # (polycol, ref) -> parnum of the last paragraph ending there
         if gui:
+            from gi.repository import Gtk       # here, so that printing without the GUI does not need GTK
+            from ptxprint.gtkutils import background_msg, pump_gtk
             def dlgresponse(rid):
                 nonlocal keepgoing
                 keepgoing = rid != Gtk.ResponseType.CANCEL

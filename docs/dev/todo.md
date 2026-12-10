@@ -945,3 +945,37 @@ done: patches/unknown-markers-warning.patch.
   user config as `init/userinterface` (read at `python/lib/ptxprint/gtkview.py:1326`), with the
   names and numbers in `ls_uiLevel` in `ptxprint.glade`: Mini 2, Basic 4, Regular 5, Full 6. There
   is no command-line option to set it. Add one that takes the name and opens the GUI at that level.
+
+## Headless build size (Dec 2026)
+
+* **PDF comparison is switched off in the headless build (`ptxprint-headless.spec`, `'gi', 'cairo'` in
+  `gui_excludes`).** No gi means no GLib, Gio or Poppler (about 47MB).
+  - Impact: `-F`/`--difffile` cannot compare: `createDiff` in `pdf/pdfdiff.py` fails to import gi, gives
+    up (returns 1) and the print carries on as normal, with no diff PDF. The run prints `diffresult=1`
+    for the regression manager. Printing is unaffected.
+  - To put it back: see the comment above `gui_excludes` in the spec. Swap `'gi', 'cairo'` for the
+    `gi.repository.Gtk`/`Gdk`/`GdkPixbuf`/`Pango`/`PangoCairo`/`Atk`/`GtkSource` excludes and add
+    `gi._gi_cairo` to `hiddenimports` (without it the diff dies with "KeyError: could not find foreign
+    type Context", uncaught, so the whole run exits 1).
+* **Headless pdfdiff could move to pypdfium2** (needs team agreement: +7.6MB on the GUI release).
+  Replacing Poppler in `pdf/pdfdiff.py` `pdfimages()` lets the headless build drop gi, GLib and Poppler
+  (about 47MB). Prototype gave the same changed pages as Poppler on 7 real PDF pairs.
+* **numpy without BLAS (about 28MB off every build).** numpy plus its OpenBLAS is about 41MB of the
+  headless build (`numpy.libs/libscipy_openblas64_*.so` 25MB, `libgfortran` 2.8MB, `libquadmath`
+  0.25MB on Linux). Nothing we do needs an optimised BLAS: `pdf/pdfimage.py` and `runjob.py` (CMYK
+  conversion) only do elementwise pixel maths, `xdv/collision.py` does `dot`/`linalg.norm` on
+  2-vectors and `printers/pricing_graph.py` does `polyfit` on a few points. The library cannot just be
+  filtered out of the spec: numpy's `_core/_multiarray_umath` links it, so `import numpy` would fail.
+  - Fix: build numpy from source with no BLAS/LAPACK, so it falls back to its bundled `lapack_lite` and
+    plain loops:
+    `pip wheel --no-binary numpy numpy==<ver> -w wheels -Csetup-args=-Dblas=none -Csetup-args=-Dlapack=none -Csetup-args=-Dallow-noblas=true`
+    then `pip install wheels/numpy-*.whl` before running PyInstaller. Needs a C compiler, meson, ninja
+    and cython; takes a few minutes.
+  - CI (`.github/workflows/build.yml`): Windows uses MSYS2's `python-numpy:p` (links `libopenblas.dll`)
+    and macOS `brew install numpy` (links Homebrew `openblas`), so each would build the wheel instead
+    (MSYS2: add `gcc:p meson-python:p cython:p ninja:p`, drop `python-numpy:p`). To keep it from
+    costing minutes on every push, cache the wheel with `actions/cache`, keyed on OS + numpy version +
+    Python version, and only build on a cache miss; pin the numpy version so the key stays stable.
+  - Check first: build the wheel locally and run the colour conversion paths (`pdfimage.py` spot colour
+    and CalRGB, `runjob.py` CMYK) against it. Unchecked: whether pip source builds of numpy go smoothly
+    under MSYS2's Python.

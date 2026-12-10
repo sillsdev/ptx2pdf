@@ -21,6 +21,15 @@ from usfmtc.reference import chaps, RefList
 logger = logging.getLogger(__name__)
 
 
+def printSetup(view, args):
+    """ Sets a publication's variables (from its row in the publications list) on the view that prints it.
+        It is the setupfn for MultiPrint, so it must stay a module global for worker processes to find. """
+    for k, v in args.items():
+        if k.startswith("__"):
+            continue
+        view.setvar(k, v)
+
+
 class ViewPrinter:
     """Printer wrapper for view-based rendering jobs, mirroring PTXFiller's interface."""
     def __init__(self, build_params, nid: str, progress_q=None, cpu_q=None, cancel_event=None):

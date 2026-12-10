@@ -689,9 +689,8 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
         res = 0
         if args.print or retview or "print" in args.cmd or "fill" in args.cmd:
             if args.pub:
-                from ptxprint.publications import printSetup
                 from ptxprint.utils import BuildParams
-                from ptxprint.multiprint import MultiPrint
+                from ptxprint.multiprint import MultiPrint, printSetup
                 from usfmtc.reference import RefList
 
                 mprint = MultiPrint(numproc=args.jobs or None)

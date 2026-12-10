@@ -26,7 +26,7 @@ def createDiff(pdfname, othername, outname, doError, color=None, onlydiffs=True,
     try:
         ingen = pdfimages(pdfname, dpi=dpi, boxmode=boxmode, start=max(-offset, 0))
         ogen = pdfimages(othername, dpi=dpi, boxmode=boxmode, start=max(offset, 0))
-    except ImportError:
+    except (ImportError, ValueError):       # no gi, Poppler or pycairo (ValueError: gi has no Poppler)
         return 1
     results = []
     hasdiffs = False
@@ -292,12 +292,21 @@ def trimBoxes(infile):
         return []
 
 def pdfimages(infile, dpi=0, boxmode="auto", start=0):
+    """ Gives the pages of infile as images, one at a time, for comparing (see pageimages).
+        Raises ImportError or ValueError straight away, not when the first page is wanted, if Poppler or
+        pycairo is not there, so that createDiff can say it cannot compare. """
     import gi
     gi.require_version('Poppler', '0.18')
     from gi.repository import Poppler, GLib
     import cairo
-    uri = GLib.filename_to_uri(infile, None)
+    uri = GLib.filename_to_uri(os.path.abspath(infile), None)
     doc = Poppler.Document.new_from_file(uri, None)
+    return pageimages(doc, cairo, infile, dpi, boxmode, start)
+
+def pageimages(doc, cairo, infile, dpi, boxmode, start):
+    """ Yields each page of the Poppler document doc (read from infile), from page start, as an RGB image.
+        With boxmode "auto" the image is the page's TrimBox, otherwise its CropBox. dpi 0 means 216 dpi.
+        Each image's info has the box shown (PDF points), the scale (pixels per point) and the page index. """
     numpages = doc.get_n_pages()
     trims = trimBoxes(infile) if boxmode == "auto" else []
     if dpi == 0:
