@@ -1,0 +1,263 @@
+#!/usr/bin/python3
+""" Makes a small ICU data DLL (icudtNN.dll) for the Windows XeTeX that PTXprint bundles, holding only
+    the ICU data that XeTeX uses. The full DLL is about 32MB; XeTeX needs a few MB of it.
+
+    XeTeX's own uses of ICU (texk/web2c/xetexdir in the TeX Live source):
+      - line breaking: ubrk_open(UBRK_LINE, \\XeTeXlinebreaklocale), falling back to "en_us"
+        (XeTeX_ext.c). This needs the line break rules, the dictionaries for languages written without
+        spaces (Thai, Lao, Khmer, Burmese, Chinese and Japanese), and the break iterator locale bundles.
+      - bidi: ubidi_* (XeTeX_ext.c)
+      - converters: ucnv_open for \\XeTeXinputencoding and \\XeTeXdefaultencoding names (XeTeX_ext.c), and
+        "macintosh", "UTF16BE" and "UTF8" for decoding font names (XeTeXFontMgr_FC.cpp). The UTF ones are
+        algorithmic and need no data, only the alias table; "macintosh" needs its table. PTXprint is UTF-8
+        throughout (it only sets "utf-8", and "bytes", which needs no converter), so no other converter is
+        kept; --keep adds one if a document ever names another encoding.
+      - the Chinese/Japanese break engine normalises text to NFKC, so nfkc.nrm is needed (NFC is built in).
+      - HarfBuzz (built into XeTeX) has its own Unicode data: hb-icu is only used with HarfBuzz < 2.5.
+    Everything else (collation, locale display names, currencies, units, time zones, transliteration,
+    number spelling, other converters, ...) is left out.
+
+    Run it once per XeTeX release, when the bundled ICU changes, and commit the DLL it makes in place of
+    xetex/bin/win32_x86_64/icudtNN.dll. The data is taken from the full DLL of the same release (or an
+    icudtNNl.dat of exactly the same ICU version), since data from another ICU version may not suit the
+    ICU code built into xetex.dll.
+
+    The DLL is written directly (it is only a PE file with one exported data symbol, icudtNN_dat, that
+    holds the ICU common data), so no compiler or ICU tools are needed, on any platform.
+"""
+
+import argparse, os, re, struct, sys
+
+# --- ICU common data (.dat, "CmnD") ---
+
+def _align(n, a):
+    return (n + a - 1) & ~(a - 1)
+
+class CommonData:
+    """ An ICU common data package: a header and a table of contents of named items """
+
+    def __init__(self, data):
+        hdrsize, magic1, magic2 = struct.unpack_from("<HBB", data, 0)
+        if (magic1, magic2) != (0xda, 0x27):
+            raise ValueError("Not ICU data (bad magic number)")
+        infosize, _, bigendian, charset, sizeofuchar, _ = struct.unpack_from("<HHBBBB", data, 4)
+        fmt = data[12:16]
+        if fmt != b"CmnD":
+            raise ValueError("Not an ICU common data package (format {})".format(fmt))
+        if bigendian:
+            raise ValueError("Only little endian ICU data is handled")
+        self.header = bytes(data[:hdrsize])
+        self.dataversion = tuple(data[20:24])
+        toc = hdrsize
+        count = struct.unpack_from("<I", data, toc)[0]
+        entries = [struct.unpack_from("<II", data, toc + 4 + 8 * i) for i in range(count)]
+        self.items = []         # [(name, bytes)] in table of contents order (which is sorted by name)
+        for i, (nameoff, dataoff) in enumerate(entries):
+            end = data.index(b"\0", toc + nameoff)
+            name = data[toc + nameoff:end].decode("ascii")
+            datastart = toc + dataoff
+            dataend = toc + entries[i+1][1] if i + 1 < count else len(data)
+            self.items.append((name, bytes(data[datastart:dataend])))
+        self.package = self.items[0][0].split("/", 1)[0] if self.items else ""
+
+    def tobytes(self, keep=None):
+        """ Returns the package as a .dat file, with only the items for which keep(name) is true """
+        items = [x for x in self.items if keep is None or keep(x[0])]
+        names = b"".join(n.encode("ascii") + b"\0" for n, d in items)
+        tocsize = 4 + 8 * len(items)
+        nameoffs = []
+        off = tocsize
+        for n, d in items:
+            nameoffs.append(off)
+            off += len(n) + 1
+        dataoff = _align(off, 16)
+        entries = []
+        body = bytearray()
+        for (n, d), noff in zip(items, nameoffs):
+            pos = dataoff + len(body)
+            entries.append(struct.pack("<II", noff, pos))
+            body += d
+            body += b"\0" * (_align(len(body), 16) - len(body))
+        res = bytearray(self.header)
+        res += struct.pack("<I", len(items)) + b"".join(entries) + names
+        res += b"\0" * (len(self.header) + dataoff - len(res))
+        res += body
+        return bytes(res)
+
+# --- Windows DLL ---
+
+def _sections(pe):
+    peoff = struct.unpack_from("<I", pe, 0x3c)[0]
+    if pe[peoff:peoff+4] != b"PE\0\0":
+        raise ValueError("Not a Windows DLL")
+    nsects, optsize = struct.unpack_from("<H12xH", pe, peoff + 6)
+    opt = peoff + 24
+    magic = struct.unpack_from("<H", pe, opt)[0]
+    ddir = opt + (112 if magic == 0x20b else 96)
+    sects = []
+    for i in range(nsects):
+        s = opt + optsize + 40 * i
+        vsize, vaddr, rawsize, rawptr = struct.unpack_from("<IIII", pe, s + 8)
+        sects.append((vaddr, vsize, rawptr, rawsize))
+    return ddir, sects
+
+def _rva2off(sects, rva):
+    for vaddr, vsize, rawptr, rawsize in sects:
+        if vaddr <= rva < vaddr + max(vsize, rawsize):
+            return rawptr + rva - vaddr
+    raise ValueError("Address {:x} is not in the DLL".format(rva))
+
+def dlldata(pe):
+    """ Returns (exported symbol name, ICU common data) from an ICU data DLL """
+    ddir, sects = _sections(pe)
+    dirs = [struct.unpack_from("<II", pe, ddir + 8 * i) for i in range(16)]
+    exp = _rva2off(sects, dirs[0][0])
+    nfuncs, nnames, funcs, names = struct.unpack_from("<IIII", pe, exp + 20)
+    if nfuncs != 1 or nnames != 1:
+        raise ValueError("An ICU data DLL exports one thing, this one exports {}".format(nfuncs))
+    datarva = struct.unpack_from("<I", pe, _rva2off(sects, funcs))[0]
+    nameoff = _rva2off(sects, struct.unpack_from("<I", pe, _rva2off(sects, names))[0])
+    symbol = pe[nameoff:pe.index(b"\0", nameoff)].decode("ascii")
+    # the data runs to whichever comes first: the end of its section or a table after it (export, debug)
+    for vaddr, vsize, rawptr, rawsize in sects:
+        if vaddr <= datarva < vaddr + vsize:
+            end = min([vaddr + min(vsize, rawsize)] + [r for r, s in dirs if s and datarva < r < vaddr + vsize])
+            start = rawptr + datarva - vaddr
+            return symbol, pe[start:start + end - datarva]
+    raise ValueError("Cannot find the exported data")
+
+def makedll(dllname, symbol, data):
+    """ Returns a 64 bit Windows DLL that exports data under the name symbol, and nothing else """
+    filealign, sectalign = 0x200, 0x1000
+    rva = sectalign             # the one section starts here
+    # export directory (40 bytes), address table, name pointer table, ordinal table, then the names
+    dllz = dllname.encode("ascii") + b"\0"
+    symz = symbol.encode("ascii") + b"\0"
+    expdir_size = 40 + 4 + 4 + 2
+    namerva = rva + expdir_size
+    symrva = namerva + len(dllz)
+    expend = symrva + len(symz)
+    datarva = _align(expend, 16)
+    exp = struct.pack("<IIHHIIIIIII", 0, 0, 0, 0, namerva, 1, 1, 1, rva + 40, rva + 44, rva + 48)
+    exp += struct.pack("<IIH", datarva, symrva, 0) + dllz + symz
+    sect = exp + b"\0" * (datarva - expend) + data
+    vsize = len(sect)
+    rawsize = _align(vsize, filealign)
+    hdrsize = filealign
+    imagesize = _align(rva + vsize, sectalign)
+
+    dos = bytearray(64)
+    dos[0:2] = b"MZ"
+    struct.pack_into("<I", dos, 0x3c, 64)
+    coff = struct.pack("<4sHHIIIHH", b"PE\0\0", 0x8664, 1, 0, 0, 0, 240, 0x2022)  # x64; DLL, exe image, large addr
+    opt = struct.pack("<HBBIIIIIQIIHHHHHHIIIIHHQQQQII",
+                      0x20b, 14, 0,         # PE32+, linker version
+                      0, rawsize, 0,        # code, initialised and uninitialised data sizes
+                      0, 0,                 # no entry point (no DllMain), base of code
+                      0x180000000, sectalign, filealign,
+                      6, 0, 0, 0, 6, 0,     # OS, image and subsystem versions
+                      0, imagesize, hdrsize, 0,
+                      2, 0x160,             # GUI subsystem; high entropy VA, dynamic base, NX (as ICU's)
+                      0x100000, 0x1000, 0x100000, 0x1000, 0, 16)
+    dirs = bytearray(16 * 8)
+    struct.pack_into("<II", dirs, 0, rva, expend - rva)     # the export directory (not the data after it)
+    sh = struct.pack("<8sIIIIIIHHI", b".rdata", vsize, rva, rawsize, hdrsize, 0, 0, 0, 0, 0x40000040)
+    hdr = bytes(dos) + coff + opt + bytes(dirs) + sh
+    hdr += b"\0" * (hdrsize - len(hdr))
+    return hdr + sect + b"\0" * (rawsize - vsize)
+
+# --- What XeTeX needs (names within the package, as shell patterns) ---
+
+KEEP = [
+    "brkitr/line*.brk",         # line break rules, with the lb= (loose, normal, strict) and lw=phrase variants
+    "brkitr/*.dict",            # dictionaries: Thai, Lao, Khmer, Burmese, Chinese/Japanese
+    "brkitr/*.res",             # which rules and dictionaries a locale uses
+    "cnvalias.icu",             # converter names (the UTF converters need nothing more)
+    "macos-0_2-10.2.cnv",       # "macintosh", for font names (XeTeXFontMgr_FC.cpp)
+    "ulayout.icu", "uemoji.icu",    # small character properties that are not built into the code
+    "nfkc.nrm",                 # the Chinese/Japanese break engine normalises its text with NFKC
+    "icuver.res", "icustd.res", "res_index.res",
+    "langInfo.res", "metadata.res",  # likely subtags and locale aliases, for finding a locale's parent
+]
+
+def keeper(package, patterns):
+    """ Returns a function that says whether an item (named package/...) is kept """
+    from fnmatch import fnmatchcase
+    def keep(name):
+        local = name[len(package) + 1:] if name.startswith(package + "/") else name
+        return any(fnmatchcase(local, p) for p in patterns)
+    return keep
+
+def findversion(datadir):
+    vers = set()
+    for f in os.listdir(datadir):
+        m = re.match(r"^icudt(\d+)(?:\.dll|l\.dat)$", f)
+        if m:
+            vers.add(m.group(1))
+    if len(vers) != 1:
+        raise SystemExit("Cannot tell which ICU version to use in {} (found {}): give --version".format(
+                    datadir, ", ".join(sorted(vers)) or "none"))
+    return vers.pop()
+
+def main():
+    repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    parser = argparse.ArgumentParser(description=" ".join(__doc__.split("\n\n")[0].split()),
+                                     epilog="See the start of this script for what is kept and why.")
+    parser.add_argument("-d", "--datadir", default=os.path.join(repo, "xetex", "bin", "win32_x86_64"),
+                        help="Directory with the full ICU data: icudtNN.dll or icudtNNl.dat (default: %(default)s)")
+    parser.add_argument("-v", "--version", help="ICU major version, NN (default: the one in --datadir)")
+    parser.add_argument("-o", "--outfile", help="DLL to write (default: icudtNN.dll in the current directory)")
+    parser.add_argument("--dat", help="Also write the trimmed data as a .dat file")
+    parser.add_argument("-k", "--keep", action="append", default=[],
+                        help="Also keep items matching this pattern, e.g. a converter for \\XeTeXinputencoding "
+                             "(repeatable)")
+    parser.add_argument("-l", "--list", action="store_true", help="List the items and what is kept, and stop")
+    args = parser.parse_args()
+
+    ver = args.version or findversion(args.datadir)
+    dllname = "icudt{}.dll".format(ver)
+    symbol = "icudt{}_dat".format(ver)
+    dllpath = os.path.join(args.datadir, dllname)
+    datpath = os.path.join(args.datadir, "icudt{}l.dat".format(ver))
+    if os.path.exists(dllpath):
+        with open(dllpath, "rb") as inf:
+            found, data = dlldata(inf.read())
+        if found != symbol:
+            raise SystemExit("{} exports {}, not {}".format(dllpath, found, symbol))
+        src = dllpath
+    elif os.path.exists(datpath):
+        with open(datpath, "rb") as inf:
+            data = inf.read()
+        src = datpath
+    else:
+        raise SystemExit("Neither {} nor {} is there".format(dllpath, datpath))
+    full = CommonData(data)
+    if full.package != "icudt{}l".format(ver):
+        raise SystemExit("{} holds {}, not ICU {} data".format(src, full.package, ver))
+    keep = keeper(full.package, KEEP + args.keep)
+
+    if args.list:
+        for name, d in full.items:
+            print("{} {:9} {}".format("+" if keep(name) else " ", len(d), name))
+    kept = [x for x in full.items if keep(x[0])]
+    print("{}: {} of {} items kept, {:.1f}MB of {:.1f}MB".format(src, len(kept), len(full.items),
+            sum(len(d) for n, d in kept) / 1e6, sum(len(d) for n, d in full.items) / 1e6), file=sys.stderr)
+    if args.list:
+        return
+
+    trimmed = full.tobytes(keep)
+    if CommonData(trimmed).items != kept:         # read it back, as ICU will
+        raise SystemExit("The trimmed data does not read back correctly")
+    if args.dat:
+        with open(args.dat, "wb") as outf:
+            outf.write(trimmed)
+    outfile = args.outfile or dllname
+    dll = makedll(dllname, symbol, trimmed)
+    if dlldata(dll) != (symbol, trimmed):
+        raise SystemExit("The DLL does not read back correctly")
+    with open(outfile, "wb") as outf:
+        outf.write(dll)
+    print("Wrote {} ({:.1f}MB)".format(outfile, len(dll) / 1e6), file=sys.stderr)
+
+if __name__ == "__main__":
+    main()
