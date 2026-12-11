@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 block_cipher = None
-import sys, os, platform, logging, shutil, datetime, json
+import sys, os, platform, logging, shutil, datetime, json, re
 from glob import glob
 from subprocess import call, run
 from pathlib import Path
@@ -52,8 +52,8 @@ def anyver(p, path=".", ext=".dll"):
             continue
         if best is None or intver > best:
             best = intver
-    if best:
-        res = p + str(intver)
+    if best is not None:
+        res = p + str(best)
     else:
         res = None
     return res
@@ -107,17 +107,112 @@ def parseglade(fname):
             res.add(icon_mappings.get(l, l))
     return res
 
-def process_icons(icons, src, dest):
-    for i in sorted(icons):
-        foundit = False
-        for (f, p) in findall(src, i, ["-symbolic.symbolic.png", ".symbolic.png", ".png", ".svg"]):
-            foundit = True
-            t = p[p.find(src) + len(src) + 1:].replace("/",r"\\")
-            d = dest + "\\" + t if dest else t
-            s = src.replace("/", "\\") + "\\" + t + "\\" + f        # " make vim happy
+def gladeicons(fname):
+    """ The icon names a glade file asks for """
+    res = set()
+    for e in et.parse(fname).iter('property'):
+        n = e.get("name", "").replace("-", "_")
+        if n in ("icon_name", "primary_icon_name", "secondary_icon_name") and e.text:
+            res.add(e.text.strip())
+        elif n in ("stock", "stock_id", "primary_icon_stock", "secondary_icon_stock") and e.text in icon_mappings:
+            res.add(icon_mappings[e.text])
+    return res
 
-        if not foundit:
-            print(f"Failed to find source for {i}")
+def icondatas(icons, src, dest="share/icons", themes=("Adwaita", "AdwaitaLegacy", "hicolor"),
+               contexts=("places", "devices", "mimetypes")):
+    """ The datas entries for just the icons the program uses, in all their sizes and variants, from the icon
+        themes in src, so the build doesn't carry whole themes. GTK's file chooser also wants the place, device
+        and file type icons, so those contexts come whole. Each theme keeps its index.theme, but not its
+        icon-theme.cache, which would list icons that are not there, nor its cursors (the system's own are
+        used instead). """
+    res = []
+    names = set()
+    for i in icons:
+        base = i[:-len("-symbolic")] if i.endswith("-symbolic") else i
+        for b in (base, base + "-symbolic"):
+            names.update((b, b + "-rtl", b + "-ltr"))
+    found = set()
+    for theme in themes:
+        tdir = os.path.join(src, theme)
+        for dp, dn, fn in os.walk(tdir):
+            parts = os.path.relpath(dp, tdir).split(os.sep)
+            wholedir = any(c in parts for c in contexts)
+            for f in fn:
+                name = f.split(".")[0]
+                if f == "index.theme" and dp == tdir or wholedir and f != "icon-theme.cache" or name in names:
+                    found.add(name)
+                    rel = os.path.relpath(dp, tdir).replace(os.sep, "/")
+                    res.append((os.path.join(dp, f), f"{dest}/{theme}" + ("" if rel == "." else "/" + rel)))
+    for i in sorted(icons - found):
+        print(f"Failed to find source for {i}")
+    return res
+
+def unwantedbinary(dest):
+    """ True for the libraries the program never loads: GIO's network modules (TLS and proxies, which
+        bring GnuTLS and libproxy), and the image loaders for formats no one uses for pictures (AVIF brings
+        its codecs, about 24MB) """
+    d = dest.replace("\\", "/").lower()
+    if d.startswith("gio_modules/"):
+        return True
+    if d.startswith("lib/gdk-pixbuf/loaders/"):
+        return not any(f in d for f in ("png", "jpeg", "gif", "tiff", "bmp", "svg", "ico"))
+    return False
+
+def prunebinaries(analyses, unwanted):
+    """ Leaves out of every analysis the binaries unwanted picks, and the libraries only they use.
+        Returns the destination names of everything left out. """
+    from PyInstaller.depend.bindepend import get_imports
+    srcs = {}
+    for a in analyses:
+        for b in a.binaries:
+            srcs.setdefault(b[0].replace("\\", "/").lower(), b[1])
+    bybase = {}
+    for d in srcs:
+        bybase.setdefault(os.path.basename(d), []).append(d)
+    imports = {}
+    for d, s in srcs.items():
+        try:
+            imports[d] = [e for n, p in get_imports(s) for e in bybase.get(os.path.basename(n).lower(), [])]
+        except Exception as e:
+            print(f"Can't read the imports of {s} ({e}): libraries only it uses may be left out")
+            imports[d] = []
+
+    def closure(starts, within=None):
+        seen, todo = set(), list(starts)
+        while todo:
+            d = todo.pop()
+            for e in imports.get(d, []):
+                if e not in seen and (within is None or e in within):
+                    seen.add(e)
+                    todo.append(e)
+        return seen
+
+    dropped = {d for d in srcs if unwanted(d)}
+    maybe = closure(dropped) - dropped
+    needed = closure(set(srcs) - dropped - maybe, within=maybe)
+    gone = dropped | (maybe - needed)
+    for a in analyses:
+        a.binaries = [b for b in a.binaries if b[0].replace("\\", "/").lower() not in gone]
+    return gone
+
+def fixloadercache(analyses, gone):
+    """ Takes the image loaders that were left out of the build out of GdkPixbuf's list of loaders too """
+    gonenames = {os.path.basename(g) for g in gone}
+    for a in analyses:
+        for b in a.datas:
+            if os.path.basename(b[0]) != "loaders.cache":
+                continue
+            with open(b[1], encoding="utf-8") as inf:
+                blocks = inf.read().split("\n\n")
+            keep = []
+            for blk in blocks:
+                m = re.match(r'"([^"]+)"', blk.strip())
+                if m and re.split(r"[\\\\/]+", m.group(1))[-1].lower() in gonenames:
+                    print(f"Loader left out: {m.group(1)}")
+                    continue
+                keep.append(blk)
+            with open(b[1], "w", encoding="utf-8") as outf:
+                outf.write("\n\n".join(keep))
 
 def add_manual(exe, root):
     """Puts the user manual PDF, for the Help tab's User Manual link, in the build in root, beside the other
@@ -327,11 +422,13 @@ icon_mappings = {
 "gtk-clear": "edit-clear",
 }
 
-icons = set("""applications-system-symbolic changes-allow changes-prevent document-print-symbolic document-revert document-save-as-symbolic edit-clear edit-clear-rtl edit-clear-symbolic-rtl emblem-documents view-list-bullet-symbolic folder-documents folder-download folder-music folder-new-symbolic folder-open folder-open-symbolic folder-pictures-symbolic folder-videos-symbolic format-justify-fill go-bottom go-first-symbolic go-previous-symbolic go-next-symbolic go-last-symbolic go-top help-about-symbolic list-add list-remove media-seek-backward-symbolic media-seek-forward-symbolic object-select-symbolic open-menu-symbolic pan-down-symbolic pan-end-symbolic pan-up-symbolic preferences-system-sharing printer software-update-available system-run user-desktop user-home x-office-document-symbolic text-x-generic-symbolic view-refresh-symbolic view-dual-symbolic view-grid-symbolic view-fullscreen-symbolic media-seek-backward-symbolic-rtl media-seek-forward-symbolic-rtl process-working process-working-symbolic process-working-symbolic.svg edit-copy-symbolic thunderbolt-symbolic""".split())
+icons = set("""applications-system-symbolic changes-allow changes-prevent document-print-symbolic document-revert document-save-as-symbolic edit-clear edit-clear-rtl edit-clear-symbolic-rtl emblem-documents view-list-bullet-symbolic folder-documents folder-download folder-music folder-new-symbolic folder-open folder-open-symbolic folder-pictures-symbolic folder-videos-symbolic format-justify-fill go-bottom go-first-symbolic go-previous-symbolic go-next-symbolic go-last-symbolic go-top help-about-symbolic list-add list-remove media-seek-backward-symbolic media-seek-forward-symbolic object-select-symbolic open-menu-symbolic pan-down-symbolic pan-end-symbolic pan-up-symbolic preferences-system-sharing printer software-update-available system-run user-desktop user-home x-office-document-symbolic text-x-generic-symbolic view-refresh-symbolic view-dual-symbolic view-grid-symbolic view-fullscreen-symbolic media-seek-backward-symbolic-rtl media-seek-forward-symbolic-rtl process-working process-working-symbolic edit-copy-symbolic thunderbolt-symbolic""".split())
 
 icons.update([icon_mappings["gtk-"+i] for i in \
         ("cdrom", "harddisk", "network", "directory", "floppy", "file", "home", "find")])
 icons.update(parseglade("python/lib/ptxprint/ptxprint.glade"))
+for g in glob("python/lib/ptxprint/**/*.glade", recursive=True):
+    icons.update(gladeicons(g))
 # add all the library dependency dlls (not python ones, but the dlls they typically call)
 # including GTK, etc.
 if sys.platform in ("win32", "cygwin"):
@@ -342,15 +439,17 @@ if sys.platform in ("win32", "cygwin"):
     MSYS2 = Path(os.environ.get("MSYS2_DIR", msys2def))
     print(f"{MSYS2} = '{os.environ.get('MSYS2_DIR')}'")
     mingwb = MSYS2 / 'bin'
+    iconsrc = str(MSYS2 / 'share' / 'icons')
     binaries = [(f'{mingwb}\\{x}', 'ptxprint') for x in ('gspawn-win64-helper.exe', 'broadwayd.exe')] \
               + [(f'{mingwb}\\{x}.dll', '.') for x in
-                    (anyver('libpoppler-', mingwb), 'libpoppler-glib-8', anyver('libpoppler-cpp-', mingwb), 'libcurl-4',
+                    (anyver('libpoppler-', mingwb), 'libpoppler-glib-8', 'libcurl-4',
                      'libnspr4', 'nss3', 'nssutil3', 'libplc4', 'smime3', 'libidn2-0', 'libnghttp2-14', 
                      'libpsl-5', 'libssh2-1', 'libplds4', anyver('libunistring-', mingwb)) if x is not None] 
             #   + [(x,'.') for x in mingwb.glob('*.dll')]
 elif sys.platform == "darwin":
     hbpath = os.getenv('HOMEBREW_PREFIX')
     print("Homebrew path:", hbpath)
+    iconsrc = os.path.join(hbpath, 'share', 'icons')
     binaries = []
     for a in (('poppler', 'libpoppler-glib.8'),):
         for dp, dn, f in os.walk(os.path.join(hbpath, 'Cellar', a[0])):
@@ -359,6 +458,7 @@ elif sys.platform == "darwin":
                 binaries.append((os.path.join(dp, a[1]+".dylib"), '.'))
 else:
     binaries = []
+    iconsrc = None
 
                 # all the binary files from the source tree that are used by the application.
                 # These end up where specified (each entry is a 2 tuple: (source, target dir)
@@ -415,6 +515,12 @@ datas = (   [('python/lib/ptxprint/'+x, 'ptxprint') for x in
          if os.path.isdir(f'python/lib/ptxprint/mo/{lang}')]
     )
 
+if iconsrc:
+    # Just the icons the program uses, not whole themes. The theme's own Adwaita/index.theme, which inherits
+    # AdwaitaLegacy, wins over the out of date one in python/graphics/icons.
+    binaries = [b for b in binaries if not b[0].replace("\\", "/").endswith("icons/Adwaita/index.theme")]
+    datas += icondatas(icons, iconsrc)
+
 print("binaries:", binaries)
 print("datas:", datas)
 
@@ -425,6 +531,14 @@ elif sys.platform == "darwin":
 else:
     hiddenimports = []
 hiddenimports += ['gi.repository.fontconfig', 'gi.repository.Poppler', 'numpy._core._exceptions']
+
+# Modules no part of the program uses, which would otherwise come in with their libraries
+excludes = ['tkinter', 'scipy',
+            'PIL.AvifImagePlugin', 'PIL._avif',         # AVIF codecs: libaom, SvtAv1Enc, rav1e, dav1d, ~24MB
+            'numpy.random', 'numpy.fft', 'numpy.f2py', 'numpy.testing', 'numpy.typing', 'numpy.distutils',
+            'numpy._pyinstaller']
+# Where icondatas gives the icons the program uses, the GTK hook needn't collect whole themes
+hooksconfig = {"gi": {"icons": []}} if iconsrc else {}
 
 jobs = {
     "runsplash": {"py": "python/lib/ptxprint/runsplash.py", "datas": [('python/lib/ptxprint/splash.glade', 'ptxprint')]},
@@ -444,7 +558,8 @@ for k, v in jobs.items():
              binaries = binaries,
              hookspath = [os.path.abspath("pyinstallerhooks")],
              runtime_hooks = [],
-             excludes = ['tkinter', 'scipy'],
+             excludes = excludes,
+             hooksconfig = hooksconfig,
              win_no_prefer_redirects = False,
              win_private_assemblies = False,
              noarchive = False,
@@ -465,7 +580,7 @@ for k, v in jobs.items():
           console = False,
           **({"icon": jobicon} if jobicon else {}))
     a.binaries = stripbinaries(a.binaries, f'xetex/bin/{bindir}')
-    tcolls.append([e, a.binaries, a.zipfiles, a.datas])
+    tcolls.append((e, a))
 
 a1 = Analysis(['python/scripts/ptxprint'],
             pathex =   ['python/lib'],
@@ -476,13 +591,18 @@ a1 = Analysis(['python/scripts/ptxprint'],
             runtime_hooks = [],
             hookspath = [os.path.abspath("pyinstallerhooks")],
                 # These can drift in from the analysis and we don't want them
-            excludes = ['tkinter', 'scipy'],
+            excludes = excludes,
+            hooksconfig = hooksconfig,
             win_no_prefer_redirects = False,
             win_private_assemblies = False,
             noarchive = False)
 
 a1.binaries = stripbinaries(a1.binaries, f'xetex/bin/{bindir}')
-a1.binaries = [x for x in a1.binaries if "aom" not in x and "av1" not in x]
+if sys.platform in ("win32", "cygwin", "darwin"):
+    analyses = [a1] + [a for e, a in tcolls]
+    gone = prunebinaries(analyses, unwantedbinary)
+    print("Left out:", sorted(gone))
+    fixloadercache(analyses, gone)
 print("Binaries:", a1.binaries)
 pyz1 = PYZ(a1.pure, a1.zipped_data)
 app_name = 'PTXprint'
@@ -504,7 +624,7 @@ exe1 = EXE(pyz1,
           icon="icon/Google-Noto-Emoji-Objects-62859-open-book.ico")
 
 # one has to do an analysis and exe for every application (what a pain)
-colls = [[exe1, a1.binaries, a1.zipfiles, a1.datas]] + tcolls
+colls = [[exe1, a1.binaries, a1.zipfiles, a1.datas]] + [[e, a.binaries, a.zipfiles, a.datas] for e, a in tcolls]
 allcolls = sum(colls, [])
 
 # Then bring all the bits together here for the final build
@@ -516,10 +636,15 @@ coll = COLLECT(*allcolls,
 
 if sys.platform in ("win32", "cygwin"):
     srcdir = MSYS2 / "share"
-    for a in ('locale', 'fontconfig', 'glib-2.0', 'gtksourceview-3.0', 'themes'):
+    for a in ('fontconfig', 'glib-2.0', 'gtksourceview-3.0', 'themes'):
         shutil.copytree(f"{srcdir}/{a}", f"dist/ptxprint/share/{a}", dirs_exist_ok=True)
-    process_icons(icons, f"{srcdir}/icons", "dist/PTXprint/share/icons")
-    shutil.copy(f"{srcdir}/icons/Adwaita/index.theme", "dist/PTXprint/share/icons/Adwaita/index.theme")
+    # Only the translations of the libraries the program shows text from (not binutils, glade, ...)
+    for lang in os.listdir(f"{srcdir}/locale"):
+        for domain in ("gtk30", "glib20", "gtksourceview-3.0", "gdk-pixbuf"):
+            mo = f"{srcdir}/locale/{lang}/LC_MESSAGES/{domain}.mo"
+            if os.path.exists(mo):
+                os.makedirs(f"dist/ptxprint/share/locale/{lang}/LC_MESSAGES", exist_ok=True)
+                shutil.copy2(mo, f"dist/ptxprint/share/locale/{lang}/LC_MESSAGES")
     add_manual(os.path.join(DISTPATH, app_name, f"{app_name}.exe"), os.path.join(DISTPATH, app_name))
     innosetup_path_raw = os.getenv("INNOSETUP_PATH", "C:/Program Files (x86)/Inno Setup 6")
     innosetup_path = Path(innosetup_path_raw.strip('"'))

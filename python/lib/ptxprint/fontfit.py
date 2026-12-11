@@ -581,37 +581,24 @@ class Measurement:
     gap: float = 0.         # em
     gappt: float = 0.       # pt, after the mingap floor
     floored: bool = False
+    nographite: bool = False    # the font has Graphite tables but was shaped without Graphite
 
-def measureText(fontpath, words, clusters=None, script=None, lang=None, direction=None, features=None):
+def measureText(fontpath, words, clusters=None, script=None, lang=None, direction=None, features=None,
+                graphite=False):
     """ Shapes each distinct word and measures the ink of each grapheme cluster where
         it sits in its word, so that joining, cascading (Nastaliq) and stacking across
         cluster boundaries (viramas, sakot, coeng) are measured as printed. Clusters
         are weighted by their word's frequency. Base character heights, for font
-        sizing, come from the base letters of clusters shaped alone. """
-    import uharfbuzz as hb
-    blob = hb.Blob.from_file_path(fontpath)
-    face = hb.Face(blob)
-    font = hb.Font(face)
-    upem = face.upem
+        sizing, come from the base letters of clusters shaped alone. With graphite (the font
+        is set to Graphite), a font with Graphite tables is shaped with Graphite, as XeTeX
+        prints it. """
+    from ptxprint.hbshape import Font
+    font = Font(fontpath)       # ImportError if there is no HarfBuzz library to load
+    upem = font.upem
 
     def shape(text):
-        buf = hb.Buffer()
-        buf.add_str(text)
-        buf.guess_segment_properties()
-        if script:
-            try:
-                buf.script = script
-            except Exception:
-                pass
-        if lang:
-            try:
-                buf.language = lang
-            except Exception:
-                pass
-        if direction in ("ltr", "rtl"):
-            buf.direction = direction
-        hb.shape(font, buf, features or {})
-        return buf.glyph_infos, buf.glyph_positions
+        return font.shape(text, script=script, lang=lang, direction=direction, features=features,
+                          graphite=graphite)
 
     def inks(text, starts):
         """ {cluster index: (top, bottom)} for the grapheme clusters starting at starts """
@@ -620,7 +607,7 @@ def measureText(fontpath, words, clusters=None, script=None, lang=None, directio
         infos, poss = shape(text)
         for info, pos in zip(infos, poss):
             if info.codepoint != 0:             # skip .notdef
-                ext = font.get_glyph_extents(info.codepoint)
+                ext = font.glyph_extents(info.codepoint)
                 if ext is not None and ext.height != 0:
                     k = bisect.bisect_right(starts, info.cluster) - 1
                     gt = y + pos.y_offset + ext.y_bearing
@@ -656,7 +643,8 @@ def measureText(fontpath, words, clusters=None, script=None, lang=None, directio
                 depth=sum(v * n for v, n in depths.items()) / total if total else 0,
                 basetop=basetop,
                 topmax=_weighted_percentile(list(tops.items()), 99.5) if total else 0,
-                depthmax=_weighted_percentile(list(depths.items()), 99.5) if total else 0)
+                depthmax=_weighted_percentile(list(depths.items()), 99.5) if total else 0,
+                nographite=graphite and font.hasGraphite and not font.canGraphite)
 
 def isNastaliq(script, family, m=None):
     if script == "Aran" or "nastaliq" in (family or "").lower():
@@ -754,7 +742,10 @@ def fitFont(info, stats, fontdir, finder, textsize=8., spacing="normal", gap=Non
             info.note("line spacing", settings["s_linespacing"], f"set solid: ascent + descent {extent:.3f}em")
             return settings, family
         hbfeats = {}
-        for f in re.split(r"[,\s]+", feats or ""):
+        # a leading /GR (or /GR/B...), as in a TeX font name, sets the font to Graphite
+        flags = re.match(r"(?:/[^:;,/]+)*", feats or "").group(0)
+        graphite = "gr" in [x.lower() for x in flags.split("/")]
+        for f in re.split(r"[,\s]+", (feats or "")[len(flags):].lstrip(":")):
             if "=" in f:
                 k, v = f.split("=", 1)
                 try:
@@ -764,10 +755,10 @@ def fitFont(info, stats, fontdir, finder, textsize=8., spacing="normal", gap=Non
         try:
             m = measureText(fpath, stats.wordcounts, stats.clusters, script=script.lower() if script else None,
                             lang=info.langtag.split("-")[0] if info.langtag else None,
-                            direction=direction, features=hbfeats)
+                            direction=direction, features=hbfeats, graphite=graphite)
         except ImportError as e:
             logger.warning(f"Can't measure the text: {e}")
-            info.note("note", "text can't be measured (no uharfbuzz); template size kept", str(e))
+            info.note("note", "text can't be measured (no HarfBuzz); template size kept", str(e))
             return settings, family
         gap, row = (gap, "--gap") if gap is not None else spacingGap(spacing, script, family, m)
         sizeFromMeasurement(m, textsize, gap, mingap)
@@ -775,6 +766,9 @@ def fitFont(info, stats, fontdir, finder, textsize=8., spacing="normal", gap=Non
         info.note("line spacing", m.linespacing,
                   f"top {m.top/m.upem:.3f}em + depth {m.depth/m.upem:.3f}em + gap {m.gap:.2f}em "
                   f"({spacing}, {row})" + (f", raised to --mingap {mingap}pt" if m.floored else ""))
+        if m.nographite:
+            info.note("note", "measured without Graphite (this HarfBuzz has none), but the font is set "
+                      "to Graphite: it may print taller or deeper", fpath)
         inkmax = (m.topmax + m.depthmax) / m.upem * m.fontsize
         if m.linespacing < inkmax:
             info.note("note", f"rare tall/deep clusters ({inkmax:.1f}pt) may touch adjacent lines",

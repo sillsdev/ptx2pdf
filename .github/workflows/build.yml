@@ -41,7 +41,6 @@ jobs:
           python-pyopenssl:p
           python-regex:p
           python-psutil:p
-          python-uharfbuzz:p
 
     - name: Checkout repository
       uses: actions/checkout@v7
