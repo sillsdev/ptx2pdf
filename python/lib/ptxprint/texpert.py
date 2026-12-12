@@ -479,4 +479,5 @@ class TeXpert:
 
     @classmethod
     def hasopt(self, n):
-        return n in texpertOptions
+        """ Whether n names a TeXpert option, as its control's name does after the prefix (s_, c_, fcb_) """
+        return any(opt.ident == n for opt in texpertOptions.values())

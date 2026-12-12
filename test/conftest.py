@@ -50,10 +50,56 @@ def pytest_generate_tests(metafunc):
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: slow test, only run with --slow")
 
+DURATIONS_KEY = "ptxprint/durations"
+
+# Test files to start first when there are no recorded times (e.g. a first run).
+# Files not listed follow, in pytest's usual (alphabetical) order.
+FILEORDER = ["test_projects.py"]
+
+def _fileorder(item):
+    name = item.path.name
+    return FILEORDER.index(name) if name in FILEORDER else len(FILEORDER)
+
+def _longest_first(config, items):
+    """ Start the tests that took longest last time first, so that parallel (xdist) workers
+        stay busy to the end instead of finishing on a long tail of one or two slow tests.
+        Tests with no recorded time come after the timed ones, in FILEORDER. """
+    items.sort(key=_fileorder)
+    cache = getattr(config, "cache", None)
+    if cache is None:
+        return
+    durations = cache.get(DURATIONS_KEY, {})
+    if not durations:
+        return
+    items.sort(key=lambda item: -durations.get(item.nodeid, 0.))
+
 def pytest_collection_modifyitems(config, items):
+    _longest_first(config, items)
     if config.getoption("slow", default=False):
         return
     skipslow = pytest.mark.skip(reason="slow: use --slow to run")
     for item in items:
         if "slow" in item.keywords:
             item.add_marker(skipslow)
+
+# Test times are gathered in the main process only (xdist workers report to it),
+# and saved when the session ends, so all workers sort from the same saved times.
+_testtimes = {}
+_skippedtests = set()
+
+def pytest_runtest_logreport(report):
+    if report.when == "setup" and report.skipped:
+        _skippedtests.add(report.nodeid)
+    _testtimes[report.nodeid] = _testtimes.get(report.nodeid, 0.) + report.duration
+
+def pytest_sessionfinish(session):
+    config = session.config
+    cache = getattr(config, "cache", None)
+    if cache is None or hasattr(config, "workerinput"):
+        return
+    durations = cache.get(DURATIONS_KEY, {})
+    for nodeid, duration in _testtimes.items():
+        # a skipped test didn't run, so its time says nothing about how long it takes
+        if nodeid not in _skippedtests:
+            durations[nodeid] = round(duration, 2)
+    cache.set(DURATIONS_KEY, durations)

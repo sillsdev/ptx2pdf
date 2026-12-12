@@ -71,6 +71,14 @@ def setDefaultFont(prjdir, font):
     with open(fname, "w", encoding="utf-8") as outf:
         outf.write(dat)
 
+def copylatin(destdir):
+    """ Copy the Latin test project for fitting. WSGlatin asks for Tahoma, which only some machines
+        have, and the font cache (shared by all the tests in a process) may already be limited to
+        test/fonts, so the copy asks for a font from there. Returns the copy's path. """
+    prjdir = copyproject(destdir, LATINPRJ)
+    setDefaultFont(prjdir, "Charis SIL")
+    return prjdir
+
 def makeview(prjsdir, prjid):
     """ A headless ViewModel with the project prjid (in prjsdir) selected and no config loaded """
     _stub_gi()
@@ -374,7 +382,7 @@ class TestFitSettings(unittest.TestCase):
         cls.fontfit = fontfit
         cls.tmp = tempfile.mkdtemp()
         cls.latinprjs = os.path.join(cls.tmp, "latin")
-        copyproject(cls.latinprjs, LATINPRJ)
+        copylatin(cls.latinprjs)
         cls.latin = cls.fit(cls.latinprjs, LATINPRJ, pewmeta())
 
     @classmethod
@@ -409,7 +417,7 @@ class TestFitSettings(unittest.TestCase):
     def test_defaultfontsize_ratio(self):
         prjs = os.path.join(self.tmp, "ratio")
         for size, sub in ((12, "a"), (24, "b")):
-            setDefaultFontSize(copyproject(os.path.join(prjs, sub), LATINPRJ), size)
+            setDefaultFontSize(copylatin(os.path.join(prjs, sub)), size)
         s12 = self.fit(os.path.join(prjs, "a"), LATINPRJ, pewmeta())
         s24 = self.fit(os.path.join(prjs, "b"), LATINPRJ, pewmeta())
         self.assertAlmostEqual(float(s24["s_fontsize"]) / float(s12["s_fontsize"]), 2.0, delta=0.02)
