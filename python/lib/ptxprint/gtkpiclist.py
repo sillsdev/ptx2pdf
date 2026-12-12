@@ -342,10 +342,11 @@ class PicList:
             for k, s in ((k, x) for k,x in _form_structure.items() if x is not None and x.startswith("s_")):
                 w = self.builder.get_object(s)
                 if w.has_focus():
-                    e = Gdk.Event(Gdk.EventType.FOCUS_CHANGE)
-                    e.window = w
-                    e.send_event = True
-                    w.emit("focus-out-event", e)
+                    # Commit any half-typed value (fires value-changed) and save it to the old row
+                    # before the form is reloaded. Don't fake a focus-out event: Gdk.Event.window
+                    # must be a Gdk.Window, and PyGObject rejects the widget with a TypeError.
+                    w.update()
+                    self.item_changed(w, None, k)
 #            self.currows[-1][_pickeys['scale_colour']] = self.calc_scale_colour(self.currows[-1])
         model, paths = selection.get_selected_rows()
         self.currows = []
