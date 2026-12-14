@@ -1,7 +1,33 @@
-PTXprint 3.1.13 Release Notes
-8 Dec 2026
+PTXprint 3.1.14 Release Notes
+14 Dec 2026
 
 "Bible Layout For Everyone" - Easily create scripture PDFs for trial publications
+_____________________________________________________________
+
+Bug fixes and Improvements in 3.1.14 - (14 Dec 2026)
+
+  Smaller downloads
+  * The Windows and macOS installers are much smaller: large data files
+    (cross references, Strong's, sorting tables) are now compressed,
+    and the ICU data used by XeTeX on Windows is trimmed
+  * Text measuring now uses the HarfBuzz library directly (with
+    Graphite where available), so uharfbuzz is no longer needed
+
+  Command line
+  * -o now names the PDF made by a print (or the zip from an archive)
+  * Several commands can be run in order, e.g. "fill print"
+  * New -u/--ui option opens the GUI at a given view level (mini,
+    basic, regular or full)
+  * ptxprint-headless runs without libpoppler (PDF comparison is then
+    unavailable)
+
+  Bug fixes
+  * Picture list: changing rows with a spin button gave a TypeError
+  * Space between picture & caption: fixed some layout errors in the
+    previous release's change
+  * Empty Expert (TeXpert) settings now fall back to their default
+  * Diglot/polyglot markers are now known to the USFM checks
+
 _____________________________________________________________
 
 Bug fixes and Improvements in 3.1.13 - (8 Dec 2026)
