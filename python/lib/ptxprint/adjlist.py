@@ -36,8 +36,9 @@ class Liststore(list):
         return rl.iter
         
 
-adjre = re.compile(r"^(\S{3})([A-Z]?)\s*(\d+[.:]\d+(?:[+-]*\d+)?|\S+)\s+([+-]?\d+)(?:\[(\d+)\])?")
-refre = re.compile(r"^(\S{3})([A-Z]?)\s*(\d+[.:]\d+(?:[+-]*\d+)?|[^\s\[]+)(?:\[(\d+)\])?")    # [n] is the paragraph, even after k.word
+adjre = re.compile(r"^(\S{3})([A-Z]?)\s*(\d+[.:]\d+(?:[+-]*\d+)?(?:&\d+)?|\S+)\s+([+-]?\d+)(?:\[(\d+)\])?")
+refre = re.compile(r"^(\S{3})([A-Z]?)\s*(\d+[.:]\d+(?:[+-]*\d+)?(?:&\d+)?|[^\s\[]+)(?:\[(\d+)\])?")    # [n] is the paragraph, even after k.word
+# &n after the verse: the nth time the verse appears in the text (e.g. in a module), set by \vid|occ
 restre = re.compile(r"^\s*(?:(?:mrk=|\\)(\S+)\s*)?(?:(?:expand=)?(\d+))?(.*?)$")
 
 

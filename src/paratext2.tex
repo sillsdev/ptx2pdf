@@ -34,6 +34,7 @@
 % Here we declare generic useful stuff. Including log output routines.
 \TeXXeTstate=1 % enable the eTeX bidi extensions, in case we need RTL support
 \catcode`\@=11
+\catcode`\&=12 % never used as an alignment tab, and occurrences in references use it (e.g. MAT1.18&2)
 \count11=20 \count14=20 % need more temporary dimens and boxes
 \let\x@=\expandafter
 \newif\iftemp \tempfalse
@@ -453,7 +454,7 @@
 \catcode`\%=12 \def\percent{%}\catcode`\%=14
 \catcode`\$=12 \def\dollar{$}   %$ keep editor syntax highlight happy
 \catcode`\#=12 \def\hash{#}\catcode`\#=6
-\catcode`\&=12 \def\ampersand{&}\catcode`\&=4
+\def\ampersand{&}
 \catcode`\^=12 \def\circumflex{^}\catcode`\^=7
 \catcode`\|=12 \def\pipe{^^7c}
 

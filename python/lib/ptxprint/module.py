@@ -1,8 +1,11 @@
 import re, traceback, os
 from ptxprint.usxutils import Usfm
 from ptxprint.utils import runChanges
+from ptxprint.ptsettings import PTEnvironment
 from usfmtc.reference import RefList, RefRange
 from usfmtc.usxmodel import iterusx
+from usfmtc.module import Module as Flattener, protect
+from usfmtc.projects import Project, Projects
 import logging
 
 logger = logging.getLogger(__name__)
@@ -38,6 +41,57 @@ def getreflist(r, **kw):
         logger.warn(s)
     return RefList([])
 
+# Module files come in two languages, and a file does not say which: ptxprint's own
+# (\\ref, \\inc, \\rep ...) and usfmtc's (\\mlet, \\mref ...). These markers belong
+# to only one of them. \\ref is left out, since it is also a USFM character marker.
+newmodulemkrs = {"mlet", "miset", "mdef", "mfor", "mif", "melse", "mref", "mrefconfig", "minclude"}
+oldmodulemkrs = {"refnp", "inc", "rep", "mod", "vrs"}
+
+class PrintProject(Project):
+    """ The project being printed, as usfmtc's module flattener sees it. Its scripture
+        is the books as ptxprint reads them, with changes.txt applied, and references
+        are written the way the print writes them. """
+
+    def __init__(self, printer, usfms):
+        super().__init__(printer.project.prjid, printer.project.path, printer.project.guid)
+        self.printer = printer
+        self.usfms = usfms
+
+    @property
+    def books(self):
+        return self.usfms
+
+    @property
+    def lang(self):
+        ptsettings = self.printer._getPtSettings()
+        return ptsettings.langid if ptsettings is not None else super().lang
+
+    @property
+    def refenv(self):
+        res = self.printer.getRefEnv()
+        # ptxprint numbers book name levels from the long name, usfmtc from the abbreviation
+        return res.usfmtcLevels() if isinstance(res, PTEnvironment) else res
+
+
+class ModuleFlattener(Flattener):
+    """ usfmtc's module flattener, set up for the print. Scripture comes from the
+        project being printed, or from the projects ptxprint knows for references
+        to other products. Unless a module says otherwise with \\mrefconfig, what
+        \\mref includes follows the print's settings for notes and section heads. """
+
+    def __init__(self, doc, module):
+        printer = module.model.printer if module.model is not None else None
+        project = PrintProject(printer, module.usfms) if printer is not None else None
+        treedirs = getattr(getattr(printer, "prjTree", None), "treedirs", None) or []
+        super().__init__(doc, project=project, projects=Projects(*treedirs), path=module.fname)
+        notes = set()
+        if not module.testexclude(exclusionmap['f']):
+            notes.update(("f", "fe", "ef"))
+        if not module.testexclude(exclusionmap['x']):
+            notes.update(("x", "ex"))
+        self.refconfigs["default"].update(notes=notes, headings=not module.testexclude(exclusionmap['s']))
+
+
 class Module:
 
     #localise_re = re.compile(r"\$([asl]?)\(\s*(\S+\s+\d+(?::[^)\s]+)?\s*(?:-\s*\d+(?::[^)*\s]+)*)*)\)")
@@ -57,29 +111,55 @@ class Module:
         else:
             self.refmode = None
         self.usfms.makeBookNames()
+        self.errors = []
         grammar = self.usfms.grammar.copy()
         for k in ('inc', 'vrs', 'ref', 'refnp', 'rep', 'mod'):
             grammar.marker_categories[k] = "otherpara"
         if usfm is not None:
             self.doc = usfm
-        else:
-            if text is None and self.fname is not None:
-                with open(self.fname, encoding="utf-8") as inf:
-                    text = inf.read()
-            if len(changes):
-                text = runChanges(changes, None, text, self.model._changeError)
-            self.doc = Usfm.readfile(text if text is not None else fname, grammar=grammar, informat="usfm")
+            self.isnew = self._isnew()
+            return
+        if text is None and self.fname is not None:
+            with open(self.fname, encoding="utf-8") as inf:
+                text = inf.read()
+        if len(changes):
+            text = runChanges(changes, None, text, self.model._changeError)
+        # protect keeps backslashes in the quoted arguments of usfmtc's $ calls as text
+        self.doc = Usfm.readfile(text, grammar=grammar, informat="usfm", preprocess=protect)
+        self.isnew = self._isnew()
+        if self.isnew:      # read again so that \\ref is the USFM character marker
+            self.doc = Usfm.readfile(text, grammar=self.usfms.grammar, informat="usfm", preprocess=protect)
+
+    def _isnew(self):
+        """ Whether the module is in usfmtc's module language rather than ptxprint's.
+            The first marker that belongs to only one of them decides. A module
+            with neither is taken to be ptxprint's. """
+        for e, isin in iterusx(self.doc.getroot()):
+            if not isin:
+                continue
+            s = e.get("style", "")
+            if e.tag == "ms" and re.sub(r"-[se]$", "", s) in newmodulemkrs:
+                return True
+            if e.tag == "para" and s in oldmodulemkrs:
+                return False
+        return False
 
     def outUsfm(self, fname, **kw):
         self.doc.asUsfm(file=fname, **kw)
 
     def getBookRefs(self):
+        """ The books of the project that the module includes scripture from """
         books = set()
         for e, isin in iterusx(self.doc.getroot()):
             if not isin:
                 continue
             s = e.get("style", None)
-            if s in ("ref", "refnp"):       # \ref is not a <ref> it has been reassigned to <para>
+            if self.isnew:
+                ref = e.get("ref", "") if e.tag == "ms" and s == "mref" else ""
+                if ref and "$" not in ref:     # a computed reference is only known when flattening
+                    books.update(r.first.book for r in getreflist(ref, booknames=self.usfms.booknames)
+                                    if not r.first.product)
+            elif s in ("ref", "refnp"):       # \ref is not a <ref> it has been reassigned to <para>
                 if e.text:
                     for r in getreflist(e.text, booknames=self.usfms.booknames):
                         books.add(r.first.book)
@@ -99,8 +179,58 @@ class Module:
     def testexclude(self, einfo):
         return einfo[1] is not None and (self.model is None or (self.model[einfo[1]] in (None, "")) ^ (not einfo[2]))
 
+    def errorMessages(self):
+        """ The problems found in reading and flattening the module, one message each """
+        res = [f"{msg} in {ref} at line {pos.l} char {pos.c}" for msg, pos, ref in (self.doc.xml.errors or [])]
+        res += [f"{msg} at line {line}" if line is not None else msg for msg, line in self.errors]
+        return res
+
+    def anchorfigure(self, eloc, piclist, count):
+        """ Turns a figure into a \\zfiga anchor for its entry in the piclist, adding
+            the entry if it is new. Returns count, increased if a numbered anchor
+            had to be made up. """
+        src = eloc.get("src", eloc.get("file", None))
+        anchor = None
+
+        # If we have a piclist and a src, try to find an existing anchor
+        if piclist is not None and src is not None:
+            anchor = piclist.getAnchor(src, "MOD")
+
+            # Not in the list yet: create a new entry
+            if anchor is None:
+                anchor = piclist.emptyAnchor("MOD")
+                p = piclist.add_from_fig("MOD", anchor, eloc)
+                p["src"] = src
+                p.set_position(
+                    2 if self.model.printer.get("c_doublecolumn") else 1
+                )
+
+        # No piclist or no src: fall back to a simple running anchor
+        if anchor is None:
+            anchor = f"MOD{count:03d}"
+            count += 1
+
+        eloc.tag = "ms"
+        eloc.attrib = {"style": "zfiga", "id": anchor[4:]}
+        eloc.text = None
+        return count
+
+    def flatten(self, piclist=None):
+        """ Expands a module in usfmtc's module language into plain USFM """
+        parseerrors = list(self.doc.xml.errors or [])
+        flattener = ModuleFlattener(self.doc.xml, self)
+        res = flattener.flatten()
+        res.errors = parseerrors
+        self.errors = flattener.errors
+        self.doc = Usfm(res, parser=self.doc.parser, grammar=self.doc.grammar)
+        count = 0
+        for e in list(res.getroot().iter("figure")):
+            count = self.anchorfigure(e, piclist, count)
+
     def parse(self, piclist=None):
         logger.log(5, self.doc.xml.outUsx(None))
+        if self.isnew:
+            return self.flatten(piclist)
         # self.doc.xml.book = "MOD"
         count = 0
         self.removes = set((e for e in exclusionmap.values() if self.testexclude(e)))
@@ -120,30 +250,7 @@ class Module:
             elif eloc.tag == "ref":
                 s = "ref"
             elif eloc.tag == "figure":
-                src = eloc.get("src", eloc.get("file", None))
-                anchor = None
-
-                # If we have a piclist and a src, try to find an existing anchor
-                if piclist is not None and src is not None:
-                    anchor = piclist.getAnchor(src, "MOD")
-
-                    # Not in the list yet: create a new entry
-                    if anchor is None:
-                        anchor = piclist.emptyAnchor("MOD")
-                        p = piclist.add_from_fig("MOD", anchor, eloc)
-                        p["src"] = src
-                        p.set_position(
-                            2 if self.model.printer.get("c_doublecolumn") else 1
-                        )
-
-                # No piclist or no src: fall back to a simple running anchor
-                if anchor is None:
-                    anchor = f"MOD{count:03d}"
-                    count += 1
-
-                eloc.tag = "ms"
-                eloc.attrib = {"style": "zfiga", "id": anchor[4:]}
-                eloc.text = None
+                count = self.anchorfigure(eloc, piclist, count)
             else:
                 continue
             if s == "ref" or s == "refnp":

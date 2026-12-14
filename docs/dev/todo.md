@@ -979,3 +979,8 @@ done: patches/unknown-markers-warning.patch.
   - Check first: build the wheel locally and run the colour conversion paths (`pdfimage.py` spot colour
     and CalRGB, `runjob.py` CMYK) against it. Unchecked: whether pip source builds of numpy go smoothly
     under MSYS2's Python.
+
+## usfmtc modules (Dec 2026)
+
+- `UsfmCollection(..., changes=None)` (usxutils.py) crashes in `reload()` on `os.path.exists(None)`,
+  though `None` is the default. `test/test_modules.py` passes a path that doesn't exist to get round it.

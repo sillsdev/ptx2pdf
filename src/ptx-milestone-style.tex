@@ -633,6 +633,8 @@
     \else
       \global\let\ch@pter\p@rsedC
       \global\let\v@rse\p@rsedV
+      \get@ttribute{occ}% a verse already in the text, again: its ids gain &occ
+      \ifx\attr@b\relax\gdef\v@rocc{}\else\xdef\v@rocc{&\attr@b}\fi\global\let\v@roccnext\v@rocc
       \ifx\id@@@\p@rsedID\else
         \global\let\id@@@\p@rsedID
         {\resetallcolsfalse\ifbookresetcallers\let\\=\carefulResetAutonum\the\n@tecl@sses\fi}%

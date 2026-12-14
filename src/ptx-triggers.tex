@@ -267,19 +267,19 @@
 
 
 \def\settrig@refcv{%
-  \xdef\c@rref{\id@@@\ch@pter.\v@rse}%
+  \xdef\c@rref{\id@@@\ch@pter.\v@rse\v@rocc}%
   \trace{T}{settrig@refcv: \c@rref}%
   \ifdiglot
-    \xdef\dc@rref{\id@@@\c@rrdstat\ch@pter.\v@rse}%
+    \xdef\dc@rref{\id@@@\c@rrdstat\ch@pter.\v@rse\v@rocc}%
   \fi
 }
 
 
 
 \def\settrig@refprecv{%
-  \edef\c@rref{\id@@@\ch@pter.\v@rse-preverse}%
+  \edef\c@rref{\id@@@\ch@pter.\v@rse\v@rocc-preverse}%
   \ifdiglot
-    \edef\dc@rref{\id@@@\c@rrdstat\ch@pter.\v@rse-preverse}%
+    \edef\dc@rref{\id@@@\c@rrdstat\ch@pter.\v@rse\v@rocc-preverse}%
   \fi
 }
 \addtopreversehooks{\runtrigg@rsprecv} % e.g. piclists

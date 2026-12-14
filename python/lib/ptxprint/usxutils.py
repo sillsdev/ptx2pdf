@@ -295,6 +295,12 @@ class UsfmCollection:
             self.times[bk] = time.time()
         return self.books[bk]
 
+    def getusx(self, bk):
+        """ The book as a usfmtc USX document, or None if there is no such book.
+            This is what usfmtc's module flattener reads scripture with. """
+        res = self.get(bk)
+        return res.xml if res is not None else None
+
     def clear(self, bk):
         self.times.pop(bk, None)
 

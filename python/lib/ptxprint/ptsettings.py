@@ -359,6 +359,16 @@ class PTEnvironment(Environment):
         else:
             return res[level]
 
+    def usfmtcLevels(self):
+        """ A copy whose book name levels are numbered the way usfmtc numbers them:
+            0 is the abbreviation and 2 the long name, where here 0 is the long name.
+            usfmtc's module flattener needs this so that $a gives abbreviations. """
+        res = self.copy()
+        res.booknames = {k: tuple(reversed(v)) for k, v in self.booknames.items()}
+        res.bookstrings = self.bookstrings
+        res.level = 2 - self.level if 0 <= self.level <= 2 else self.level
+        return res
+
     def parsebook(self, bk):
         res = self.bookstrings.get(bk.lower(), None)
         if not res:                 # "" is a prefix of more than one book
