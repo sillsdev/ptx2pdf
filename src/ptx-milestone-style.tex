@@ -34,6 +34,7 @@
 \def\IsTriggerPoint#1{\x@\let\csname n@tTrig@#1\endcsname\undefined} 
 \let\attr@b\relax
 \NotTriggerPoint{xts} %Strongs numbers like 'ms:xts=5447' not trigger points by default.
+\NotTriggerPoint{zcustommark}
 \NotTriggerPoint{zcustombotmark}
 \NotTriggerPoint{zcustomtopmark}
 \NotTriggerPoint{zcustomfirstmark}
@@ -442,6 +443,7 @@
 \def\m@kenumb@rE#1\END{\p@sheof\edef\@@result{\scantokens{#1\noexpand}}\p@peof\m@kedigitsletters}
 \def\defzvar#1#2{\x@\def\csname ms:zvar=#1\endcsname{#2}}
 \x@\def\csname MS:zrule\endcsname{%
+  \endlastp@rstyle{zrule}%
   \endgraf
   \bgroup
     \get@ttribute{cat}%
@@ -633,8 +635,8 @@
     \else
       \global\let\ch@pter\p@rsedC
       \global\let\v@rse\p@rsedV
-      \get@ttribute{occ}% a verse already in the text, again: its ids gain &occ
-      \ifx\attr@b\relax\gdef\v@rocc{}\else\xdef\v@rocc{&\attr@b}\fi\global\let\v@roccnext\v@rocc
+      \get@ttribute{occ}% verses already in the text, again: their ids gain &occ until the next \vid
+      \ifx\attr@b\relax\gdef\v@rocc{}\else\xdef\v@rocc{&\attr@b}\fi
       \ifx\id@@@\p@rsedID\else
         \global\let\id@@@\p@rsedID
         {\resetallcolsfalse\ifbookresetcallers\let\\=\carefulResetAutonum\the\n@tecl@sses\fi}%

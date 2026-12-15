@@ -14,7 +14,7 @@ from ptxprint.parlocs import Paragraphs, ParInfo
 from ptxprint.adjlist import AdjList
 from ptxprint.runjob import RunJob, unlockme
 from ptxprint.texlog import readUnderfills
-from ptxprint.utils import refSort, bookcodes, booknumbers, f_, ProgressEvent, _
+from ptxprint.utils import refSort, bookcodes, booknumbers, f_, ProgressEvent, _, Path
 from ptxprint.view import ViewModel
 from ptxprint.project import ProjectList
 from ptxprint.utils import BuildParams
@@ -1392,7 +1392,7 @@ class PTXFiller:
         if not os.path.exists(d):
             return
         prefixes = [self.view.baseTeXPDFnames([bk])[0]]
-        srcname = self.view.getBookFilename(bk)
+        srcname = self.view._workFilename(bk)
         if srcname:
             prefixes.append(os.path.splitext(srcname)[0])
         for f in os.listdir(d):
@@ -1420,10 +1420,13 @@ class PTXFiller:
             self.hooks.progress(ProgressEvent(bk, None, "page", ""))
 
     def solve(self, bk, stop=False, restart=False, chapters=None, analyse=False):
-        """ Fill the pages of a book. analyse (Analyse Only): measure how each paragraph can
-            shrink or grow, keeping the user's own adjustments, without filling anything. """
+        """ Fill the pages of a book, or of a module given by its path. analyse (Analyse Only):
+            measure how each paragraph can shrink or grow, keeping the user's own adjustments,
+            without filling anything. """
         self.bk = bk        # needed by run()
-        if bk not in self.view.getAllBooks().keys():
+        # a module's paragraphs are from the books it quotes: their ids say which (adjKey)
+        self.module = bk if bk not in bookcodes and os.path.isfile(bk) else None
+        if self.module is None and bk not in self.view.getAllBooks().keys():
             return None
         userAdjs = None
         if analyse:
@@ -1443,9 +1446,12 @@ class PTXFiller:
         # the whole book unless chapters (first, last) are given: a chapter range for a single
         # book in the view must not apply to every book filled
         first, last = chapters or (1, chaps.get(bk, 200))
-        for k,v in (("fcb_pagesPerSpread", 1), ("fcb_outputFormat", "Screen"), ("c_allowUnbalanced", True),
-                    ("r_book", "single"), ("ecb_book", bk), ("t_chapfrom", str(first)),
-                    ("t_chapto", str(last))):
+        if self.module is not None:
+            self.view.moduleFile = Path(self.module, self.view)     # as MultiPrint.solve does for a print
+            scope = (("r_book", "module"),)
+        else:
+            scope = (("r_book", "single"), ("ecb_book", bk), ("t_chapfrom", str(first)), ("t_chapto", str(last)))
+        for k,v in (("fcb_pagesPerSpread", 1), ("fcb_outputFormat", "Screen"), ("c_allowUnbalanced", True)) + scope:
             oldvals[k] = self.view.get(k)
             self.view.set(k, v)
         # Don't save pics/styles here: parallel workers share those files and rewriting
@@ -1619,7 +1625,10 @@ class PTXFiller:
         else:
             key = f"{r[1]}.{r[2]}{r[5]}"
         para = para or 1        # a paragraph TeX didn't number is the first, k.word ones too
-        return self.bk + r[3], key, para       # r[3] is the polyglot column letter, if any
+        # In a module, each paragraph is from the book its id names (MOD for the module's own)
+        m = re.match(r"^(\d\D\D|\D{3})(?=[A-Z]?\d)", s) if getattr(self, 'module', None) else None
+        bk = m.group(1) if m else ("MOD" if getattr(self, 'module', None) else self.bk)
+        return bk + r[3], key, para       # r[3] is the polyglot column letter, if any
 
     def createAdjs(self, parparms, solver, lastchap=0, file=None):
         mkkey = self.adjKey
@@ -1691,7 +1700,8 @@ class PTXFiller:
     def run_layout(self, solver, parparms, floats, lastpage, genfiles=False, prompt="."):
         if self.timedout or self.cancelled:
             raise TimeoutError()
-        if getattr(self, 'parlocs', None) is None or self.hooks.covers_book(lastpage):
+        # a module has no chapters of its own to stop at: it is always laid out whole
+        if getattr(self, 'parlocs', None) is None or getattr(self, 'module', None) or self.hooks.covers_book(lastpage):
             stopchap = 0
         else:
             stopchap = self.hooks.chap_from_page(lastpage) + 1

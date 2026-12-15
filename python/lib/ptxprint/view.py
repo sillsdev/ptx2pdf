@@ -2074,8 +2074,18 @@ class ViewModel:
         k = self.copyrightKey(code)
         return self.copyrightInfo['copyrights'][k] if k else None
 
-    def getDraftFilename(self, bk, ext=".piclist"):
+    def _workFilename(self, bk):
+        """ The name a book's working files are made from, or for a module given by its path,
+            that of its flattened text (texmodel.flattenModule), which TeX reads as the book """
         fname = self.getBookFilename(bk, self.project.prjid)
+        if fname is None and bk is not None and any(x in "./\\" for x in bk):
+            fname = os.path.basename(bk)
+            doti = fname.rfind(".")
+            fname = fname[:doti] + "-flat" + fname[doti:] if doti > 0 else fname + "-flat"
+        return fname
+
+    def getDraftFilename(self, bk, ext=".piclist"):
+        fname = self._workFilename(bk)
         if fname is None:
             return None
         cname = "-" + (self.cfgid or "Default")
@@ -2084,7 +2094,7 @@ class ViewModel:
         return res
 
     def getAdjListFilename(self, bk, ext=".adj"):
-        fname = self.getBookFilename(bk, self.project.prjid)
+        fname = self._workFilename(bk)
         if fname is None:
             return None
         cname = "-" + (self.cfgid or "Default")

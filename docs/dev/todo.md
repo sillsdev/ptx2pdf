@@ -984,3 +984,13 @@ done: patches/unknown-markers-warning.patch.
 
 - `UsfmCollection(..., changes=None)` (usxutils.py) crashes in `reload()` on `os.path.exists(None)`,
   though `None` is the default. `test/test_modules.py` passes a path that doesn't exist to get round it.
+- `\zcustomtopmark` and `\zcustomfirstmark` are wrong in headers; only `\zcustombotmark` is right
+  (`MS:zcustom*mark`, ptx-milestone-style.tex:647-658). Seen in BSB_1 config RC_Module, a module
+  setting `\zcustommark|value="$w" type="week"\*` in each `\ms`: top always equals bot (page 4, whose
+  heading starts a new week, shows the new week as its top mark), and first is empty on a page with no
+  new mark. Probably the output routine's page reassembly (ptx-output.tex) loses the class marks' top/first.
+- Future: a scripture index at the back of a lectionary module: one row per passage with its reference, the
+  season: week it is read in, and its page. Like the TOC: TeX only writes a line per passage (at each
+  paragraph `\vid`, a non-immediate `\write` so the page is right) to a file; Python sorts by `refKey`,
+  merges repeats and writes a `\tr \tc1 ref \tc2 season: week \tc3 page` table as back matter for the next
+  pass. Being at the back, it can't move the pages it lists.

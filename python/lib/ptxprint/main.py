@@ -796,7 +796,9 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
                     first, last = getattr(r, 'first', r), getattr(r, 'last', r)
                     if first.chapter is not None and first.book == last.book:
                         chapters[first.book] = (first.chapter, last.chapter or first.chapter)
-                mprint.submit_fill_jobs(mainw.getBooks(), bparms, stop=args.stop, chapters=chapters)
+                # a module is filled as one job, by its path, as it is printed
+                bks = mainw.getBooks(files=True) if mainw.get("r_book") == "module" else mainw.getBooks()
+                mprint.submit_fill_jobs(bks, bparms, stop=args.stop, chapters=chapters)
                 results = mprint.wait()
                 mprint.teardown()
                 print("\n".join(str(r) for r in sorted(results, key=lambda a:(booknumbers.get(str(a[0]).split(" ")[0], 1000), str(a)))))
