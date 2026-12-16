@@ -1,0 +1,531 @@
+% Created by ptxprint 3.02 at 2026-10-09 10:00:51 +07'00'
+
+\def\pluginlist{}
+\input paratext2.tex
+\input ptx-ptxprint.tex
+\def\zautoBookEndDecoration{}
+\def\zBookEndDecoration{}
+\def\BookEndDecorationSkip{16pt}
+\csname idf@nt\endcsname % use a locally available font (we ship this one)
+%\stylesheet{standardborders.sty}
+%\SwitchOrnamentsFamily{pgfhan}
+%\SwitchOrnamentsFamily{vectorian}
+%\includeifpresent{../../../shared/ptxprint/Default/ptxprint-premods.tex}
+\PiclistLitPcttrue
+%%%%% Aligned Diglot Switches
+%\diglottrue
+\diglotfalse
+%\diglotcolumns
+%\diglotInnerOutertrue
+%\diglotSepNotestrue
+%\SetDiglotBGColour{L}{1.0 1.0 1.0}{}
+
+%%%%% Stylesheets %%%%%
+\stylesheet{usfm_sb.sty}
+%%\stylesheet{../../../usfm.sty}
+%\stylesheet{../../../usfm.sty}
+\stylesheet{ptx2pdf.sty}
+
+%%\stylesheet{../../../custom.sty}
+
+\stylesheet{../../../shared/ptxprint/Default/ptxprint.sty}
+%%\stylesheet{}
+
+%\stylesheet{../../../shared/ptxprint/Default/ptxprint-mods.sty} % Left-side stylesheet override settings
+
+%%%%% Page Setup %%%%%
+% Dimensions
+\PaperWidth=148mm
+\PaperHeight=210mm
+\CropMarksfalse
+\BookOpenLeftfalse
+\def\doLines{}
+\NoteLinesfalse
+\def\NoteLineColMajor{0.46 0.46 0.48} % Colour (R G B)
+
+%% Margins
+\MarginUnit=12.0mm
+\def\TopMarginFactor{1.577}
+\def\BottomMarginFactor{0.875}
+\def\SideMarginFactor{1.0}
+\BindingGuttertrue
+\BindingGutter=5mm
+\OuterGutterfalse
+\def\DefaultSpaceBeside{10 pt}
+\noinkinmarginfalse
+
+%% Columns
+\TitleColumns=1
+\IntroColumns=1
+\BodyColumns=2\def\mainBodyColumns{2}
+\ColumnGutterRuletrue
+\ColNotesRuletrue
+\def\ColumnGutterFactor{12}
+\ColumnGutterRuleSkip=3.0pt
+\StudyColumnGutterRuleSkip=0.0pt
+\def\StudyGutterFactor{12}
+\StudyGutterRulefalse
+%\input ptxplus-marginalverses.tex
+%\columnshift=12pt
+%\VerseBoxWidth=12pt
+%\def\colshiftmode{left}\def\vhyphenmode{bottom}
+%%\def\AfterVerseSpaceFactor{0}
+\def\PageFullFactor{0.65}
+%\def\BalanceThreshold{3}
+
+%%%%% Text Spacing %%%%%
+%\NoGridtrue
+%%\def\ColAdjskip{0pt plus 2pt minus 0.3pt}
+\def\LineSpaceBase{12}
+\def\LineSpacingFactor{1.29355556}
+\def\VerticalSpaceFactor{1.0}
+\XeTeXuseglyphmetrics=0
+
+%\NoTransparencyfalse
+%% Cross-space contextualization
+\XeTeXinterwordspaceshaping=0
+
+%%%%% Fonts %%%%%
+\FontSizeUnit=0.75pt
+%% Faces
+\def\regular{"Charis:script=latn"}
+\def\bold{"Charis/B:script=latn"}
+\def\italic{"Charis/I:script=latn"}
+\def\bolditalic{"Charis/B/I:script=latn"}
+\def\SpaceStretchFactor{1.0}
+\def\SpaceShrinkFactor{0.5}
+\ColorFontsfalse
+
+\def\UnderlineThickness{0.05em}
+\def\UnderlineLower{0.1em}
+\RuleThickness=0.4pt
+
+%% Specify the fallback font to be used for special/missing characters
+%\extrafont
+
+\newskip\intercharskip \intercharskip=0pt plus 0.0050em minus 0.0200em
+%\def\intercharskip{\intercharskip}
+\def\intercharspace{\leavevmode\nobreak\hskip\intercharskip}
+\XeTeXinterchartokenstate=1
+%\addToSideHooks{L}{\XeTeXinterchartokenstate=1}
+
+%%%%% Layout %%%%%
+\overfullrule=0pt
+\RTLfalse   % Use right-to-left layout mode?
+\RTLfalse
+%\XeTeXupwardsmode=1     % Top-to-Bottom and Left-to-Right layout
+%\rotatetrue
+% Specify ISO 639-1 language code.
+% XeTeX will use ICU line break info (useful for scripts which do not use word spaces).
+% :script=latn
+
+%\XeTeXlinebreaklocale ""
+% Introduce some stretchability (glue) at each potential line break
+%\XeTeXlinebreakskip=0em plus 0.1em minus 0.01em
+\JustifyParstrue
+\IndentAfterHeadingtrue
+\IndentUnit=0.8in
+
+%%% Chapters & Verses %%%
+\OmitVerseNumberOnetrue
+%\OmitChapterNumbertrue
+\def\AfterChapterSpaceFactor{3}
+\def\AfterVerseSpaceFactor{1.8}
+\OmitAllVersestrue \OmitAllVersesfalse
+
+%\hangpoetry
+
+%%%%% Notes %%%%%
+
+%% Disable footnote rule (when line is commented out, the footnote rule will show)
+
+%\AutoCallerStartChar=97
+%\AutoCallerNumChars=26
+\PageResetCallers{f}
+%\OmitCallerInNote{f}
+\ParagraphedNotes{f}
+%\NumericCallers{f}
+%\expandafter\def\csname f:properties\endcsname{nonpublishable}
+%%%%\expandafter\def\csname f:properties\endcsname{nonpublishable}
+%%%\expandafter\def\csname f:properties\endcsname{nonpublishable}
+
+% no comments inside this catcode area. Who knows what others people will want.
+\catcode`\#=12 \catcode`\%=12 \catcode`\&=12 \catcode`\^=12
+\AutoCallers{f}{}
+\AutoCallers{x}{}
+\catcode`\#=6 \catcode`\%=14 \catcode`\&=4 \catcode`\^=7
+%
+
+\PageResetCallers{x}
+%\OmitCallerInNote{x}
+\ParagraphedNotes{x}
+%\NumericCallers{x}
+%\expandafter\def\csname x:properties\endcsname{nonpublishable}
+%\def\XrefNotes{x}\XrefNotesMargin=2.0pt \XrefNotesWidth=60pt\def\XrefSide{3}
+\XrefSideAlignfalse
+\ColNotesfalse
+\XrefTopfillfalse
+%\NoteAtEnd{f}
+%%%%\expandafter\def\csname x:properties\endcsname{nonpublishable}
+%%%\expandafter\def\csname x:properties\endcsname{nonpublishable}
+
+
+\def\FootNoteRuleLeftIndent{\hskip 0.00 mm}
+\def\FootNoteRuleRightIndent{\hss}
+\def\FootNoteRuleThickness{0.5 pt}
+\def\FootNoteRuleWidth{0.35}
+\def\BelowFootNoteRuleSpace{1.0 pt}
+\AboveNoteSpace=6.0 pt
+
+\def\StudyNoteRuleLeftIndent{\hskip 0.00 mm}
+\def\StudyNoteRuleRightIndent{\hss}
+\def\StudyNoteRuleThickness{0.5 pt}
+\def\StudyNoteRuleWidth{0.35}
+\def\BelowStudyNoteRuleSpace{1.0 pt}
+\AboveStudyNoteSpace=6.0 pt
+%\def\FootNoteRuleThickness{0pt}
+%\def\StudyNoteRuleThickness{0pt}
+%\def\EndNoteRuleThickness{0pt}
+\InterNoteSpace=3.5pt
+\NoteGutterRulefalse
+\JoinGutterRulefalse
+%\AboveNoteSpace=\medskipamount % but is a dimension not a skip
+%\InterNoteSpace=3.5pt
+\internoteskip=11.667pt plus 13.333pt minus 6.667pt
+
+%%%%% Extended Study Notes features
+%\StudyNotes{ef}
+\OmitCallerInNote{ef}
+
+%%%%% Running Header/Footer %%%%%
+\def\HeaderPosition{1.052}
+\def\FooterPosition{0.308}
+%\RHruleposition=9pt
+\def\RangeSeparator{\kern.1em–\kern.1em} % what to put between first - last of a reference range
+\def\ChapterVerseSeparator{\kern.02em:\kern.02em} % what to put between chapter:verse
+\def\RangeChapSeparator{\kern.1em—\kern.1em}
+\def\BookChapSeparator{\ }
+
+%% Even Header
+\def\RHevenleft{\rangeref}
+\def\RHevencenter{\pagenumber}
+\def\RHevenright{\empty}
+
+%% Odd Header
+\def\RHoddleft{\empty}
+\def\RHoddcenter{\pagenumber}
+\def\RHoddright{\rangeref}
+
+%% Extra Books Even Header
+\def\RHnoVevenleft{\empty}
+\def\RHnoVevencenter{\pagenumber}
+\def\RHnoVevenright{\empty}
+
+%% Extra Books Odd Header
+\def\RHnoVoddleft{\empty}
+\def\RHnoVoddcenter{\pagenumber}
+\def\RHnoVoddright{\empty}
+
+\VerseRefsfalse               % Include verses in reference text?
+\OmitChapterNumberRHfalse   % Omit the chapter numbers in the running header (RH)
+\OmitBookReffalse              % Omit the book name in the running header reference
+
+%% Footer
+\def\RFoddcenter{\empty}
+\def\RFevencenter{\empty}
+\def\RFtitleevencenter{\cstyle{hR}{\pagenumberR}}
+\def\RFtitleoddcenter{\cstyle{hR}{\pagenumberR}}
+\def\RFnoVoddcenter{\empty}
+\def\RFnoVevencenter{\empty}
+
+\PBOnBodyfalse
+
+% \pageno=1
+\pageno=-1
+
+%%%%% Illustration and Adjustment Locations and Lists %%%%%
+\IncludeFiguresfalse
+\SkipMissingFigtrue
+\DoCaptionstrue
+\FigurePlaceholdersfalse
+\PicPath={./tmpPics/}
+%\PicListPath={tmpPicLists/}
+\AdjListPath={../../../shared/ptxprint/Default/AdjLists/}
+\TrigListPath={../../../shared/ptxprint/Default/triggers/}
+%\openpiclist ""
+\NoTransparencytrue
+
+%%%%% Covers
+\catcode`\@=11
+\def\tmp{5mm}   % Art Bleed dimension
+\expandafter\edef\csname cover-bleed\endcsname{5mm}   % Bleed dimension
+\expandafter\edef\csname cover-spine\endcsname{0mm}   % Actual spine width = book thickness, endpapers, board thickness, etc.
+\expandafter\xdef\csname cover-y\endcsname{\the\PaperHeight} % spine/book height
+\expandafter\xdef\csname cover-x\endcsname{\the\PaperWidth} % Front/back cover
+\expandafter\edef\csname cover-back-spinewrap\endcsname{0mm} %  Should the graphic/colour on the spine be given extra space?
+\expandafter\edef\csname cover-front-spinewrap\endcsname{0mm} %
+
+% tweak to enable blank lines
+% restore page break definition (if present in USFM stylesheet, it has been re-defined and will not work)
+%\def\b{\endlastp@rstyle{b}\bgroup \getp@ram{baseline}{b}{b+\styst@k}\@@b}
+%\def\b{\the\p@rstylehooks \par\bgroup\s@tbaseline{b}\vskip\baselineskip\egroup}
+%%%%% Hyphenation %%%%%
+\newlanguage\langund \language\langund
+\catcode`\@=11
+%%\bgroup\liter@lspecials\input "../../../shared/ptxprint/hyphen-BSB.tex" \egroup
+%\defaulthyphenchar=8203 % \u200B
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\catcode`\@=12
+\let\pb=\pagebreak
+%\expandafter\def\csname complex-rb\endcsname{\rubyb{rb}{gloss}}
+
+%%%%% Set hooks to allow Poetical books more freedom when column-balancing
+
+\tracingstats=1
+
+% Extras not yet templated (if ever)
+%\ExtraRMargin=0pt
+%\def\SuperscriptRaise{0.85ex}  % in terms of the scaled-down superscript font size
+%\def\SuperscriptFactor{0.75} % fontsize scale for a superscript char
+
+\def\addInt{}
+
+%%%%% all normal settings, etc. before this line %%%%%
+
+\def\zimagecopyrightsen{%
+}
+\let\zimagecopyrights=\zimagecopyrightsen
+
+
+\bgroup
+\catcode`\#=12 
+\catcode`\@=11 \catcode`\^^M=10 \activ@tecustomch@rs\deactiv@tecustomch@rs
+\message{snippet 1}%
+\special{pdf:docinfo<<
+/Title(Example project based on Berean Standard Bible)%
+/Subject(JHN)%
+/Author(<p>The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain.</p>)%
+/Creator(PTXprint 3.1 (Default))%
+/CreationDate(D:20261009100051+07'00')%
+/ModDate(D:20261009100051+07'00')%
+/Producer(XeTeX)%
+/Trapped /False
+/GTS_PDFXVersion(PDF/X-4)%
+>> }
+\special{pdf:fstream @OBJCVR (../../../../../python/lib/ptxprint/sRGB.icc)}
+\special{pdf:put @OBJCVR <</N 4>>}
+%\special{pdf:close @OBJCVR}
+\special{pdf:stream @OBJCMR (<?xpacket begin="^^^^feff" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+       xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+       xmlns:dc="http://purl.org/dc/elements/1.1/"
+       xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+       xmlns:pdfaid="http://www.aiim.org/pdfa/ns/id/"
+       xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
+       xmlns:pdfxid="http://www.npes.org/pdfx/ns/id/">
+      <rdf:Description rdf:about="" xmlns:pdfaExtension="http://www.aiim.org/pdfa/ns/extension/" xmlns:pdfaSchema="http://www.aiim.org/pdfa/ns/schema#" xmlns:pdfaProperty="http://www.aiim.org/pdfa/ns/property#">
+        <pdfaExtension:schemas>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="Resource">
+              <pdfaSchema:namespaceURI>http://ns.adobe.com/pdf/1.3/</pdfaSchema:namespaceURI>
+              <pdfaSchema:prefix>pdf</pdfaSchema:prefix>
+              <pdfaSchema:schema>Adobe PDF Schema</pdfaSchema:schema>
+              <pdfaSchema:property>
+                <rdf:Seq>
+                  <rdf:li rdf:parseType="Resource">
+                    <pdfaProperty:category>internal</pdfaProperty:category>
+                    <pdfaProperty:description>Trapped property</pdfaProperty:description>
+                    <pdfaProperty:name>Trapped</pdfaProperty:name>
+                    <pdfaProperty:valueType>Boolean</pdfaProperty:valueType>
+                  </rdf:li>
+                </rdf:Seq>
+              </pdfaSchema:property>
+            </rdf:li>
+            <rdf:li rdf:parseType="Resource">
+              <pdfaSchema:namespaceURI>http://ns.adobe.com/xap/1.0/mm/</pdfaSchema:namespaceURI>
+              <pdfaSchema:prefix>xmpMM</pdfaSchema:prefix>
+              <pdfaSchema:schema>XMP Media Management Schema</pdfaSchema:schema>
+              <pdfaSchema:property>
+                <rdf:Seq>
+                  <rdf:li rdf:parseType="Resource">
+                    <pdfaProperty:category>internal</pdfaProperty:category>
+                    <pdfaProperty:description>UUID based identifier for specific incarnation of a document</pdfaProperty:description>
+                    <pdfaProperty:name>InstanceID</pdfaProperty:name>
+                    <pdfaProperty:valueType>URI</pdfaProperty:valueType>
+                  </rdf:li>
+                </rdf:Seq>
+              </pdfaSchema:property>
+            </rdf:li>
+            <rdf:li rdf:parseType="Resource">
+              <pdfaSchema:namespaceURI>http://www.aiim.org/pdfa/ns/id/</pdfaSchema:namespaceURI>
+              <pdfaSchema:prefix>pdfaid</pdfaSchema:prefix>
+              <pdfaSchema:schema>PDF/A ID Schema</pdfaSchema:schema>
+              <pdfaSchema:property>
+                <rdf:Seq>
+                  <rdf:li rdf:parseType="Resource">
+                    <pdfaProperty:category>internal</pdfaProperty:category>
+                    <pdfaProperty:description>Part of PDF/A standard</pdfaProperty:description>
+                    <pdfaProperty:name>part</pdfaProperty:name>
+                    <pdfaProperty:valueType>Integer</pdfaProperty:valueType>
+                  </rdf:li>
+                  <rdf:li rdf:parseType="Resource">
+                    <pdfaProperty:category>internal</pdfaProperty:category>
+                    <pdfaProperty:description>Amendment of PDF/A standard</pdfaProperty:description>
+                    <pdfaProperty:name>amd</pdfaProperty:name>
+                    <pdfaProperty:valueType>Text</pdfaProperty:valueType>
+                  </rdf:li>
+                  <rdf:li rdf:parseType="Resource">
+                    <pdfaProperty:category>internal</pdfaProperty:category>
+                    <pdfaProperty:description>Conformance level of PDF/A standard</pdfaProperty:description>
+                    <pdfaProperty:name>conformance</pdfaProperty:name>
+                    <pdfaProperty:valueType>Text</pdfaProperty:valueType>
+                  </rdf:li>
+                  <rdf:li rdf:parseType="Resource">
+                    <pdfaProperty:category>internal</pdfaProperty:category>
+                    <pdfaProperty:description>PDF/X version</pdfaProperty:description>
+                    <pdfaProperty:name>GTS_PDFXVersion</pdfaProperty:name>
+                    <pdfaProperty:valueType>Text</pdfaProperty:valueType>
+                  </rdf:li>
+                </rdf:Seq>
+              </pdfaSchema:property>
+            </rdf:li>
+          </rdf:Bag>
+        </pdfaExtension:schemas>
+      </rdf:Description>
+      <rdf:Description rdf:about="">
+        <dc:creator>
+          <rdf:Seq>
+            <rdf:li>&lt;p&gt;The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God&apos;s Word has been dedicated to the public domain.&lt;/p&gt;</rdf:li>
+          </rdf:Seq>
+        </dc:creator>
+        <xmp:CreateDate>2026-10-09T10:00:51+07:00</xmp:CreateDate>
+        <xmp:ModifyDate>2026-10-09T10:00:51+07:00</xmp:ModifyDate>
+        <xmp:MetadataDate>2026-10-09T10:00:51+07:00</xmp:MetadataDate>
+        <xmp:CreatorTool>PTXprint (Default)</xmp:CreatorTool>
+        <xmpMM:DocumentID>uuid:5589311-bbc3-4ac7-9aaf-fc8ab4739b3c</xmpMM:DocumentID>
+        <xmpMM:RenditionClass>default</xmpMM:RenditionClass>
+        <xmpMM:VersionID>1</xmpMM:VersionID>
+        <pdfxid:GTS_PDFXVersion>PDF/X-4</pdfxid:GTS_PDFXVersion>
+        <dc:title>
+          <rdf:Alt>
+            <rdf:li xml:lang="x-default">Example project based on Berean Standard Bible</rdf:li>
+          </rdf:Alt>
+        </dc:title>
+        <dc:description>
+          <rdf:Alt>
+            <rdf:li xml:lang="x-default">JHN</rdf:li>
+          </rdf:Alt>
+        </dc:description>
+        <pdf:Producer>XeTeX</pdf:Producer>
+        <pdf:Trapped>False</pdf:Trapped>
+      </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>)}
+\special{pdf:put @OBJCMR <</Type /Metadata /Subtype /XML>>}
+\special{pdf:docview <<
+/Metadata @OBJCMR
+/OutputIntents [ <<
+/Type/OutputIntent
+/S/GTS_PDFX
+/OutputCondition (An Unknown print device)
+/OutputConditionIdentifier (Custom)
+/Info (Boilerplate null output intent)
+/DestOutputProfile @OBJCVR
+/RegistryName (http://www.color.org)
+>> <<
+/Type/OutputIntent
+/S/GTS_PDFA1
+/OutputCondition (An Unknown print device)
+/OutputConditionIdentifier (Custom)
+/Info (Boilerplate null output intent)
+/DestOutputProfile @OBJCVR
+/RegistryName (http://www.color.org)
+>> ]
+>>}
+\egroup
+\catcode`\#=6\catcode`\@=11 \activ@tecustomch@rs
+
+
+
+\catcode"FDEE=1 \catcode"FDEF=2
+\prepusfm
+\def\zcopyright﷮The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain.﷯
+\def\zlicense﷮This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND).﷯
+
+\unprepusfm
+
+%% Advanced TeXpert options
+\def\AfterChapterSpaceFactor{3}
+\def\AfterVerseSpaceFactor{1.8}
+
+\exhyphenpenalty=\hyphenpenalty
+\ifversion{6}{\newparnotestrue}{} % From version6 onwards, we default to newparnotestrue
+\ifversion{10}{}{\GrowUnprintableLimit=0} % From version10 onwards, we default to 2
+
+%\expandafter\def\csname bookend-final\endcsname{
+%\layoutstylebreak
+%\singlecolumn
+%%\pb
+%\zcolophon\csname beenb@dyfalse\endcsname}
+% Looks in local Config folder for ptxprint-mods.tex, and drops back to shared/ptxprint .tex if not found
+%\includeifpresent{../../../shared/ptxprint/Default/ptxprint-mods.tex}% adjust/override setup parameters here
+%\DisableTracing
+
+\defzvar{toctitle}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% all settings need to come before this line %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%% Watermark PDF file or Grid PDF etc. %%%%%
+%\def\MergePDF{""}
+
+%%%%% Front Matter PDF file(s) get included here %%%%%
+\BodyColumns=1     % Temporarily set this to Single Column for the ToC page(s)
+
+\expandafter\font\csname font<AP>\endcsname "Source Code Pro:extend=0.8,color=007f00" at 7pt % AdjustPar
+
+\NoBodytrue
+\addtoinithooks{\relax \tocleaders{\hskip .5pt .\hskip .5pt}{3pt} \relax}
+%\includeifpresent{BSB_Default_JHN_ptxp.toc}
+
+%\diglotfalse
+\StoreAllPeriphstrue\addInt\StoreAllPeriphsfalse
+%\ptxfile{}
+%\preptxfile\prepusfm\id FRT -- toc
+%\is  \ip \ztoc |main\*\ip \postptxfile
+\BodyColumns=2     % But ensure it goes back to the chosen Single/Double setting for the main body text
+\useTOConetrue
+\useTOCtwofalse
+\useTOCthreetrue
+%\GenerateTOC[]{BSB_Default_JHN_ptxp.toc}
+\NoBodyfalse
+
+%%%%% Load Paratext USFM %%%%%
+\XeTeXdefaultencoding "utf-8"
+\def\closeadjlist{\relax}
+\def\closepiclist{\relax}
+\ifdim \pagetotal>0pt \par\vfill\penalty-10000 \fi
+\catcode`\@=11 \need@oddpage{\emptyoutput}\catcode`\@=12
+\edef\oldpageno{\the\pageno}% Just in case the user wants it
+\ifnum\pageno<1 \pageno=1\fi
+%\diglottrue
+\addtoendptxhooks{\zautoBookEndDecoration}
+% job files:
+\PtxFilePath={./}
+\scripturebooktrue
+\par\ifdim\pagetotal>0pt \pagebreak\fi
+\catcode`\@=11 \need@oddpage{\emptyoutput}\catcode`\@=12
+\edef\oldpageno{\the\pageno}% Just in case the user wants it
+\ifnum\pageno<1 \pageno=1\fi
+\lastptxfiletrue
+\ptxfile{44JHNBSB-Default.usfm}
+
+\csname final-extra\endcsname
+%%%%% Back Matter PDF file(s) get included here %%%%%
+
+
+\csname final-afterincludes\endcsname
+%%\inptxfiletrue\zglot|L\*
+%\csname m@kecover\endcsname
+\end

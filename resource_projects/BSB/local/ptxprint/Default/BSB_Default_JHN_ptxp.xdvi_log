@@ -1,0 +1,35 @@
+<FONTMAP:/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map><FONTMAP:/var/lib/texmf/fonts/map/dvipdfmx/updmap/kanjix.map><FONTMAP:/usr/share/texlive/texmf-dist/fonts/map/dvipdfmx/ckx.map>DVI Comment: "date=2026-10-09T10:00:51.896675 ptxprint_version=3.1 run=0"
+BSB_Default_JHN_ptxp.xdv -> /home/mhosken/Work/dev/ptx2pdf/resource_projects/BSB/local/ptxprint/Default/../BSB_Default_JHN_ptxp.pdf
+<AGL:texglyphlist.txt><AGL:pdfglyphlist.txt><AGL:glyphlist.txt>[1</home/mhosken/.fonts/Charis-SemiBold.ttf@14.94pt<NATIVE-FONTMAP:/home/mhosken/.fonts/Charis-SemiBold.ttf/0/H/65536/0/0>(CID:Charis-SemiBold)
+pdf_font>> Type0 font "/home/mhosken/.fonts/Charis-SemiBold.ttf" cmap_id=<Identity-H,0> font_id=</home/mhosken/.fonts/Charis-SemiBold.ttf/0/H/65536/0/0,1>.
+></home/mhosken/.fonts/Charis-SemiBold.ttf@8.97pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-SemiBold.ttf/0/H/65536/0/0" (enc_id=0) found at id=1.
+></home/mhosken/.fonts/Charis-Italic.ttf@8.07pt<NATIVE-FONTMAP:/home/mhosken/.fonts/Charis-Italic.ttf/0/H/65536/0/0>(CID:Charis-Italic)
+pdf_font>> Type0 font "/home/mhosken/.fonts/Charis-Italic.ttf" cmap_id=<Identity-H,0> font_id=</home/mhosken/.fonts/Charis-Italic.ttf/0/H/65536/0/0,3>.
+></home/mhosken/.fonts/Charis-SemiBold.ttf@23.33pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-SemiBold.ttf/0/H/65536/0/0" (enc_id=0) found at id=1.
+></home/mhosken/.fonts/Charis-Regular.ttf@8.97pt<NATIVE-FONTMAP:/home/mhosken/.fonts/Charis-Regular.ttf/0/H/65536/0/0>(CID:Charis-Regular)
+pdf_font>> Type0 font "/home/mhosken/.fonts/Charis-Regular.ttf" cmap_id=<Identity-H,0> font_id=</home/mhosken/.fonts/Charis-Regular.ttf/0/H/65536/0/0,5>.
+></usr/share/texlive/texmf-dist/fonts/truetype/SIL/charissil/CharisSIL-Regular.ttf@8.97pt<NATIVE-FONTMAP:/usr/share/texlive/texmf-dist/fonts/truetype/SIL/charissil/CharisSIL-Regular.ttf/0/H/65536/9830/0>(CID:CharisSIL)
+pdf_font>> Type0 font "/usr/share/texlive/texmf-dist/fonts/truetype/SIL/charissil/CharisSIL-Regular.ttf" cmap_id=<Identity-H,0> font_id=</usr/share/texlive/texmf-dist/fonts/truetype/SIL/charissil/CharisSIL-Regular.ttf/0/H/65536/9830/0,7>.
+></home/mhosken/.fonts/Charis-Regular.ttf@6.72pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-Regular.ttf/0/H/65536/0/0" (enc_id=0) found at id=5.
+></home/mhosken/.fonts/Charis-SemiBold.ttf@7.47pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-SemiBold.ttf/0/H/65536/0/0" (enc_id=0) found at id=1.
+></home/mhosken/.fonts/Charis-Regular.ttf@7.47pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-Regular.ttf/0/H/65536/0/0" (enc_id=0) found at id=5.
+></home/mhosken/.fonts/Charis-Italic.ttf@7.47pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-Italic.ttf/0/H/65536/0/0" (enc_id=0) found at id=3.
+>][2][3][4][5][6][7</home/mhosken/.fonts/Charis-Italic.ttf@5.60pt
+pdf_font>> Font "/home/mhosken/.fonts/Charis-Italic.ttf/0/H/65536/0/0" (enc_id=0) found at id=3.
+>][8][9][10][11][12][13][14][15][16][17][18][19][20][21][22][23][24][25][26][27][28][29][30][31][32][33][34][35][36][37][Type0]
+otf_cmap>> Creating ToUnicode CMap for "/home/mhosken/.fonts/Charis-SemiBold.ttf"...
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "/home/mhosken/.fonts/Charis-Italic.ttf"...
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "/home/mhosken/.fonts/Charis-Regular.ttf"...
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "/usr/share/texlive/texmf-dist/fonts/truetype/SIL/charissil/CharisSIL-Regular.ttf"...
+:/home/mhosken/.fonts/Charis-SemiBold.ttf[CIDFontType2]:/home/mhosken/.fonts/Charis-Italic.ttf[CIDFontType2]:/home/mhosken/.fonts/Charis-Regular.ttf[CIDFontType2]:/usr/share/texlive/texmf-dist/fonts/truetype/SIL/charissil/CharisSIL-Regular.ttf[CIDFontType2]
+Compression saved 725427 bytes
+407015 bytes written
