@@ -8166,6 +8166,12 @@ Thank you,
             self.set("c_colophon", False)
             self.doStatus(_("Colophon updates have also been disabled in 'Layout Only' mode"))
 
+    def _fillBooks(self):
+        """ What a fill works on: the books, or for a module its file, which is filled as one job """
+        if self.get("r_book") == "module":
+            return self.getBooks(files=True)
+        return self.getBooks()
+
     def _onFillPagesClicked(self, resume=False, analyse=False):
         self.saveAdjlists()
         # save shared files once here; the parallel fill workers must not rewrite them
@@ -8197,7 +8203,7 @@ Thank you,
                 cfgid = self.cfgid,
                 timeout = tout,
                 loglevel = int(getattr(logging, args.logging.upper(), args.logging)) if args.logging else None)
-        bks = self.getBooks()
+        bks = self._fillBooks()
         # the window is not modal: the user may change project or config before this finishes
         self._fillTarget = (self.project.prjid, self.cfgid, list(bks))
         self.mprint.submit_fill_jobs(bks, build_params, stop=False)
@@ -8260,7 +8266,7 @@ Thank you,
                 # don't reload, save or print whatever is open now in place of what was filled
                 self.doStatus(_("Finished filling {} ({}): open it and print to see the result").format(target[0], target[1]))
                 return GLib.SOURCE_REMOVE
-            for i, bk in enumerate(self.getBooks()):
+            for i, bk in enumerate(self._fillBooks()):
                 self.adjlists.pop(bk, None)
                 a = self.get_adjlist(bk, save=False)
                 if i == 0:
@@ -8295,18 +8301,29 @@ Thank you,
         dlg = getattr(self, 'bkProgressDlg', None)
         if dlg is None or self.isFilling() or not (force or dlg.window.get_visible()):
             return
-        bks = list(self.getBooks())
+        bks = list(self._fillBooks())
         if bks != list(dlg._cells.keys()):
             dlg.populate(bks, running=False)
 
     def onProgressMonitorToggle(self, widget, *a):
         if self.bkProgressDlg is None:
             self.bkProgressDlg = BookProgressDialog(self.mainapp.win, self)
+        dlg = self.bkProgressDlg
+        if getattr(self, '_relatchingFill', False):
+            return
         if widget.get_active():
             self.refreshFillerBooks(force=True)
-            self.bkProgressDlg.show()
+            dlg.show()
+        elif dlg.window.get_visible() and not dlg.isForeground():
+            # open but behind other windows: the first click brings it forward, the next closes it
+            self._relatchingFill = True
+            try:
+                widget.set_active(True)
+            finally:
+                self._relatchingFill = False
+            dlg.show()
         else:
-            self.bkProgressDlg.hide()
+            dlg.hide()
 
     def onRunTutorial(self, btn):
         GtkTester.tutorialFromUser(self)

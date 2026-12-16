@@ -972,6 +972,14 @@ class TexModel:
                 else:
                     res = mod.doc
                     errors = mod.errorMessages()
+                    # warnings (e.g. a verse letter taken as the whole verse) are advice on the module,
+                    # not failures: log them and say so on the status line, without a dialog every print
+                    warnings = [e for e in errors if e.startswith("Warning:")]
+                    errors = [e for e in errors if not e.startswith("Warning:")]
+                    for w in warnings:
+                        logger.warning(w)
+                    if warnings:
+                        self.printer.onIdle(self.printer.doStatus, _("Module: ") + self._modwarnings(warnings), warning=True)
                     if errors:
                         self.printer.doError("\n".join(errors))
         else:
@@ -981,6 +989,21 @@ class TexModel:
         if not noaction:
             mod.outUsfm(outfpath, version=[3, 1])
         return outfpath
+
+    @staticmethod
+    def _modwarnings(warnings):
+        """ One short line for the module's warnings, with the verse letters that have no
+            paragraph of their own (autosubverse), and so give the whole verse, as one list """
+        noparas, others = [], []
+        for w in warnings:
+            m = regex.match(r"Warning: (\S+ \d+:)\S+ has only .*?, so (\S+) is the whole verse", w)
+            if m:
+                noparas.append(m.group(1) + m.group(2))
+            else:
+                others.append(regex.sub(r"^Warning:\s*", "", w))
+        if noparas:
+            others.insert(0, _("no paragraph for {}").format(", ".join(noparas)))
+        return "; ".join(others)
 
     def runConversion(self, infpath, outdir, noaction=False):
         outfpath = infpath

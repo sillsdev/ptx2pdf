@@ -5,7 +5,7 @@ Displays a per-book progress grid updated in real time from ProgressEvent object
 delivered via the existing multiprocessing.Queue / GLib.io_add_watch infrastructure.
 """
 
-import math, logging, time
+import math, logging, os, time
 from gi.repository import Gtk, Gdk, GLib
 from ptxprint.utils import _
 
@@ -74,6 +74,7 @@ class BookProgressCell:
 
     def __init__(self, bookCode: str, stylep=None):
         self.bookCode = bookCode
+        self.name = os.path.basename(bookCode)      # what is shown: a module is given by its path
         self._hadBadPage = False
         self.firstBadPage = None        # for the end-of-run summary
         self._status = STATUS_PENDING
@@ -89,7 +90,7 @@ class BookProgressCell:
         self._bar = Gtk.ProgressBar()
         self._bar.set_show_text(True)
         self._bar.set_fraction(0.0)
-        self._bar.set_text(f"{bookCode}")
+        self._bar.set_text(self.name)
         self._bar.get_style_context().add_provider(stylep, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         vbox.pack_start(self._bar, False, False, 0)
 
@@ -108,10 +109,10 @@ class BookProgressCell:
 
     def _barText(self, page, total, prefix="pg done"):
         t = str(total) if total is not None else "?"
-        return f"{self.bookCode}  {prefix} {page}/{t}"
+        return f"{self.name}  {prefix} {page}/{t}"
 
     def _barStatusText(self, msg):
-        return f"{self.bookCode}  {msg}"
+        return f"{self.name}  {msg}"
 
     def reset(self):
         """Return cell to pending/grey state for a new job."""
@@ -119,7 +120,7 @@ class BookProgressCell:
         self.firstBadPage = None
         self._total = None
         self._bar.set_fraction(0.0)
-        self._bar.set_text(self.bookCode)
+        self._bar.set_text(self.name)
         self._applyColor(STATUS_PENDING)
 
     def update(self, event):
@@ -204,8 +205,11 @@ class BookProgressDialog:
         self._stopped = False
 
         self.window = Gtk.Window(title=_("PTXprint: Analyse & Fill"))
-        self.window.set_transient_for(parentWindow)
+        # Not transient for the main window: window managers keep a transient window above its
+        # parent, and this one is left open beside the work. It comes forward when a run ends.
         self.window.set_destroy_with_parent(False)
+        self._lostfocus = 0.     # when the window last lost the focus (see isForeground)
+        self.window.connect("focus-out-event", self._onFocusOut)
         # Closing only hides the window, as the Analyse & Fill button does: a run carries on
         self.window.connect("delete-event", self._onClose)
 
@@ -465,6 +469,16 @@ class BookProgressDialog:
     def hide(self):
         self.window.hide()
 
+    def _onFocusOut(self, window, event):
+        self._lostfocus = time.monotonic()
+        return False
+
+    def isForeground(self):
+        """ Whether the window is in front, as far as we can tell: it has the focus, or had it
+            until just now, when a click in the main window (such as on the Analyse & Fill
+            button) took it away. GTK can't tell us whether another window covers it. """
+        return self.window.is_active() or time.monotonic() - self._lostfocus < 1.0
+
     def toggle(self):
         if self.window.get_visible():
             self.hide()
@@ -532,6 +546,12 @@ class BookProgressDialog:
         stopped = self._stopped
         self.setRunning(False)
         self._showSummary(stopped)
+        # bring the results forward, even if the window was closed during the run
+        btn = self.view.builder.get_object("btn_prvAutoFill")
+        if btn is not None and not btn.get_active():
+            btn.set_active(True)        # its handler shows the window
+        else:
+            self.show()
 
     def _showSummary(self, stopped=False):
         """ Replace the idle text with how the run went """
@@ -551,7 +571,7 @@ class BookProgressDialog:
                          + e(_("Right-click a paragraph in the preview to shrink or grow it.")) if done else
                          "<b>" + e(_("No books were analysed.")) + "</b>")
             if failed and not stopped:
-                lines.append(e(_("Failed: {0}").format(", ".join(c.bookCode for c in failed))))
+                lines.append(e(_("Failed: {0}").format(", ".join(c.name for c in failed))))
             self._setInfo("\n".join(lines))
             return
         if stopped:
@@ -563,11 +583,11 @@ class BookProgressDialog:
         else:
             lines.append("<b>" + e(_("{0} of {1} books done.").format(len(done), len(cells))) + "</b>")
         if check:
-            names = ", ".join(c.bookCode + ("" if c.firstBadPage is None else " " + _("(from p.{0})").format(c.firstBadPage))
+            names = ", ".join(c.name + ("" if c.firstBadPage is None else " " + _("(from p.{0})").format(c.firstBadPage))
                               for c in check)
             lines.append(e(_("To check: {0}").format(names)))
         if failed and not stopped:
-            lines.append(e(_("Failed: {0}").format(", ".join(c.bookCode for c in failed))))
+            lines.append(e(_("Failed: {0}").format(", ".join(c.name for c in failed))))
         if check or (failed and not stopped):
             lines.append(e(_("Use the previous/next page-with-issues buttons in the preview to find what needs "
                              "attention, then Resume Fill or adjust those pages by hand.")))

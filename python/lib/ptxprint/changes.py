@@ -240,8 +240,11 @@ def readChanges(fname, bk, passes=None, get_usfm=None, doError=printError, gramm
                     continue
                 try:
                     for r in atref:
-                        if getattr(r.first, 'chapter', None) in (None, 0):
+                        if getattr(r.first, 'chapter', None) is None:
                             atcontexts.append((r.book, None))
+                            continue
+                        elif r.first.chapter == 0:
+                            atcontexts.append((r.book, regex.compiler(r"^.*?(?=\\c\s)", flags=regex.S)))
                             continue
                         for cr in r.allchaps():
                             # each chapter of the reference (not just the first)
