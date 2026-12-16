@@ -1203,6 +1203,11 @@ to block hyphenation.</property>
     <property name="step-increment">0.01</property>
     <property name="page-increment">0.05</property>
   </object>
+  <object class="GtkAdjustment" id="a_styOutlineLevel">
+    <property name="upper">9</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">1</property>
+  </object>
   <object class="GtkAdjustment" id="a_styNoteCallerRaise">
     <property name="lower">-20</property>
     <property name="upper">20</property>
@@ -34176,6 +34181,62 @@ Factor:</property>
                                                           </object>
                                                           <packing>
                                                             <property name="left-attach">2</property>
+                                                            <property name="top-attach">3</property>
+                                                          </packing>
+                                                        </child>
+                                                        <child>
+                                                          <object class="GtkSpinButton" id="s_styOutlineLevel">
+                                                            <property name="name">Styles: PDF outline level</property>
+                                                            <property name="visible">True</property>
+                                                            <property name="can-focus">True</property>
+                                                            <property name="tooltip-text" translatable="yes">Put the start of each paragraph in this style
+(its text up to the first marker) in the PDF
+outline (bookmarks): 1 for the top level, as
+books are, 2 under that, as chapters are, and
+so on. 0 gives no entry.
+
+To have only these entries, and not the books
+and chapters, set No PDF Bookmarks in TeXpert.</property>
+                                                            <property name="halign">start</property>
+                                                            <property name="width-chars">3</property>
+                                                            <property name="text">0</property>
+                                                            <property name="xalign">1</property>
+                                                            <property name="input-purpose">digits</property>
+                                                            <property name="adjustment">a_styOutlineLevel</property>
+                                                            <property name="climb-rate">1</property>
+                                                            <property name="numeric">True</property>
+                                                            <property name="update-policy">if-valid</property>
+                                                          </object>
+                                                          <packing>
+                                                            <property name="left-attach">4</property>
+                                                            <property name="top-attach">3</property>
+                                                          </packing>
+                                                        </child>
+                                                        <child>
+                                                          <object class="GtkEventBox">
+                                                            <property name="visible">True</property>
+                                                            <property name="can-focus">False</property>
+                                                            <signal name="button-release-event" handler="resetParam" swapped="no"/>
+                                                            <child>
+                                                            <object class="GtkLabel" id="l_styOutlineLevel">
+                                                            <property name="visible">True</property>
+                                                            <property name="can-focus">False</property>
+                                                            <property name="tooltip-text" translatable="yes">Put the start of each paragraph in this style
+(its text up to the first marker) in the PDF
+outline (bookmarks): 1 for the top level, as
+books are, 2 under that, as chapters are, and
+so on. 0 gives no entry.
+
+To have only these entries, and not the books
+and chapters, set No PDF Bookmarks in TeXpert.</property>
+                                                            <property name="halign">end</property>
+                                                            <property name="label" translatable="yes">PDF Outline Level:</property>
+                                                            <property name="justify">right</property>
+                                                            </object>
+                                                            </child>
+                                                          </object>
+                                                          <packing>
+                                                            <property name="left-attach">3</property>
                                                             <property name="top-attach">3</property>
                                                           </packing>
                                                         </child>

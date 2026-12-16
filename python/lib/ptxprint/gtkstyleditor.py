@@ -32,6 +32,7 @@ stylemap = {
     'SpaceBefore':  ('s_stySpaceBefore',    'l_stySpaceBefore', 0, None, None),
     'SpaceAfter':   ('s_stySpaceAfter',     'l_stySpaceAfter',  0, None, None),
     'NonJustifiedFill':  ("s_styNonJustifiedFill", "l_styNonJustifiedFill", 0.25, None, None),
+    'OutlineLevel': ('s_styOutlineLevel',   'l_styOutlineLevel', 0, None, None),
     'CallerStyle':  ('t_styCallerStyle',    'l_styCallerStyle', '', None, None),
     'NoteCallerStyle': ('t_styNoteCallerStyle', 'l_styNoteCallerStyle', '', None, None),
     'NoteBlendInto': ('t_NoteBlendInto',    'l_NoteBlendInto',  '', None, None),

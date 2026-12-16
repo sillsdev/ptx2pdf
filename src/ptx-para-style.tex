@@ -642,6 +642,7 @@
 \def\lastp@rclass{}% What was the last paragraph type? 
 \def\@p@rstyled@mp#1#2{\@p@rstyle{#1}}
 \def\@p@rstyle#1{%
+ \let\@ftrp@rstyle\relax
  \global\let\oldm@rker\m@rker
  \trace{H}{Starting par style #1 and ending the previous}%
  \endlastp@rstyle{#1}% This sets / unsets n@npublishable
@@ -802,7 +803,8 @@
     \global\b@xedparstyletrue\else\global\b@xedparstylefalse\fi
   \p@rstyle@everypar{#1}%
   \traceifcheck{p@rstyle}%
- \fi}
+  \let\@ftrp@rstyle\outl@nestart
+ \fi\@ftrp@rstyle}
 %+cpar_parstyle_start
 
 %Some user-supplied code may cause unwanted side-effects, e.g. to newch@rstyle 
@@ -1124,6 +1126,32 @@
 
 \newif\ifrefbookmarks
 %-cpar_pdfchaptermark
+
+%+cpar_outlinelevel
+% \OutlineLevel n in a paragraph style puts the text at the start of each of its paragraphs (up to
+% the first marker) in the PDF outline at level n: 1 is the top level (where books go), 2 that of
+% chapters, and so on; 0 (or none) gives no entry. In a diglot only the bookmark column's count.
+% These entries are not \DropActions' book and chapter ones, so they can replace them.
+\newcount\outl@nenum
+\def\outl@nestart{\let\n@xt\relax
+  \getp@ram{outlinelevel}{\m@rker}{\styst@k}%
+  \ifx\p@ram\relax\else\ifnum 0\p@ram>0
+    \xdef\outl@nelevel{\the\numexpr\p@ram-1\relax}%
+    \let\n@xt\outl@negrab
+    \ifdiglot\ifx\c@rrdstat\PDFBookMarkColumn\else\let\n@xt\relax\fi\fi
+  \fi\fi
+  \n@xt}
+\def\outl@negrab{\bgroup\gr@btoks{}\let\aftergr@b\outl@negot\gr@btomacro}
+% the text is grabbed in a group (for its catcodes), then given back to be typeset outside it
+\def\outl@negot#1{\gdef\outl@netext{#1}\egroup\outl@nemake}
+\def\outl@nemake{\ifx\outl@netext\empty\else
+    \leavevmode % the paragraph starts here: its destination is in it, not before it in the page
+    \global\advance\outl@nenum by 1
+    \trace{H}{outline entry \the\outl@nenum\space at level \outl@nelevel: \outl@netext}%
+    % detokenized: active characters, such as ( in some scripts' setups, are just characters in a title
+    \bgroup\liter@lspecials\pdf@utline{outline.\the\outl@nenum}{\detokenize\x@{\outl@netext}}{\outl@nelevel}\egroup
+  \fi\outl@netext}
+%-cpar_outlinelevel
 
 %+cpar_initparlocs
 \newwrite\p@rlocs

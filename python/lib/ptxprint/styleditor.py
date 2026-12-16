@@ -89,7 +89,7 @@ mkrexceptions = {k.lower().title(): k for k in ('BaseLine', 'TextType', 'TextPro
                 'BoxVPadding', 'BoxHPadding',
                 'BorderTMargin', 'BorderBMargin', 'BorderLMargin', 'BorderRMargin', 
                 'BorderMargin', 'BorderVMargin', 'BorderHMargin', 
-                'BorderStyle', 'BorderStyleExtra', 'BorderRef', 'NonJustifiedFill',
+                'BorderStyle', 'BorderStyleExtra', 'BorderRef', 'NonJustifiedFill', 'OutlineLevel',
                 'SidebarGridding','SpaceBeside', 'VerticalAlign',
                 'BorderPatternLeft','BorderPatternRight', 'BorderPatternTop','BorderPatternBot','OrnamentScaleRef',
                 'ShadowColour', 'ShadowColor', 'OutlineColour', 'OutlineColor', 'SpaceBetween',
@@ -162,6 +162,18 @@ def fromFloat(self, s, mrk=None, model=None):
 
 def toFloat(self, v, mrk=None, model=None, parm=None):
     return f2s(float(v))
+
+def fromInt(self, s, mrk=None, model=None):
+    if isinstance(s, (int, float)):
+        return int(s)
+    s = re.sub(r'\s*#.*$', '', s)
+    try:
+        return int(float(s))
+    except (ValueError, TypeError):
+        return 0
+
+def toInt(self, v, mrk=None, model=None, parm=None):
+    return str(int(round(float(v))))
 
 def from12(self, s, mrk=None, model=None):
     if isinstance(s, float):
@@ -293,6 +305,7 @@ _fieldmap = {
     'leftmargin':       (fromFloat, toFloat, 0.),
     'rightmargin':      (fromFloat, toFloat, 0.),
     'nonjustifiedfill': (fromFloat, toFloat, 0.25),
+    'outlinelevel':     (fromInt, toInt, 0),
     'linespacing':      (fromFloat, toFloat, 1.),
     'raise':            (asFloatPts, toFloatPts, 0.),
     'baseline':         (asFloatPts, toFloatPts, None),
