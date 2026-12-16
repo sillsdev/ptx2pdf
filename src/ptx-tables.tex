@@ -299,8 +299,9 @@
     \end@llpoppedstyles{\ss@Tbl*}%
     \doingt@blefalse
     \egroup
-    \let\tablecategory\empty
+    \let\tablecategory\k@pttablecategory % empty, except through a \ztoc whose headings split it into tables
   \fi}
+\let\k@pttablecategory\empty
 
 \let\zendtable\endt@ble
 
@@ -312,7 +313,9 @@
   % (b) calculate exc@ss width of the remaining columns
   % (c) calculate sp@re width available from the narrow ones
   % (d) distribute this in proportion to the relative exc@ss of each
-  \sp@re=0pt \exc@ss=0pt
+  % But if any column has a fixed width (its SpaceBefore), the others share what is
+  % left of the row, in proportion to their natural widths, so the table fills the row.
+  \sp@re=0pt \exc@ss=0pt \fixedw@dth=0pt \freen@tural=0pt
   \thr@shold=\hsize
   \getp@ram{leftmargin}{tr}{\styst@k}\ifx\p@ram\relax\else\advance\thr@shold by -\p@ram\IndentUnit\fi 
   \getp@ram{rightmargin}{tr}{\styst@k}\ifx\p@ram\relax\else\advance\thr@shold by -\p@ram\IndentUnit\fi 
@@ -321,8 +324,16 @@
   \f@reachcol{%
     \edef\tc@l{tc\the\@col}%
     \getp@ram{spacebefore}{\tc@l}{\tc@l+\styst@k}% abuse spacebefore as fixed column width
+    \ifx\p@ram\relax\edef\tc@l{tcr\the\@col}\getp@ram{spacebefore}{\tc@l}{\tc@l+\styst@k}\fi % or that of a right
+    \ifx\p@ram\relax\edef\tc@l{tcc\the\@col}\getp@ram{spacebefore}{\tc@l}{\tc@l+\styst@k}\fi % or centred column
     \ifx\p@ram\relax\c@rrentcolwidth=-1sp \else\ifdim\p@ram\textwidth=0pt \c@rrentcolwidth=-1sp \else\c@rrentcolwidth=\p@ram\textwidth\divide\c@rrentcolwidth 12\trace{t}{width=\the\c@rrentcolwidth}\fi\fi
-    \ifdim\wd\c@rrentcolbox>\thr@shold
+    \ifdim\c@rrentcolwidth=-1sp\relax\ifdim\wd\c@rrentcolbox>\thr@shold\relax\temptrue\else\tempfalse\fi
+    \else\tempfalse\fi % a fixed width column wraps to it, whatever its width
+    \ifdim\c@rrentcolwidth=-1sp\relax\advance\freen@tural by \wd\c@rrentcolbox
+      \x@\let\csname fixedcol-\the\@col\endcsname\relax
+    \else\advance\fixedw@dth by \c@rrentcolwidth
+      \x@\let\csname fixedcol-\the\@col\endcsname\empty\fi
+    \iftemp
       \trace{t}{Adding \the\wd\c@rrentcolbox \space to excess (\the\exc@ss)}%
       \advance\exc@ss by \wd\c@rrentcolbox \advance\exc@ss by -\thr@shold
     \else
@@ -340,9 +351,19 @@
       \advance\sp@re by \thr@shold \advance\sp@re by -\c@rrentcolwidth
     \fi
   }%
-  \trace{t}{thr@shold=\the\thr@shold, exc@ss=\the\exc@ss, sp@re=\the\sp@re}%
+  \trace{t}{thr@shold=\the\thr@shold, exc@ss=\the\exc@ss, sp@re=\the\sp@re, fixed=\the\fixedw@dth, free=\the\freen@tural}%
+  \tempfalse
+  \ifdim\fixedw@dth>0pt \ifdim\freen@tural>0pt
+    \fr@ewidth=\thr@shold \multiply\fr@ewidth by \maxtablec@l \advance\fr@ewidth by -\fixedw@dth
+    \ifdim\fr@ewidth>0pt \temptrue\fi
+  \fi\fi
+  \iftemp\fr@ecolstrue\else\fr@ecolsfalse\fi
   \f@reachcol{%
-    \ifdim\c@rrentcolwidth=-1sp
+    \iffr@ecols % share what the fixed width columns leave
+      \x@\ifx\csname fixedcol-\the\@col\endcsname\relax
+        \c@rrentcolwidth=\numexpr\wd\c@rrentcolbox*\fr@ewidth/\freen@tural\relax sp
+      \fi
+    \else\ifdim\c@rrentcolwidth=-1sp
       \ifdim\exc@ss>\sp@re % we have to wrap at least one column
         \c@rrentcolwidth=\wd\c@rrentcolbox \advance\c@rrentcolwidth by -\thr@shold
         \ifdim\c@rrentcolwidth>819pt \tempfalse\message{Table column overflow, reducing resolution}\else\temptrue\fi
@@ -354,7 +375,7 @@
       \else % there was enough sp@re, just give columns their desired width
         \c@rrentcolwidth=\wd\c@rrentcolbox
       \fi
-    \fi
+    \fi\fi
     \trace{t}{Table col width for \the\@col: \the\c@rrentcolwidth}%
   }%
 %  \f@reachcol{%
@@ -404,6 +425,8 @@
 }
 \newcount\linec@unt \newcount\lct@mp
 \newdimen\sp@re \newdimen\exc@ss \newdimen\thr@shold
+\newdimen\fixedw@dth \newdimen\freen@tural \newdimen\fr@ewidth
+\newif\iffr@ecols
 
 \def\@LOOP #1\@REPEAT{\gdef\@BODY{#1}\@ITERATE}
 \def\@ITERATE{\@BODY \global\let\@NEXT\@ITERATE

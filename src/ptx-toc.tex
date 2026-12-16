@@ -52,12 +52,41 @@
 \DefineListOf{TAB}{List of Tables}{lot}
 \DefineListOf{PRAY}{List of Prayers}{lot}
 
+% \znewlist|type="TYPE" lists="TYPEref TYPEalpha" category="lot"\*: the lists made from
+% list TYPE, each TYPE and how it is sorted: ref (by the scripture reference a title starts
+% with, under book headings) or alpha. TYPE and its lists are set as tables of category
+% (cat:CATEGORY|tc1 etc.), by default lot. The lists are written to the .lot (or .toc) as
+% \ListsOf{TYPE}{lists}, for ptxprint to make them, and \ztoc|TYPEref\* sets one.
+\def\ListsOf#1#2{}
+\x@\def\csname MS:znewlist\endcsname{{%
+  \get@ttribute{type}%
+  \ifx\attr@b\relax\msg{znewlist: no type given}\else
+    \let\@@type\attr@b
+    \get@ttribute{category}%
+    \ifx\attr@b\relax\def\@@cat{lot}\else\let\@@cat\attr@b\fi
+    \x@\xdef\csname l@t-\@@type-tabsty\endcsname{\@@cat}%
+    \get@ttribute{lists}%
+    \ifx\attr@b\relax\else
+      \x@\xdef\csname l@t-\@@type-lists\endcsname{\attr@b}%
+      \edef\n@xt{\noexpand\n@wlists\attr@b\space\noexpand\E}\n@xt
+    \fi
+  \fi
+}}
+\def\n@wlists#1 #2\E{\def\t@mp{#1}\ifx\t@mp\empty\else
+    \x@\xdef\csname l@t-#1-tabsty\endcsname{\@@cat}\fi
+  \def\t@mp{#2}\ifx\t@mp\empty\else\n@wlists#2\E\fi}
+
+% \zlistentry|type="TYPE" title="text" extra="text"\*: an entry in list TYPE (default TAB).
+% extra, if given, is a second column, between the title and the page number.
+\let\l@textra\empty
 \x@\def\csname MS:zlistentry\endcsname{{%
   \get@ttribute{type}%
   \def\@@type{TAB}%
   \ifx\attr@b\relax\else\x@\uppercase{\x@\def\x@\@@type\x@{\attr@b}}\fi
   \get@ttribute{title}%
   \ifx\attr@b\relax\def\@@title{}\else\let\@@title\attr@b\fi
+  \get@ttribute{extra}%
+  \ifx\attr@b\relax\else\let\l@textra\attr@b\fi
   \makel@tline{\@@type}{\@@title}%
 }}
 
@@ -161,7 +190,11 @@
 \gdef\makel@tline#1#2[%
   %\ifx\l@tfilename\empty\else\ifnolotwrite\else
     \begingroup
-      \edef\tmp[\string\@@lotentry{#1}{\id@@@\c@rrdstat}{#2}]%
+      \ifx\l@textra\empty
+        \edef\tmp[\string\@@lotentry{#1}{\id@@@\c@rrdstat}{#2}]%
+      \else   % a 5 argument form, so that parlocs files from before extra still read
+        \edef\tmp[\string\@@lotentryx{#1}{\id@@@\c@rrdstat}{#2}{\l@textra}]%
+      \fi
       \x@\x@\x@\def\x@\x@\x@\tmp\x@\x@\x@[\x@\detokenize\x@[\tmp ]]%
       \x@\def\x@\l@tline\x@[\tmp{\the\pageno }]%
       \trace[t][\l@tline]\x@\write\x@\p@rlocs\x@[\l@tline]%
@@ -237,10 +270,10 @@
 \def\d@ftocx#1#2{\should@xist{cat:toc|}{#1\ifdiglot\c@rrdstat\fi}\expandafter\xdef\csname cat:toc|#1\ifdiglot\c@rrdstat\fi\endcsname{#2}}
 \def\defTOC#1#2{%
   \gdef\int@c{#1}%
-  \ifRTL\x@\def\csname ms:ztoc=#1\endcsname{\ifcsname l@t-#1-tabsty\endcsname \def\tablecategory{\csname l@t-#1-tabsty\endcsname}\else\def\tablecategory{toc}\fi%
-    \TOCRTLtrue\gentoche@dfoot\global\keeptriggertrue \toch@ad \tocb@fore #2\tocaft@r \tocf@@t \endt@ble\global\let\tocf@@t\empty\global\let\tocaft@r\empty\let\tablecategory\empty}%
-  \else\x@\def\csname ms:ztoc=#1\endcsname{\ifcsname l@t-#1-tabsty\endcsname \def\tablecategory{\csname l@t-#1-tabsty\endcsname}\else\def\tablecategory{toc}\fi%
-    \TOCRTLfalse\gentoche@dfoot\global\keeptriggertrue \toch@ad \tocb@fore #2\tocaft@r \tocf@@t \endt@ble\global\let\tocf@@t\empty\global\let\tocaft@r\empty}%
+  \ifRTL\x@\def\csname ms:ztoc=#1\endcsname{\ifcsname l@t-#1-tabsty\endcsname \edef\tablecategory{\csname l@t-#1-tabsty\endcsname}\else\def\tablecategory{toc}\fi\let\k@pttablecategory\tablecategory%
+    \TOCRTLtrue\gentoche@dfoot\global\keeptriggertrue \toch@ad \tocb@fore #2\tocaft@r \tocf@@t \let\k@pttablecategory\empty\endt@ble\global\let\tocf@@t\empty\global\let\tocaft@r\empty\let\tablecategory\empty}%
+  \else\x@\def\csname ms:ztoc=#1\endcsname{\ifcsname l@t-#1-tabsty\endcsname \edef\tablecategory{\csname l@t-#1-tabsty\endcsname}\else\def\tablecategory{toc}\fi\let\k@pttablecategory\tablecategory%
+    \TOCRTLfalse\gentoche@dfoot\global\keeptriggertrue \toch@ad \tocb@fore #2\tocaft@r \tocf@@t \let\k@pttablecategory\empty\endt@ble\global\let\tocf@@t\empty\global\let\tocaft@r\empty}%
   \fi}
 
 \def\ztocafter#1\ztocafter*{\x@\gdef\x@\tocaft@r\x@{\tocaft@r #1}}
@@ -309,6 +342,16 @@
   \x@\addto@macro\csname L@T#1\x@\endcsname\x@{\detokenize{\doTOCline{#2}{#3}{}{}{#4}}^^J}%
   \catcode`\%=\tmpc@tc
 }
+% \@@lotentryx{type}{id}{title}{extra}{page}: an entry with a second column
+\def\@@lotentryx{\edef\tmpc@tc{\the\catcode`\%}\catcode`\%=12
+  \@@@lotentryx}
+\def\@@@lotentryx#1#2#3#4#5{\ifcsname L@T#1\endcsname \else
+    \addto@macro\l@tcategories{#1,}%
+    \x@\def\csname L@T#1\endcsname{}%
+  \fi
+  \x@\addto@macro\csname L@T#1\x@\endcsname\x@{\detokenize{\doTOCline{#2}{#3}{#4}{}{#5}}^^J}%
+  \catcode`\%=\tmpc@tc
+}
 \def\writel@t#1{%
   \ifx\l@tcategories\empty\else
     \trace{t}{Writing to #1 (\l@tcategories)}%
@@ -322,6 +365,9 @@
 \def\@writel@t#1\E{%
   \trace{t}{Writing list of things #1}%
   \newlinechar=`\^^J
+  \ifcsname l@t-#1-lists\endcsname
+    \immediate\write\l@tdest{\string\ListsOf{#1}{\csname l@t-#1-lists\endcsname}}%
+  \fi
   \immediate\write\l@tdest{\string\defTOC{#1}{\pct@Ltr \ifcsname l@t-#1-name\endcsname \csname l@t-#1-name\endcsname\fi^^J%
     \csname L@T#1\endcsname}%
   }%

@@ -21,7 +21,7 @@ from ptxprint.pdf.procpdf import procpdf
 from ptxprint.pdfrw import PdfReader, PdfWriter
 from ptxprint.pdfrw.errors import PdfError, log
 from ptxprint.pdfrw.objects import PdfDict, PdfString, PdfArray, PdfName, IndirectPdfDict, PdfObject
-from ptxprint.toc import TOC, generateTex
+from ptxprint.toc import TOC, ListsOfThings, generateTex
 from ptxprint.marginnotes import tidymarginnotes
 from ptxprint.unicode.ducet import tailored
 from usfmtc.reference import RefList
@@ -682,6 +682,14 @@ class RunJob:
     def processxdv(self, inxdv, outxdv):
         procxdv(inxdv, outxdv)
 
+    def _runTocChanges(self, passname, bk, dat):
+        """ Runs the changes.txt rules after sections(toc) or sections(lot) over the
+            generated (sorted) contents or lists of things, dat, for bk (TOC or LOT) """
+        changes = getattr(self.info, 'changes', None) or {}
+        if not len(changes.get(passname, [])):
+            return dat
+        return runChanges(changes[passname], bk, dat)
+
     def run_xetex(self, outfname, pdffile):
         numruns = 0
         cachedata = {}
@@ -715,10 +723,16 @@ class RunJob:
         def cmpdat(data, datb):
             return data == datb
 
+        def cmpnocomments(data, datb):      # e.g. the .lot, which starts with when it was made
+            def strip(d):
+                return [l for l in (d or "").splitlines() if not l.startswith("%")]
+            return strip(data) == strip(datb)
+
         cacheexts = {"toc":          (_("table of contents"), True, cmpdat), 
                      "picpages":     (_("image copyrights"), False, cmpdat), 
                      "parlocs":      (_("chapter positions"), True, cmptexfiles),
-                     "marginnotes":  (_("margin note positions"), True, cmptexfiles)}
+                     "marginnotes":  (_("margin note positions"), True, cmptexfiles),
+                     "lot":          (_("lists of things"), True, cmpnocomments)}
 
         marginnotesfname = os.path.join(self.tmpdir, swapext(outfname, ext=".tex", withext=".marginnotes"))
         if os.path.exists(marginnotesfname):
@@ -733,8 +747,8 @@ class RunJob:
                         logger.warning(f"Cannot delete marginnotes file — still locked, skipping: {marginnotesfname}")
         for a in cacheexts.keys():
             fpath = os.path.join(self.tmpdir, swapext(outfname, ext=".tex", withext="."+a))
-            if a == "toc":
-                # after each run the .toc is rewritten (sorted, with variants): what XeTeX wrote is
+            if a in ("toc", "lot"):
+                # after each run the .toc (and .lot) is rewritten (sorted, with variants): what XeTeX wrote is
                 # kept as _org, and that is what the next run's .toc must be compared with
                 orgpath = swapext(fpath, withpref="_org")
                 if os.path.exists(orgpath):
@@ -833,8 +847,26 @@ class RunJob:
                 copyfile(tocfname, swapext(tocfname, withpref="_org"))
                 toc = TOC(tocfname)
                 newtoc = generateTex(toc.createtocvariants(bklist, ducet=ducet))
+                lots = ListsOfThings(tocfname)     # TeX writes the lists of things here when there is a TOC
+                if len(lots):
+                    newtoc += "\n" + self._runTocChanges("lot", "LOT",
+                                    lots.generateTex(self.printer.ptsettings, ducet=ducet))
+                newtoc = self._runTocChanges("toc", "TOC", newtoc)     # over all of it, lists included
                 with open(tocfname, "w", encoding="utf-8") as outf:
                     outf.write(newtoc)
+            lotfname = os.path.join(self.tmpdir, swapext(outfname, ext=".tex", withext=".lot"))
+            if os.path.exists(lotfname):           # and here when there isn't
+                lots = ListsOfThings(lotfname)
+                if len(lots):
+                    copyfile(lotfname, swapext(lotfname, withpref="_org"))    # for the rerun test
+                    tailoring = self.printer.ptsettings.getCollation()
+                    ducet = tailored(tailoring.text) if tailoring else None
+                    with open(lotfname, encoding="utf-8") as inf:
+                        firstline = inf.readline()
+                    with open(lotfname, "w", encoding="utf-8") as outf:
+                        outf.write(firstline if firstline.startswith("%") else "")
+                        outf.write(self._runTocChanges("lot", "LOT",
+                                    lots.generateTex(self.printer.ptsettings, ducet=ducet)) + "\n")
             if not rererun:
                 break
         else:

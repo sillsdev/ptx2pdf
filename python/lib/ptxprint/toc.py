@@ -32,6 +32,141 @@ def generateTex(alltocs):
         res.append("}")
     return "\n".join(res)
 
+_lotblockre = re.compile(r"\\defTOC\{([^}]*)\}\{(.*)$")
+_lotlinere = re.compile(r"\\doTOCline\s*\{(.*)\}\{(.*)\}\{(.*)\}\{(.*)\}\{(.*)\}")
+_listsofre = re.compile(r"\\ListsOf\{([^}]*)\}\{([^}]*)\}")
+_lotsorts = ("ref", "alpha")
+_bkcodes = {v: k for k, v in _allbkmap.items()}
+
+class ListsOfThings:
+    """ The lists of things (\\defTOC{TYPE} blocks other than main) of a .lot or .toc file.
+        Each list is kept in page order, as TeX wrote it, and \\ListsOf{TYPE}{lists} (from
+        \\znewlist) asks for lists sorted from it, each TYPE and its sort: TYPEref, by the
+        scripture reference each title starts with, or TYPEalpha, by title. """
+
+    def __init__(self, infname=None, lines=None):
+        self.lists = {}         # type -> (header text, [entries]); each entry is the 5 fields
+        self.sorted = {}        # type -> [names of the lists to sort from it]
+        if lines is None:
+            with open(infname, encoding="utf-8") as inf:
+                lines = inf.readlines()
+        curr = None
+        for l in lines:
+            if curr is None:
+                m = _listsofre.match(l)
+                if m:
+                    self.sorted[m.group(1)] = m.group(2).split()
+                    continue
+                m = _lotblockre.match(l)
+                if m and m.group(1) != "main":
+                    curr = []
+                    self.lists[m.group(1)] = (m.group(2).rstrip(), curr)
+            elif l.startswith("}"):
+                curr = None
+            else:
+                m = _lotlinere.match(l)
+                if m:
+                    curr.append(list(m.groups()))
+        # what an earlier pass added, should TeX not have rewritten the file since
+        for v in self.sorted.values():
+            for k in v:
+                self.lists.pop(k, None)
+
+    def __len__(self):
+        return len(self.lists)
+
+    def variants(self, ptsettings=None, ducet=None):
+        """ Each list, with its variants, as type -> (header, entries). An entry is its 5
+            fields, or a line of TeX: TYPEref has \\s with the book's (short) name before
+            each book's entries, which a sections(lot) changes.txt pass can change.
+            ptsettings (the project's ParatextSettings) gives the book names. """
+        refkey = makeRefKey(ptsettings)
+        def alphakey(txt):
+            # numbers in order of value; (0, n) and (1, key) so that the two never meet
+            return [(0, int(c)) if c.isdigit() else (1, get_sortkey(c, variable=SHIFTTRIM, ducet=ducet))
+                        for c in re.split(r'(\d+)', txt) if c]
+        def byref(order):
+            refs = []
+            lastbk = None
+            for i, e in sorted(order, key=lambda x: refkey(x[1][1]) + (x[0],)):
+                bk = _bkcodes.get(refkey(e[1])[0], None)
+                if bk is not None and bk != lastbk:
+                    refs.append("\\s " + (ptsettings.getLocalBook(bk, 1) if ptsettings is not None else bk))
+                lastbk = bk
+                if bk is not None:      # the heading gives the book: the row needs only ch:v
+                    e = list(e)
+                    e[1] = refkey.rest(e[1])
+                refs.append(e)
+            return refs
+        def byalpha(order):
+            return [e for i, e in sorted(order, key=lambda x: (alphakey(x[1][1]), x[0]))]
+        sorts = {"ref": byref, "alpha": byalpha}
+        res = {}
+        for k, (hdr, entries) in self.lists.items():
+            entries = fillEmpties([e[:] for e in entries])
+            res[k] = (hdr, entries)
+            order = list(enumerate(entries))
+            for n in self.sorted.get(k, []):
+                s = n[len(k):] if n.startswith(k) else None
+                if s not in sorts:
+                    logger.warning(f"List {n} from {k}: not {k} followed by one of {', '.join(sorts)}")
+                    continue
+                res[n] = (hdr, sorts[s](order))
+        return res
+
+    def generateTex(self, ptsettings=None, ducet=None):
+        res = []
+        for k, (hdr, entries) in self.variants(ptsettings, ducet).items():
+            if k in self.sorted:
+                res.append(r"\ListsOf{{{}}}{{{}}}".format(k, " ".join(self.sorted[k])))
+            res.append(r"\defTOC{{{}}}{{{}".format(k, hdr))
+            for e in entries:
+                if isinstance(e, str):
+                    res.append(e)
+                else:
+                    res.append(r"\doTOCline"+"".join("{"+s+"}" for s in e))
+            res.append("}")
+        return "\n".join(res)
+
+def makeRefKey(ptsettings=None):
+    """ A function giving the sort key of a title that starts with a scripture reference:
+        (canonical book order, chapter, verse), or one that sorts last when it doesn't.
+        The book may be its code or any of its names in ptsettings (long, short or
+        abbreviation), or the start of one (Psalm for Psalms). The project's reference
+        parser is not used, as its names end at their first space (1 Samuel). """
+    names = {}
+    for bk in _allbkmap.keys():
+        names[bk.lower()] = bk
+        if ptsettings is not None:
+            for level in range(3):
+                s = ptsettings.getLocalBook(bk, level)
+                if s:
+                    names.setdefault(re.sub(r"\s+", " ", s.strip().lower()), bk)
+    def findbook(s):
+        s = re.sub(r"\s+", " ", s.strip().lower())
+        if s in names:
+            return names[s]
+        # else the shortest name it starts: Psalm is Psalms, not Psalm 151 or Psalms of Solomon
+        found = sorted((len(k), v) for k, v in names.items() if k.startswith(s))
+        return found[0][1] if found else None
+    refre = re.compile(r"^\s*(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?")
+    def refkey(txt):
+        m = refre.match(txt)
+        if m:
+            bk = findbook(m.group(1))
+            if bk is not None:
+                return (_allbkmap.get(bk, 999), int(m.group(2)), int(m.group(3) or 0))
+        return (1000, 0, 0)
+    def rest(txt):
+        """ The title without its book name: Psalm 23:1-3 is 23:1-3, with a zero width
+            space (a possible break) after each , and ; to let a long one wrap in its column """
+        m = refre.match(txt)
+        if not m or findbook(m.group(1)) is None:
+            return txt
+        return re.sub(r"([,;])", "\\1\u200B", txt[m.start(2):])
+    refkey.rest = rest
+    return refkey
+
 class TOC:
     def __init__(self, infname):
         mode = 0
@@ -83,14 +218,18 @@ class TOC:
         return res
 
     def fillEmpties(self, ttoc):
-        if len(ttoc):
-            tcols = [False] * len(ttoc[0])
-            for t in ttoc:
-                for i, e in enumerate(t):
-                    if len(e):
-                        tcols[i] = True
-            for t in ttoc:
-                for i, e in enumerate(t):
-                    if not len(e) and tcols[i]:
-                        t[i] = "\\kern-3pt"
-        return ttoc
+        return fillEmpties(ttoc)
+
+def fillEmpties(ttoc):
+    """ Puts a small negative kern in the empty cells of a column some entries use """
+    if len(ttoc):
+        tcols = [False] * len(ttoc[0])
+        for t in ttoc:
+            for i, e in enumerate(t):
+                if len(e):
+                    tcols[i] = True
+        for t in ttoc:
+            for i, e in enumerate(t):
+                if not len(e) and tcols[i]:
+                    t[i] = "\\kern-3pt"
+    return ttoc

@@ -694,6 +694,11 @@
 \StyleType Standalone
 \mrktype barems
 
+\Marker threecolumns
+\Name threecolumns - Switch to three columns (until the next change of title, intro or body)
+\StyleType Standalone
+\mrktype barems
+
 \Marker zfooter
 \Name zfooter - File - Header
 \Description Running footer styling for a book (basic) if different to running header
@@ -1442,7 +1447,14 @@
 \mrktype milestone
 \OccursUnder c periph esb id v
 \StyleType Milestone
-\Attributes type text
+\Attributes type title? extra?
+
+\Marker znewlist
+\Name znewlist - Milestones - The sorted lists made from a List of Things, and their table category
+\mrktype milestone
+\OccursUnder c periph esb id v
+\StyleType Milestone
+\Attributes type lists? category?
 
 
 \Marker cat:coverfront|mt1
