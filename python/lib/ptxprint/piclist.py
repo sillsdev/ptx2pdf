@@ -375,7 +375,7 @@ class Picture:
             return
         nB = newBase(self.get('src', ""))
         if not nB:
-            logger.warn(f"src missing: {self.fields}")
+            logger.warning(f"src missing: {self.fields}")
         if 'srcpath' not in self:
             return
         fpath = self['srcpath']

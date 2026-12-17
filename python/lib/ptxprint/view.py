@@ -1687,7 +1687,7 @@ class ViewModel:
                             logger.info(f"Deleting bogus .adj file: {file_path}")
                             os.remove(file_path)
                 except Exception as e:
-                    logger.warn(f"Error testing/deleting adj file: {file_path}: {e}")
+                    logger.warning(f"Error testing/deleting adj file: {file_path}: {e}")
 
     def localiseConfig(self, config):
         for a in ("header/hdrleft", "header/hdrcenter", "header/hdrright", "footer/ftrcenter"):

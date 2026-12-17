@@ -876,7 +876,7 @@ class RunJob:
         rerunnable = set([v[0] for v in cacheexts.values() if v[1]])
         if self.maxRuns > 1 and numruns >= self.maxRuns and not self.res \
                 and (rererun or rerunnable.intersection(self.rerunReasons)):
-            logger.warn(f"Typesetting did not converge after {numruns} passes: {', '.join(self.rerunReasons)}")
+            logger.warning(f"Typesetting did not converge after {numruns} passes: {', '.join(self.rerunReasons)}")
             # lack of convergence is not an error
         if not self.res and not self.nopdf:
             self.printer.incrementProgress(stage="xp")
@@ -1100,7 +1100,7 @@ class RunJob:
                 os.remove(reportf)
             s = traceback.format_exc()
             s += "\n{}: {}".format(type(e), str(e))
-            logger.warn(f"During report generation this error occurred:\n{s}")
+            logger.warning(f"During report generation this error occurred:\n{s}")
         finally:
             r.close()       # or every later print's log lines go to this report too
         logger.debug("done_job: Finishing thread")

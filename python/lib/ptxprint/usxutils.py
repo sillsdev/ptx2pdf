@@ -30,7 +30,7 @@ _occurstypes = {
     'header': 'id',
 }
 
-_typetypes = {      # type: (type, StyleType, TextType, startswith)
+_typetypes = {      # type -> (type, StyleType, TextType, startswith)
     'footnote': (None, 'note', 'NoteText', None),     # any note (\StyleType Note), wherever it occurs
     'introduction': ('header', 'paragraph', 'other', "i"),
     'list': ('versepara', 'paragraph', 'VerseText', "l"),
@@ -358,7 +358,7 @@ class UsfmCollection:
                 mkrs = usfm.getmarkers()
                 res.update(mkrs)
             else:
-                logger.warn(f"{bk} usfm not found to extract markers")
+                logger.warning(f"{bk} usfm not found to extract markers")
         return res
 
     def resolve_bridge(self, r):
@@ -480,7 +480,7 @@ class Usfm:
         root = self.getroot()
         self.bridges = {}
         if not len(root):
-            logger.warn(f"root is empty!")
+            logger.warning(f"root is empty!")
             return
         bk = root[0].get('code') or "UNK"
         self.factory = factory

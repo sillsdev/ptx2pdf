@@ -35,7 +35,7 @@ def saveState(projectDir, configName, answers, ptxprintVersion=""):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     data = {
         "version": STATE_VERSION,
-        "savedAt": datetime.datetime.utcnow().isoformat() + "Z",
+        "savedAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
         "ptxprintVersion": ptxprintVersion,
         "configName": configName,
         "answers": answers,

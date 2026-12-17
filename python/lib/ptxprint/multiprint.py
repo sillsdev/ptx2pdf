@@ -290,7 +290,7 @@ class WorkerContext:
             # later job would then return at once, doing nothing and saying nothing
             unlockme()
             print(f"Exception {target_id}: {e}")
-            logging.warn(f"Unhandled error during {job.action} for {target_id}: {e}\n"
+            logging.warning(f"Unhandled error during {job.action} for {target_id}: {e}\n"
                          f"{f_('Traceback: ')}{traceback.format_exc()}")
             if watchdog:
                 watchdog.cancel()

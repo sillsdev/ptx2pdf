@@ -38,7 +38,7 @@ def getreflist(r, **kw):
         return RefList(r, **kw)
     except SyntaxError as e:
         s = "".join(traceback.format_stack())
-        logger.warn(s)
+        logger.warning(s)
     return RefList([])
 
 # Module files come in two languages, and a file does not say which: ptxprint's own

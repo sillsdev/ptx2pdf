@@ -218,7 +218,7 @@ class Hooks:
             runres = self.printer.run_layout(solver, paragraph_params, float_anchors,
                         last_page, prompt=prompt, genfiles=genfiles)
         except FileNotFoundError as e:
-            logger.warn(f"run_layout failed {e}")
+            logger.warning(f"run_layout failed {e}")
             return None
         pages = []
         firstbad = None

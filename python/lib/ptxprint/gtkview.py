@@ -7654,7 +7654,7 @@ Thank you,
         if not os.path.exists(catpdf):
             catpdf = os.path.join(pycodedir(), "..", "..", "..", "docs", "documentation", "OrnamentsCatalogue.pdf")
         if not os.path.exists(catpdf):
-            logger.warn(f"Ornaments Catalogue not found: {catpdf}")
+            logger.warning(f"Ornaments Catalogue not found: {catpdf}")
         else:
             if Gtk.Buildable.get_name(btn) == "lb_openOrnamentsCatalog" \
                or not self.showPDFmode == "preview":
@@ -7678,7 +7678,7 @@ Thank you,
         if not os.path.exists(techref):
             techref = os.path.join(pycodedir(), "..", "..", "..", "docs", "documentation", "PTXprintTechRef.pdf")
         if not os.path.exists(techref):
-            logger.warn(f"Technical Reference not found: {techref}")
+            logger.warning(f"Technical Reference not found: {techref}")
         else:
             startfile(techref)
                 
