@@ -769,7 +769,7 @@ def _main(args, config, conffile, doitfn, retview, viewClass):
                 pres = 0 if job is None else job.res
                 print(f"res={pres}")
                 # see docs/documentation/exitcodes.md: XeTeX's own codes, or being killed, are just failures
-                return pres if pres in (0, 3, 4, 5) else 1
+                return pres if pres in (0, 3, 4, 5, 7) else 1
 
             def fillBooks():
                 """ Fills each book chosen, in parallel. Returns the exit code. """

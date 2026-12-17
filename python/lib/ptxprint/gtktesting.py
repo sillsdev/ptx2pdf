@@ -833,7 +833,7 @@ class GtkTester:
             self.messages.append((idx - 1, msg))
             print(f"Message at event {idx-1}: {msg}")
         self.view.doError = doError
-        def msgInfo(title, text=""):
+        def msgInfo(title, text="", markup=False):
             # something to read, such as how a template was fitted: not a message the test checks
             print(f"Information at event {getattr(self, 'runeventidx', 0) - 1}: {title}")
         self.view.msgInfo = msgInfo

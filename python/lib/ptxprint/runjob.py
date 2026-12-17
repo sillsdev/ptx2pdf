@@ -161,9 +161,9 @@ class RunJob:
         self.pdffile = None
         self.env = None
 
-    def fail(self, txt):
+    def fail(self, txt, res=1):
         if not self.res:
-            self.res = 1        # nothing was printed: the exit code (docs/documentation/exitcodes.md)
+            self.res = res      # nothing was printed: the exit code (docs/documentation/exitcodes.md)
         self.printer.doStatus(txt, warning=True)
         self.printer.finished(False)
         self.busy = False
@@ -210,7 +210,7 @@ class RunJob:
         logger.debug(f"{jobs=}")
         reasons = self.info.prePrintChecks()
         if len(reasons):
-            self.fail(", ".join(reasons))
+            self.fail(", ".join(reasons), res=7 if self.info.missingFont() else 1)
             return
         if not len(jobs):
             self.fail(_("No books to print"))
@@ -273,7 +273,8 @@ class RunJob:
                             diglotbinfo=self.info, digcfg=digcfg, notracing=self.notracing)
                 reasons = diginfos[k].prePrintChecks()
                 if len(reasons):
-                    self.fail(", ".join(reasons) + " in diglot secondary")
+                    self.fail(", ".join(reasons) + " in diglot secondary",
+                              res=7 if diginfos[k].missingFont() else 1)
                     return
                 digbooks = dv.getAllBooks()
                 serialbooks = {b for b in re.split(r"[\s,]+", (self.info["document/diglotserialbooks"] or "").strip()) if b}

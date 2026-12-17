@@ -4854,7 +4854,8 @@ class GtkViewModel(ViewModel):
 
     def newConfigFromTemplate(self, tid, cfg):
         """ Make the configuration cfg from template tid and switch to it. Returns the title and
-            text of a message saying how it was fitted to this project, or None if nothing was made """
+            Pango markup of a message saying how it was fitted to this project, and that a font
+            must be chosen if none was found, or None if nothing was made """
         cpath = self.project.srcPath(cfg) if cfg else None
         if cfg == self.cfgid and self.get("c_overwriteConfig") and cpath is not None and os.path.exists(cpath):
             # leave the config we are in before it is replaced
@@ -4872,10 +4873,15 @@ class GtkViewModel(ViewModel):
             return
         self.updateSavedConfigList()
         self.updateConfigIdentity(cfg)
-        lines = ["{}: {} ({})".format(k, v, src) for k, v, src in report]
+        lines = [GLib.markup_escape_text("{}: {} ({})".format(k, v, src)) for k, v, src in report]
+        font = self.get("bl_fontR", skipmissing=True)
+        if font is None or not font.name:
+            lines.append('<span foreground="red">{}</span>'.format(GLib.markup_escape_text(
+                _("No font was found for the text of this project. Choose a body font on the "
+                  "Fonts+Script tab before you print."))))
         tpl = self.cfgTemplates.find(tid)
         tname = tpl.name if tpl is not None and tpl.name else tid
-        return (_("Created layout {} from template {}").format(cfg, tname), "\n".join(lines))
+        return (_("Created layout {} from template {}").format(cfg, tname), "\n".join(lines), True)
 
     def setPrjid(self, prjid, prjguid, saveCurrConfig=False, startup=False):
         if not self.initialised:
@@ -6030,13 +6036,16 @@ class GtkViewModel(ViewModel):
         dialog.destroy()
         return True if response == Gtk.ResponseType.YES else False
 
-    def msgInfo(self, title, text=""):
-        """ Show the user something to read, and wait until they close it """
+    def msgInfo(self, title, text="", markup=False):
+        """ Show the user something to read, and wait until they close it. With markup, text
+            is Pango markup """
         win = getattr(self.mainapp, "win", None)
         if win and not isinstance(win, Gtk.Window):
             win = win.get_toplevel() if hasattr(win, "get_toplevel") else None
         dialog = Gtk.MessageDialog(parent=win, flags=Gtk.DialogFlags.MODAL, type=Gtk.MessageType.INFO, buttons=Gtk.ButtonsType.OK, message_format=title)
-        if text:
+        if text and markup:
+            dialog.format_secondary_markup(text)
+        elif text:
             dialog.format_secondary_text(text)
         dialog.run()
         dialog.destroy()

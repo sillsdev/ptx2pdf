@@ -12,8 +12,9 @@ When PTXprint runs from the command line (with `-P`, or with a command such as
 | 4 | XeTeX finished, but xdvipdfmx could not write the PDF. This is usually a font that can't be embedded, or a picture or font that couldn't be loaded. Details are in the `.xdvi_log` file in the working folder. |
 | 5 | The PDF was made, but a comparison was asked for and there was no earlier PDF to compare it with. This is not a failure of the print. |
 | 6 | `fill` only: every book was typeset, but at least one could not be filled to the page count asked for. This is a warning. |
+| 7 | Nothing was printed because there is no body font. Choose one (Fonts+Script tab, or `fontregular` in `ptxprint.cfg`). This happens, for example, when a layout made from a template found no font for the text. In the GUI the Print button is blocked for the same reason. |
 
-Code 2 is not used.
+Code 2 is not used: Python gives it for a bad command line.
 
 ## Notes
 
@@ -22,6 +23,7 @@ Code 2 is not used.
 - `fill` gives 1 if nothing was filled or any book couldn't be typeset at all.
   Otherwise it gives 6 if any book was typeset but not filled, and 0 if all were
   filled.
+- `fill` doesn't give 7: with no body font no book can be typeset, so it gives 1.
 - In the GUI these codes aren't shown. The same situations appear as messages
   in the status line or in an error dialog.
 

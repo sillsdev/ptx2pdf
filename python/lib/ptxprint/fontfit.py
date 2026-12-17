@@ -79,7 +79,6 @@ class ProjectInfo:
     rightsholder: str = ""
     fonthints: list = field(default_factory=list)       # [(family, source)]
     fontfeats: dict = field(default_factory=dict)       # family.casefold(): featstring
-    ptfontsize: float = 0.0                             # Settings.xml DefaultFontSize, 0 if unset
     titles: list = field(default_factory=list)          # [TitleCandidate]
     subtitles: list = field(default_factory=list)       # [TitleCandidate] forced subtitles
     basefont: str = None                                # body font family of the base config
@@ -186,10 +185,6 @@ def projectInfo(view):
     font = (raw.get("DefaultFont") or "").strip()
     if font:
         info.fonthints.append((font, "Settings.xml"))
-    try:
-        info.ptfontsize = float(raw.get("DefaultFontSize") or 0)
-    except ValueError:
-        info.ptfontsize = 0.
     pts = view.ptsettings
     if pts is not None:
         fillLanguage(info, pts)
@@ -865,17 +860,10 @@ def fitSettings(view, tmeta, nointernet=False):
         spacing = "normal"
     gap = tmeta.get("gap", None)
     settings, family = fitFont(info, stats, fontdir, finder,
-                               textsize=float(tmeta.get("textsize", 8.)), spacing=spacing,
+                               textsize=float(tmeta.get("textsize", 10.)), spacing=spacing,
                                gap=float(gap) if gap is not None else None,
                                mingap=float(tmeta.get("mingap", 0.5)),
                                preferred=("Settings.xml",))     # the font the user of the project has
-    if info.ptfontsize > 0 and "s_fontsize" in settings:
-        ratio = info.ptfontsize / 12
-        settings["s_fontsize"] = round(settings["s_fontsize"] * ratio, 2)
-        settings["s_linespacing"] = round(settings["s_linespacing"] * ratio, 1)
-        info.note("size ratio", f"{ratio:.3f}",
-                  f"Settings.xml DefaultFontSize {info.ptfontsize:g}: font size {settings['s_fontsize']}, "
-                  f"line spacing {settings['s_linespacing']}")
     for k in tmeta.get("keep", None) or []:
         settings.pop("_font" if k == "bl_fontR" else k, None)
     return settings, info.report

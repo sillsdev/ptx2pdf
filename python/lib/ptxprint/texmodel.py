@@ -481,6 +481,10 @@ class TexModel:
         else:
             return True
 
+    def missingFont(self):
+        """ True if there is no body font, so nothing can be printed until one is chosen """
+        return not self.dict['document/fontregular']
+
     def prePrintChecks(self):
         reasons = []
         for a in ('regular', 'bold', 'italic', 'bolditalic'):

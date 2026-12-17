@@ -8,7 +8,7 @@ Decisions so far:
 - A template only ever **creates a new config**. Changing an existing config stays with Import Settings.
 - **Configs and templates share one namespace.** `-c NAME` uses the config NAME if it exists. If it doesn't and a template NAME exists, the config is created from that template and saved. There is no `--template` flag, no `--readonly` mode and no CLI listing.
 - **Font:** if Settings.xml has a `DefaultFont`, that is the font, without any check: the project's text is edited in it, so it covers the text, and the person choosing the template has it. Only without one are the fonts in `shared/fonts`, the LDML and the Language Font Finder tried, each checked for coverage.
-- **Size and spacing:** set by **measuring the project's own text**, as `dbl2ptx` already does. The result is then scaled by Settings.xml `DefaultFontSize`/12 when that is set.
+- **Size and spacing:** set by **measuring the project's own text**, as `dbl2ptx` already does. Settings.xml `DefaultFontSize` is not used: it is set for comfortable editing in Paratext, not for print.
 
 - The Configuration Wizard is out of scope.
 
@@ -32,7 +32,7 @@ A template is a folder (or a `.zip` of one) named by its id:
 `template.json`:
 ```json
 { "name": "Pew Bible, A5, two columns", "description": "...", "category": "Full Bible",
-  "textsize": 9.0,          // body size as Charis-SIL-equivalent points (dbl2ptx --textsize meaning)
+  "textsize": 9.0,          // body size as Charis-SIL-equivalent points (dbl2ptx --textsize meaning); 10 if not given
   "spacing": "normal",      // tight|normal|loose, or "gap": 0.42 (em)
   "keep": ["s_fontsize"] }  // optional: widgets the fitting must not touch
 ```
@@ -71,12 +71,9 @@ Then add:
   - `s_fontsize`, `s_linespacing`, `c_lockFontSize2Baseline=False`
   - It leaves out any widget listed in `keep`.
 - **Font order:** `projectInfo` puts Settings.xml `DefaultFont` (raw, before the LDML override in `ptsettings.py`) first in `info.fonthints`. `findFont(..., preferred=("Settings.xml",))` takes it as it is: no coverage check, and if it isn't installed here the template's size and spacing are kept.
-- **Paratext size ratio:** when Settings.xml has `DefaultFontSize`, multiply the measured size and line spacing by `DefaultFontSize/12`.
-  - It is applied after measurement, so the gap stays in proportion.
-  - The report notes it.
-  - **To check in testing:** projects that already enlarge a small-looking script in Paratext may come out too big, because measurement already corrects for that. If so, cap the ratio or drop it.
+- **No Paratext size ratio:** Settings.xml `DefaultFontSize` is ignored. It is chosen for comfortable editing, and measuring the text already makes a small-looking script bigger.
 - **Style fonts:** check each `FontName` in the template's sty files against the text with `fontCoverage`. Drop any that lack coverage, so that style falls back to the body font. The report says which were dropped.
-- **No text yet** (a new project): the size is the template's `textsize`, and the lines are set solid: line spacing = (hhea ascent + descent) / upem × size. The Paratext size ratio still applies.
+- **No text yet** (a new project): the size is the template's `textsize`, and the lines are set solid: line spacing = (hhea ascent + descent) / upem × size.
 - **`-N`/no internet:** skip the Language Font Finder and use local and hint fonts only.
 - **Downloaded fonts** go to `<prj>/shared/fonts`, as in dbl2ptx.
 - **Report:** return the `info.report` notes (font, source, size, spacing reasoning). They go to the log and to the GUI result message.
