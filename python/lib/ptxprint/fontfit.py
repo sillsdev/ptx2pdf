@@ -36,6 +36,9 @@ BASE_PERCENTILE = 95
 # (Nastaliq is not, once its height is measured). Myanmar and Tai Tham also looked a little
 # tighter, but each came mostly from one project, so they use the default for now.
 TOP_PERCENTILE = 95
+# A template is fitted to this many chapters of the text (whole books, from the first):
+# 50 chapters (Genesis) fit a font as a whole Bible does, in a twentieth of the time
+FIT_CHAPTERS = 50
 SPACING_LEVELS = ("tight", "normal", "loose")
 SPACING_GAPS = {
     "default":  (0.38, 0.45, 0.52),
@@ -209,9 +212,14 @@ def bookFiles(prjpath):
             res[bk] = os.path.join(prjpath, f)
     return res
 
-def analyseText(info):
-    from ptxprint.usxutils import Usfm
+def analyseText(info, maxchapters=None):
+    """ Returns the TextStats of the project's books. With maxchapters, reading stops
+        after the book that brings the chapters read to that many: enough text to fit
+        a font to, without the wait of reading a whole Bible. """
+    from ptxprint.usxutils import Usfm, tokenStats
     stats = TextStats()
+    chapters = 0
+    tokens = Counter()
     files = bookFiles(info.prjpath)
     order = [b for b in info.books if b in files] + sorted((b for b in files if b not in info.books),
                     key=lambda b: int(bookcodes.get(b, 999)) if str(bookcodes.get(b, "999")).isdigit() else 999)
@@ -224,8 +232,7 @@ def analyseText(info):
         if doc is None:
             continue
         stats.bookorder.append(bk)
-        doc.collectClusters(stats.clusters, words=stats.words)
-        doc.collectWords(stats.wordcounts)
+        doc.collectTokens(tokens)
         root = doc.getroot()
         stats.tocs[bk] = [_innertext(root.find('.//para[@style="toc{}"]'.format(i))) for i in range(1, 4)]
         for e in root.iter():
@@ -233,6 +240,11 @@ def analyseText(info):
                 for c in e.get("number", "") + e.get("pubnumber", ""):
                     if unicodedata.category(c) == "Nd":
                         stats.digits[c] += 1
+            if e.tag == "chapter":
+                chapters += 1
+        if maxchapters is not None and chapters >= maxchapters:
+            break
+    tokenStats(tokens, stats.clusters, stats.wordcounts, stats.words)
     for g, n in stats.clusters.items():
         c = g[0]
         cat = unicodedata.category(c)
@@ -318,7 +330,7 @@ class FontFinder:
             if not isinstance(res, dict):
                 continue
             fams = res.get("families", {}) or {}
-            defs = res.get("defaultfamily", []) or []
+            defs = (res.get("roles", {}) or {}).get("default", []) or res.get("defaultfamily", []) or []
             if isinstance(defs, str):
                 defs = [defs]
             if len(fams) or len(defs):
@@ -459,9 +471,11 @@ def _regular(faces):
             return faces[k]
     return sorted(faces.items())[0][1]
 
-def findFont(info, stats, fontdir, finder, forcefont=None, maxmissing=0.001, preferred=()):
+def findFont(info, stats, fontdir, finder, forcefont=None, maxmissing=0.001, preferred=(), script=None):
     """ Returns (family, path to regular face, source) for the first candidate
-        font that covers the text. A font hint whose source is in preferred is taken
+        font that covers the text. When nothing about the project names a font,
+        the fonts the language font finder gives for the text's script (or script,
+        if the text has none) are tried. A font hint whose source is in preferred is taken
         as it is, without checking it covers the text, and the path is None if the
         font can't be found here. """
     from ptxprint.font import getfontcache
@@ -522,18 +536,54 @@ def findFont(info, stats, fontdir, finder, forcefont=None, maxmissing=0.001, pre
         r = test(name, src)
         if r is not None:
             return r
-    defs, fams = finder.lang_families(info.langtag)
-    order = list(defs) + [k for k in fams.keys() if k not in defs]
-    for fid in order:
-        finfo = fams.get(fid) if isinstance(fams, dict) else None
-        name = (finfo or {}).get("family", fid)
-        if _normfam(name) in tried:
-            continue
-        if finfo is not None and finfo.get("files"):
-            local = located_local(name)
-            if local[1] is None and _cachedRegular(fcache, name) is None:
-                finder.fetch_family(finfo, fontdir)
-        r = test(name, "language font finder")
+    def covers(fam, path, source):
+        tried.add(_normfam(fam))
+        miss, missing = fontCoverage(path, chars)
+        if miss > maxmissing:
+            logger.info(f"Font {fam} ({source}) lacks {''.join(missing[:20])}")
+            return None
+        return (fam, path, source)
+
+    def fromFinder(langtag, source):
+        """ The first of the finder's default families for langtag that covers the
+            text: one already on this machine if there is one, else one downloaded """
+        defs, fams = finder.lang_families(langtag)
+        cands = []
+        for fid in (defs or list(fams.keys())):
+            finfo = fams.get(fid, None) or {}
+            cands.append((finfo.get("family", fid), finfo))
+        fcache.wait()
+        for name, finfo in cands:
+            if _normfam(name) in tried:
+                continue
+            fam, path = located_local(name)
+            if path is None:
+                fam, path = name, _cachedRegular(fcache, name)
+            if path is not None:
+                r = covers(fam, path, source)
+                if r is not None:
+                    return r
+        for name, finfo in cands:
+            if _normfam(name) in tried or not finfo.get("files"):
+                continue
+            tried.add(_normfam(name))
+            finder.fetch_family(finfo, fontdir)
+            fam, path = located_local(name)
+            if path is None:
+                logger.info(f"Font {name} ({source}) could not be downloaded")
+                continue
+            r = covers(fam, path, source + ", downloaded")
+            if r is not None:
+                return r
+        return None
+
+    r = fromFinder(info.langtag, "language font finder")
+    if r is not None:
+        return r
+    # no language, or none of its fonts will do: ask for the fonts of the text's script
+    script = stats.mainscript or script
+    if script and script not in ("Zyyy", "Zinh", "Zzzz"):
+        r = fromFinder(f"und-{script}", f"language font finder for script {script}")
         if r is not None:
             return r
     # last resort: the base configuration's own font, if it covers the text
@@ -714,7 +764,7 @@ def fitFont(info, stats, fontdir, finder, textsize=8., spacing="normal", gap=Non
         script = settings["fcb_script"]
         direction = settings["fcb_textDirection"]
     os.makedirs(fontdir, exist_ok=True)
-    found = findFont(info, stats, fontdir, finder, forcefont=forcefont, preferred=preferred)
+    found = findFont(info, stats, fontdir, finder, forcefont=forcefont, preferred=preferred, script=script)
     family = None
     if found is None:
         logger.error("No font found that covers the text")
@@ -790,7 +840,7 @@ def fitSettings(view, tmeta, nointernet=False):
         text. tmeta is the template's metadata. The report is a list of
         (key, value, source) notes. """
     info = projectInfo(view)
-    stats = analyseText(info)
+    stats = analyseText(info, maxchapters=FIT_CHAPTERS)
     finder = FontFinder(fetch=_nofetch, download=_nodownload) if nointernet else FontFinder()
     fontdir = os.path.join(info.prjpath, "shared", "fonts")
     spacing = tmeta.get("spacing", "normal")

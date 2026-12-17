@@ -808,6 +808,10 @@ class Usfm:
             if c.tail:
                 yield c.tail
 
+    _cluster = regex.compile(r"\X")
+    _wordchars = regex.compile(r"\w+")
+    _wordtrim = regex.compile(r"^[\p{P}\p{S}]+|[\p{P}\p{S}]+$")
+
     def collectClusters(self, counter=None, words=None):
         """ Counts the grapheme clusters in the visible text (see visibleText).
             Whitespace is skipped. If words is a set, the casefolded words are
@@ -815,11 +819,11 @@ class Usfm:
         if counter is None:
             counter = Counter()
         for t in self.visibleText():
-            for g in regex.findall(r"\X", t):
+            for g in self._cluster.findall(t):
                 if not g.isspace():
                     counter[g] += 1
             if words is not None:
-                words.update(w.casefold() for w in regex.findall(r"\w+", t))
+                words.update(w.casefold() for w in self._wordchars.findall(t))
         return counter
 
     # word separators: whitespace, ZWSP and the / used as a visible word break in some SE Asian texts
@@ -832,9 +836,25 @@ class Usfm:
             counter = Counter()
         for t in self.visibleText():
             for w in self._wordsep.split(t):
-                w = regex.sub(r"^[\p{P}\p{S}]+|[\p{P}\p{S}]+$", "", w)
+                w = self._wordtrim.sub("", w)
                 if w:
                     counter[w] += 1
+        return counter
+
+    def collectTokens(self, counter=None):
+        """ Counts the runs of visible text between word separators, and each separator
+            that isn't a space. A text repeats its words, so tokenStats can then work
+            out the clusters and words once for each different token. """
+        if counter is None:
+            counter = Counter()
+        for t in self.visibleText():
+            for tok in self._wordsep.split(t):
+                if tok:
+                    counter[tok] += 1
+            for sep in self._wordsep.findall(t):
+                for c in sep:
+                    if not c.isspace():
+                        counter[c] += 1
         return counter
 
     def findScript(self):
@@ -1010,3 +1030,24 @@ class Usfm:
         return errors
 
 
+def tokenStats(tokens, clusters=None, wordcounts=None, words=None):
+    """ Adds what collectClusters and collectWords would count for the text that
+        gave these token counts (from collectTokens): the grapheme clusters, the
+        words without surrounding punctuation and, if words is a set, the casefolded
+        words. Returns (clusters, wordcounts). """
+    if clusters is None:
+        clusters = Counter()
+    if wordcounts is None:
+        wordcounts = Counter()
+    for tok, n in tokens.items():
+        for g in Usfm._cluster.findall(tok):
+            if not g.isspace():
+                clusters[g] += n
+        if Usfm._wordsep.fullmatch(tok):
+            continue            # a separator: a cluster but not a word
+        w = Usfm._wordtrim.sub("", tok)
+        if w:
+            wordcounts[w] += n
+        if words is not None:
+            words.update(x.casefold() for x in Usfm._wordchars.findall(tok))
+    return clusters, wordcounts
