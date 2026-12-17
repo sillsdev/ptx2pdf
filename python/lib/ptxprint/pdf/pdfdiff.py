@@ -338,7 +338,10 @@ def pageimages(doc, cairo, infile, dpi, boxmode, start):
         ctx.translate(-shiftx, -shifty)
         try:
             page.render(ctx)
-            imgr = Image.frombuffer(mode='RGBA', size=(w,h), data=surface.get_data().tobytes())
+            dat = surface.get_data()
+            if dat is None:
+                continue
+            imgr = Image.frombuffer(mode='RGBA', size=(w,h), data=dat.tobytes())
             b, g, r, a = imgr.split()
             img = Image.merge('RGB', (r, g, b))
         except MemoryError:
