@@ -1810,11 +1810,30 @@
 %+csty_stylesheet
 % \stylesheet{...} reads a Paratext stylesheet line by line
 %
+% A line's leading key must be defined, else the line is skipped with a warning: a .sty file
+% written for a later version does not stop TeX. A line starting #? is a key line hidden from
+% versions before this check (they, and Paratext, read it as a comment); it is read like any other.
+\def\styl@keyline#1#2\E{%
+  \ifcat\relax\noexpand#1%
+    \ifdefined#1\def\n@xt{#1#2\relax}%
+    \else\MSG{* Warning: unknown stylesheet key \string#1 ignored (for \m@rker)}\let\n@xt\relax\fi
+  \else\def\n@xt{#1#2\relax}\fi
+  \n@xt}
 {% Horrible piece of parsing to ignore everything after # except when there's #! at the start of a line.
   \catcode`\~=6
   \catcode`\#=12
   \gdef\styl@sheetline~1{%
-     \x@\styl@sh@@tline ~1#!#\relax
+     \x@\def\x@\styl@line\x@{~1}%
+     \x@\styl@guardtest ~1#?#?\relax
+  }
+  \gdef\styl@guardtest~1#?~2#?~3\relax{%
+     \def\tmpa{~1}\def\tmpb{~2}%
+     \ifx\tmpa\empty % line starts #?
+       \ifx\tmpb\empty\let\n@xt\relax\else\def\n@xt{\styl@keyline ~2\E}\fi
+     \else
+       \def\n@xt{\x@\styl@sh@@tline\styl@line#!#\relax}%
+     \fi
+     \n@xt
   }
   \gdef\styl@sh@@tline~1#~2!~3#~4\relax{%
      %\trace{sa}{\detokenize{ReadLine '~1' # '~2' ! '~3'}}%
@@ -1828,7 +1847,7 @@
        \fi
      \else %A normal line
        \ifx\tmpa\empty\else %that's not empty
-         ~1\relax
+         \styl@keyline ~1\E
        \fi
      \fi
   }

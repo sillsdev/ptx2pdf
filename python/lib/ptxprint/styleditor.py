@@ -1,6 +1,6 @@
 
 import re, os, io
-from ptxprint.usxutils import Sheets, typesFromMrk
+from ptxprint.usxutils import Sheets, typesFromMrk, stykey
 from ptxprint.font import FontRef
 from ptxprint.utils import f2s, textocol, coltotex, coltoonemax, Path, saferelpath, asfloat
 from copy import deepcopy
@@ -608,7 +608,7 @@ class StyleEditor:
     def output_diffile(self, outfh, inArchive=False, sheet=None, basesheet=None):
         def normmkr(s):
             x = s.lower().title()
-            return mkrexceptions.get(x, x)
+            return stykey(x, mkrexceptions.get(x))
         if basesheet is None:
             basesheet = self.basesheet
         if sheet is None:
@@ -637,7 +637,7 @@ class StyleEditor:
                     if not markerout:
                         outfh.write("\n\\Marker {}\n".format(m))
                         markerout = True
-                    outfh.write("\\{} {}\n".format(normmkr(k), self._str_val(v, k, am)))
+                    outfh.write("{} {}\n".format(normmkr(k), self._str_val(v, k, am)))
 
     def merge(self, basese, newse):
         for m in newse.sheet.keys():

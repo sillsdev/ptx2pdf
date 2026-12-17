@@ -41,14 +41,27 @@ _typetypes = {      # type: (type, StyleType, TextType, startswith)
     'standalone': (None, 'Standalone', None, None),
 }
     
+# .sty keys as spelt when read, by lowercase key, so that they are written back as found
+stykeycase = {}
+# Keys new since the last release whose TeX skips unknown keys. They are written as #?\Key,
+# which older versions (and Paratext) read as a comment. Empty it once those versions are unsupported.
+guardedstykeys = {"outlinelevel"}
+
+def stykey(key, spelling=None):
+    """ The text that starts a .sty line for key, as \\Key or #?\\Key. spelling, if given, wins
+        over the spelling read, which wins over key as given. """
+    k = key.lower()
+    return ("#?\\" if k in guardedstykeys else "\\") + (spelling or stykeycase.get(k, key))
+
 def simple_parse(source, categories=False, keyfield="Marker"):
     res = {}
     mkr = ""
     category = ""
     for l in source.readlines():
-        m = re.match(r"\\(\S+)\s*(.*)\s*$", l)
+        m = re.match(r"(?:#\?)?\\(\S+)\s*(.*)\s*$", l)
         if m is not None:
             key = m.group(1)
+            stykeycase.setdefault(key.lower(), key)
             v = m.group(2)
         else:
             continue
@@ -81,7 +94,7 @@ def out_sty(base, outf, keyfield="Marker"):
         for k, v in rec.items():
             if isinstance(v, (set, list, tuple)):
                 v = " ".join(v)
-            outf.write(f"\\{k} {v}\n")
+            outf.write(f"{stykey(k)} {v}\n")
 
 class PTXTag(Tag):
     def __new__(cls, s, **kw):
