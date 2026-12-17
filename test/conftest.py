@@ -32,15 +32,13 @@ def pytest_generate_tests(metafunc):
             elif not os.path.exists(os.path.join(bbase, c, "ptxprint.cfg")):
                 continue
             sdir = os.path.join(basedir, '..', 'standards', b)
-            size = 0
-            for sfile in os.listdir(sdir):
-                if sfile.startswith(f"{b}_{c}_"):
-                    size = os.stat(os.path.join(sdir, sfile)).st_size
-                    break
+            # the largest matching standard, not a small _cover.pdf that may be listed first
+            size = max((os.stat(os.path.join(sdir, sfile)).st_size for sfile in os.listdir(sdir)
+                            if sfile.startswith(f"{b}_{c}_")), default=0)
             jobs.append((b, c, size))
     # print("generating tests", basedir, jobs)
-    # A config with a standard PDF over 1MB is slow
-    jobs = [pytest.param(*j[:2], marks=pytest.mark.slow) if j[2] > 1000000 else j[:2]
+    # A config with a standard PDF over 0.9MB is slow
+    jobs = [pytest.param(*j[:2], marks=pytest.mark.slow) if j[2] > 900000 else j[:2]
                 for j in sorted(jobs, key=lambda x:(-x[2], x[0], x[1]))]
     if "projectsdir" in metafunc.fixturenames:
         metafunc.parametrize("projectsdir", [basedir], scope="module")
@@ -73,14 +71,29 @@ def _longest_first(config, items):
         return
     items.sort(key=lambda item: -durations.get(item.nodeid, 0.))
 
+QUICKTIME = 2.    # seconds: the limit for --quick
+
+def _maxtime(config):
+    """ How long (s) a test may have taken last time and still run; None for no limit. """
+    maxtime = config.getoption("maxtime", default=None)
+    if maxtime is None and config.getoption("quick", default=False):
+        maxtime = QUICKTIME
+    return maxtime
+
 def pytest_collection_modifyitems(config, items):
     _longest_first(config, items)
-    if config.getoption("slow", default=False):
-        return
+    runslow = config.getoption("slow", default=False)
+    maxtime = _maxtime(config)
+    cache = getattr(config, "cache", None)
+    durations = cache.get(DURATIONS_KEY, {}) if cache is not None else {}
     skipslow = pytest.mark.skip(reason="slow: use --slow to run")
     for item in items:
-        if "slow" in item.keywords:
+        if not runslow and "slow" in item.keywords:
             item.add_marker(skipslow)
+        elif maxtime is not None and durations.get(item.nodeid, 0.) > maxtime:
+            # A test with no recorded time runs, so that it gets one.
+            item.add_marker(pytest.mark.skip(reason="took {:.0f}s last time, over {:g}s: "
+                    "drop --quick or raise --maxtime to run".format(durations[item.nodeid], maxtime)))
 
 # Test times are gathered in the main process only (xdist workers report to it),
 # and saved when the session ends, so all workers sort from the same saved times.
