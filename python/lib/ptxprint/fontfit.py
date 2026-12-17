@@ -39,6 +39,9 @@ TOP_PERCENTILE = 95
 # A template is fitted to this many chapters of the text (whole books, from the first):
 # 50 chapters (Genesis) fit a font as a whole Bible does, in a twentieth of the time
 FIT_CHAPTERS = 50
+# The font tried for text in a script when the project names none, before asking the
+# language font finder. Only scripts with one clear usual font belong here.
+SCRIPT_FONTS = {"Latn": "Charis"}
 SPACING_LEVELS = ("tight", "normal", "loose")
 SPACING_GAPS = {
     "default":  (0.38, 0.45, 0.52),
@@ -80,6 +83,7 @@ class ProjectInfo:
     titles: list = field(default_factory=list)          # [TitleCandidate]
     subtitles: list = field(default_factory=list)       # [TitleCandidate] forced subtitles
     basefont: str = None                                # body font family of the base config
+    bookfiles: dict = None                              # bk: path, as the project's settings name them
     basefontdir: str = None                             # fonts that came with a base archive
     report: list = field(default_factory=list)
 
@@ -174,7 +178,9 @@ def _rawSettings(prjpath):
 
 def projectInfo(view):
     """ Returns the ProjectInfo of the project open in a ViewModel. The project's own
-        Settings.xml DefaultFont is the first font hint, ahead of the LDML fonts. """
+        Settings.xml DefaultFont is the first font hint, ahead of the LDML fonts. The
+        script and direction come from the language data or else the text, never from the
+        config: a config made from a template only has the UI's defaults for them. """
     info = ProjectInfo(view.project.prjid, view.project.path)
     raw = _rawSettings(info.prjpath)
     font = (raw.get("DefaultFont") or "").strip()
@@ -184,18 +190,16 @@ def projectInfo(view):
         info.ptfontsize = float(raw.get("DefaultFontSize") or 0)
     except ValueError:
         info.ptfontsize = 0.
-    script = view.get("fcb_script") or ""
-    if script and script != "Zyyy":
-        info.script = script
-        info.note("script", script, "configuration")
-    direction = view.get("fcb_textDirection") or ""
-    if direction:
-        info.direction = direction
-        info.note("direction", direction, "configuration")
     pts = view.ptsettings
     if pts is not None:
         fillLanguage(info, pts)
         fillFromLdml(info, pts.ldml)
+        files = {}
+        for bk in allbooks:
+            path = os.path.join(info.prjpath, pts.getBookFilename(bk))
+            if os.path.isfile(path):
+                files[bk] = path
+        info.bookfiles = files or None
     return info
 
 
@@ -220,7 +224,7 @@ def analyseText(info, maxchapters=None):
     stats = TextStats()
     chapters = 0
     tokens = Counter()
-    files = bookFiles(info.prjpath)
+    files = info.bookfiles or bookFiles(info.prjpath)
     order = [b for b in info.books if b in files] + sorted((b for b in files if b not in info.books),
                     key=lambda b: int(bookcodes.get(b, 999)) if str(bookcodes.get(b, "999")).isdigit() else 999)
     for bk in order:
@@ -577,11 +581,23 @@ def findFont(info, stats, fontdir, finder, forcefont=None, maxmissing=0.001, pre
                 return r
         return None
 
+    script = stats.mainscript or script
+    if script in SCRIPT_FONTS and _normfam(SCRIPT_FONTS[script]) not in tried:
+        # nothing in the project names a font: the usual one for the script, if it is
+        # here and covers the text, saves asking the finder (which mostly gives it too)
+        name = SCRIPT_FONTS[script]
+        fam, path = located_local(name)
+        if path is None:
+            fcache.wait()
+            fam, path = name, _cachedRegular(fcache, name)
+        if path is not None:
+            r = covers(fam, path, f"default for script {script}")
+            if r is not None:
+                return r
     r = fromFinder(info.langtag, "language font finder")
     if r is not None:
         return r
     # no language, or none of its fonts will do: ask for the fonts of the text's script
-    script = stats.mainscript or script
     if script and script not in ("Zyyy", "Zinh", "Zzzz"):
         r = fromFinder(f"und-{script}", f"language font finder for script {script}")
         if r is not None:
